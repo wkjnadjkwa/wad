@@ -977,7 +977,7 @@ const spells=[
 ['M4 48 45 9 57 7 49 20 10 54Z','M7 33 31 10 38 9 13 34Z M23 53 54 23 59 21 31 52Z','M12 46 45 15 50 13 17 45Z']],
 ['Divine Flame','Shrine',18,'Gather fire between your palms for 3.1s. Hold to delay the arrow.','#ffb45e','#ad3737',
 ['M31 59Q7 55 10 35Q12 23 23 16Q20 30 28 31Q39 20 35 5Q53 17 48 31Q59 30 54 44Q50 57 31 59Z','M32 54Q19 49 25 39L34 29Q32 41 41 37Q46 47 32 54Z','M31 49Q27 44 34 38Q38 46 31 49Z']],
-['Malevolent Shrine','Domain',60,'Raise the shrine over 2.35 seconds. Its open domain lasts 10 seconds.','#ef8274','#812f42',
+['Malevolent Shrine','Domain',60,'A circle closes around you and the shrine lands after 2.8 seconds. Nobody gets out until it ends, 10 seconds in all.','#ef8274','#812f42',
 ['M4 23 19 16 32 6 46 16 60 23 55 27 9 27Z M11 46 53 46 57 54 7 54Z','M15 27 21 27 21 46 15 46Z M43 27 49 27 49 46 43 46Z M27 28 37 28 37 46 27 46Z','M12 22 32 12 51 22Z M29 32 35 32 35 43 29 43Z']],
 ['Reverse Technique','Support',20,'Restore the area around you with positive energy.','#e9b4ff','#744c9e',
 ['M24 7 40 7 40 24 57 24 57 40 40 40 40 57 24 57 24 40 7 40 7 24 24 24Z','M28 11 36 11 36 28 53 28 53 36 36 36 36 53 28 53 28 36 11 36 11 28 28 28Z','M32 24 40 32 32 40 24 32Z']]
@@ -1841,7 +1841,7 @@ for(const f of faces)f.color=q.c;
 return faces;
 }
 const vdot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-const vsub=(a,b)=>a.map((v,i)=>v-b[i]);
+const vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const vcross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);};
 function rotateFragment(p,q) {
@@ -1856,9 +1856,8 @@ const [x,y,z,w]=a,[X,Y,Z,W]=b;
 return [w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W,w*W-x*X-y*Y-z*Z];
 }
 function rotateQuaternion(p,q) {
-const t=vcross(q.slice(0,3),p).map(v=>v*2);
-const u=vcross(q.slice(0,3),t);
-return p.map((v,i)=>v+q[3]*t[i]+u[i]);
+const X=q[0],Y=q[1],Z=q[2],W=q[3],a=p[0],b=p[1],c=p[2],x=2*(Y*c-Z*b),y=2*(Z*a-X*c),z=2*(X*b-Y*a);
+return [a+W*x+Y*z-Z*y,b+W*y+Z*x-X*z,c+W*z+X*y-Y*x];
 }
 function initialOrientation(q) {
 const a=(q.angle||0)/2,b=(q.pitch||0)/2,c=(q.yaw||0)/2;
@@ -2938,8 +2937,8 @@ top>h && top<=y+.28)h=top;
 return h>y && !blocked(x,z,h+.015)?h:y;
 }
 const hullCache=new WeakMap();
-const plus=(a,b)=>a.map((v,i)=>v+b[i]);
-const times=(a,s)=>a.map(v=>v*s);
+const plus=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const times=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
 function initBody(q) {
 if(q.orientation)return;
 q.orientation=initialOrientation(q);
@@ -2956,7 +2955,8 @@ const o=q.orientation||initialOrientation(q);return [-o[0],-o[1],-o[2],o[3]];
 }
 function inverseInertia(q,v) {
 if(!q)return [0,0,0];
-const local=rotateQuaternion(v,inverseRotation(q)).map((x,i)=>x*q.invInertia[i]);
+const local=rotateQuaternion(v,inverseRotation(q)),k=q.invInertia;
+local[0]*=k[0];local[1]*=k[1];local[2]*=k[2];
 return rotateQuaternion(local,q.orientation);
 }
 function velocityAt(q,r) {
@@ -3003,12 +3003,11 @@ function boxContact(q,p) {
 const local=rotateQuaternion(vsub(p,[q.x,q.y,q.z]),inverseRotation(q));
 let best=null;
 for(const box of q.colliders||[{center:[0,0,0],half:[q.w/2,q.h/2,q.d/2]}]){
-const rel=vsub(local,box.center),ds=rel.map((v,i)=>box.half[i]-Math.abs(v));
-if(ds.some(v=>v<=0))continue;
-const axis=ds.indexOf(Math.min(...ds));
-if(!best||ds[axis]>best.depth){
-const n=[0,0,0];n[axis]=rel[axis]<0?-1:1;best={depth:ds[axis],n};
-}
+const rx=local[0]-box.center[0],ry=local[1]-box.center[1],rz=local[2]-box.center[2];
+const dx=box.half[0]-Math.abs(rx),dy=box.half[1]-Math.abs(ry),dz=box.half[2]-Math.abs(rz);
+if(dx<=0||dy<=0||dz<=0)continue;
+const depth=Math.min(dx,dy,dz);
+if(!best||depth>best.depth)best={depth,n:depth===dx?[rx<0?-1:1,0,0]:depth===dy?[0,ry<0?-1:1,0]:[0,0,rz<0?-1:1]};
 }
 if(best)best.n=rotateQuaternion(best.n,q.orientation||initialOrientation(q));
 return best;
@@ -3016,7 +3015,7 @@ return best;
 let fields=[];
 function stepBodies(dt) {
 const movingAll=debris.filter(q=>!q.held&&!(q.delay>0)&&!fields.some(e=>e.kind==="Unlimited Void"&&Math.hypot(q.x-e.pos[0],q.y-e.pos[1],q.z-e.pos[2])<16));
-const moving=movingAll.length>120?movingAll.slice(-120):movingAll;
+const most=LITE?34:90,moving=movingAll.length>most?movingAll.slice(-most):movingAll;
 for(const q of debris)if(q.delay>0){
 if(q.lifting){const t=Math.min(dt,q.delay);q.y+=2.8*t;q.x+=q.vx*t;q.z+=q.vz*t;}
 q.delay-=dt;
@@ -3079,7 +3078,7 @@ if(!s.alive || Math.abs(p[0]-s.x)>s.bw/2 || Math.abs(p[1]-s.y)>s.bh/2 || Math.ab
 const hit=staticContact(s,p);if(hit)hits.push({...hit,p,b:null});
 }
 for(const s of rubbleIndex.get(cell)||[]){
-if(p.some((v,i)=>v<s.lo[i]||v>s.hi[i]))continue;
+if(p[0]<s.lo[0]||p[0]>s.hi[0]||p[1]<s.lo[1]||p[1]>s.hi[1]||p[2]<s.lo[2]||p[2]>s.hi[2])continue;
 const hit=boxContact(s.body,p);if(hit)hits.push({...hit,p,b:null});
 }
 }
@@ -3105,7 +3104,7 @@ if(hit && (!best||hit.depth>best.depth))best={...hit,n:times(hit.n,-1),p};
 }
 if(best)add(a,b,best.p,best.n,best.depth);
 }
-for(let iteration=0;iteration<4;iteration++)for(const c of contacts){
+for(let iteration=0,rounds=moving.length>40?3:4;iteration<rounds;iteration++)for(const c of contacts){
 const {a,b,p,n}=c,ra=vsub(p,[a.x,a.y,a.z]),rb=b?vsub(p,[b.x,b.y,b.z]):[0,0,0];
 let rel=vsub(velocityAt(a,ra),velocityAt(b,rb)),vn=vdot(rel,n);
 const mass=effectiveMass(a,ra,n)+effectiveMass(b,rb,n);
@@ -3134,7 +3133,7 @@ else q.omega=times(q.omega,.985);
 }
 return new Set(moving.filter(q=>{
 q.quiet=touching.has(q)&&Math.hypot(...q.velocity)<.25&&Math.hypot(...q.omega)<.35?q.quiet+dt:0;
-return q.quiet>.6;
+return q.quiet>.35||touching.has(q)&&q.age>3&&Math.hypot(...q.velocity)<.9;
 }));
 }
 let physicsAccumulator=0;
@@ -3155,7 +3154,7 @@ q.bw=Math.abs(c)*q.w+Math.abs(s)*q.d;q.bd=Math.abs(s)*q.w+Math.abs(c)*q.d;
 if(moved && doorClock>.035){indexPieces();doorClock=0;}
 let sleeping=new Set();
 if(debris.length){
-physicsAccumulator+=dt;
+physicsAccumulator=Math.min(physicsAccumulator+dt,debris.length>40?1/60+.001:1/30+.001);
 while(physicsAccumulator>=1/60){
 for(const q of stepBodies(1/60))sleeping.add(q);
 if(sleeping.size)break;
@@ -3523,9 +3522,20 @@ tri([s*.1,1.955,-.006],[s*.17,1.945,.008],[s*.158,2.07,.014],'#f6d9c0');
 }
 }
 function dawnCrown(put,s,spin,lit=1){
-for(let i=0;i<20;i++){const a=i/20*6.2832,b=a+.3;if(Math.sin(a+.15)<-.86)continue;for(const [R,w,c] of [[.33,.016,'#ffc24a'],[.385,.009,'#fff0c0']])link(put(a,R*s),put(b,R*s),[[0,w*s],[1,w*s]],c,4)}
-for(let i=0;i<13;i++){const a=-1.15+i/12*5.44+Math.sin(spin+i*1.7)*.035,big=i%3===0,len=(big?.36:i%2?.2:.13)*s*(.94+.06*Math.sin(spin*2.3+i)),r=.43*s,side=.045*s*(big?1.25:.8);
-const o=put(a,r),m=put(a+side/r*.5,r+len*.42),t=put(a,r+len);link(o,m,[[0,.012*s],[1,side*.55]],i/13<lit?'#ffb02e':'#8a6a3a',4);link(m,t,[[0,side*.55],[1,.002]],i/13<lit?'#fff0c0':'#a88a54',4)}
+const P=(a,r,h=0)=>put(a,r*s,h*s),w=v=>v*s,A=spin*.7,B=-spin*1.15,beat=.5+.5*Math.sin(spin*3);
+for(let k=0;k<3;k++){const a0=A+k*2.0944;
+for(let i=0;i<5;i++){const a=a0+i*.34,b=a+.35,t=[.026,.03,.032,.03,.022][i];link(P(a,.42),P(b,.42),[[0,w(t)],[1,w(t*.94)]],i%2?'#ffd268':'#ffbe45',5);link(P(a,.375,.018),P(b,.375,.018),[[0,w(.009)],[1,w(.009)]],'#fff0c0',3)}
+link(P(a0+1.72,.42),P(a0+1.9,.52,.05),[[0,w(.022)],[1,w(.002)]],'#fff0c0',4);
+}
+for(let i=0;i<9;i++){const a=A+i*.698,big=i%3===1,len=(big?.44:i%3?.26:.17)*(.96+.04*Math.sin(spin*2+i)),on=i/9<lit,q=big?.05:.034;
+const m=P(a+.17,.45+len*.5,.035+(big?.05:.02)),t=P(a+.42,.45+len,.1+(big?.15:.05));
+link(P(a,.44),m,[[0,w(.014)],[1,w(q)]],on?'#ffc861':'#8a6a3a',4);link(m,t,[[0,w(q)],[1,w(.002)]],on?'#fffbe6':'#a88a54',4)}
+for(let k=0;k<4;k++){const a0=B+k*1.5708;
+for(let i=0;i<3;i++){const a=a0+i*.36;link(P(a,.235,.17),P(a+.37,.235,.17),[[0,w(.017)],[1,w(.017)]],'#ffc24a',4)}
+link(P(a0+.54,.235,.165),P(a0+.54,.215,.03),[[0,w(.022)],[1,w(.002)]],'#fff0c0',4);
+}
+const g=.045+.014*beat,y0=.1,y1=.24+.02*beat,y2=.44+.05*beat;link(P(0,0,y0),P(0,0,y1),[[0,w(.002)],[1,w(g)]],'#ff8a1c',5);link(P(0,0,y1),P(0,0,y2),[[0,w(g)],[1,w(.002)]],'#fff6d8',5);
+for(let i=0;i<5;i++){const a=B*1.6+i*1.2566,h=.3+.05*Math.sin(spin*2.6+i*2);link(P(a,.33,h),P(a+.12,.33,h+.075),[[0,w(.003)],[.5,w(.016)],[1,w(.002)]],i%2?'#ffd27a':'#fff0c0',4)}
 }
 function kilnDress(k,seam){
 const gold=Math.sin(breath*2.2)>0?'#ffc24a':'#ffb02e';
@@ -3535,7 +3545,8 @@ for(const q of [path,back])for(let i=0;i<q.length-1;i++){const t=Math.min(1,Math
 if(seam>.6)link([s*.12,1.7,-.185],[s*.17,1.84,-.13],[[0,.004],[.5,.01],[1,.003]],gold,5);
 }
 if(k<=.02)return;
-const y=1.93+.018*Math.sin(breath*.9);dawnCrown((a,r)=>[Math.cos(a)*r,y+Math.sin(a)*r,.3+.05*Math.sin(a)],k,breath*.6,crownLit);
+const y=2.36+.03*Math.sin(breath*.9),c=Math.cos(.3),n=Math.sin(.3);
+dawnCrown((a,r,h=0)=>{const z=Math.sin(a)*r;return [Math.cos(a)*r,y+h*c+z*n,.03+z*c-h*n]},k*1.12,breath*.6,crownLit);
 }
 let crownLit=1;
 function draw({anim=0,speed=0,active=false,both=false,side=1,kind='',phase=0,dt=.016,aim=[0,0],combat='',combatSide=1,combatTime=0,strength=1,clip=null,missing=0,lowerK=1,kiln=0,seam=0,jaw=0}) {
@@ -4507,7 +4518,7 @@ vColor = color * light; vDepth = gl_Position.w; vWorld = position;
 const fragment = `
 precision highp float; varying vec3 vColor; varying float vDepth; varying vec3 vWorld;
 varying vec3 vBase; varying vec3 vNorm;
-uniform float farCut; uniform float surfaceMode; uniform float clockTime; uniform float domainTint; uniform vec3 eyePosition;
+uniform float domainEdge; uniform float farCut; uniform float surfaceMode; uniform float clockTime; uniform float domainTint; uniform vec3 eyePosition;
 uniform vec4 burn[8]; uniform vec2 burnState[8]; uniform float burnOn;
 uniform vec4 spellLight; uniform vec4 shrinePlane; uniform vec3 tint; uniform float voidLevel; uniform float grayLevel; uniform float dread; uniform vec3 dreadCol;
 float hash(vec2 p) {
@@ -4624,6 +4635,11 @@ painted=mix(painted,night,domainTint);
 painted=mix(painted,painted*vec3(.14,.30,.56)+vec3(.018,.034,.12)*edge,voidLevel*.28);
 painted=mix(painted,painted*(.28+.55*dreadCol),dread*.8);
 vec3 outc=mix(painted,mix(mix(vec3(.68,.83,.99),dreadCol*.22,dread),vec3(.06,.015,.09),max(domainTint,voidLevel)),fog*.82);
+if(domainTint>0.0&&domainEdge>0.0){
+vec2 rimAt=vWorld.xz-shrinePlane.xy;float rim=length(rimAt)-domainEdge,lick=noise(vec2(atan(rimAt.y,rimAt.x)*22.,clockTime*2.2+vWorld.y*1.6));
+outc=mix(outc,vec3(0.),smoothstep(-.25,.2,rim)*domainTint);
+outc+=domainTint*(vec3(1.,.2,.06)*exp(-abs(rim+.35)*(2.2+2.6*lick))+vec3(1.,.75,.3)*exp(-abs(rim+.35)*13.)*(.5+lick));
+}
 float lum=dot(outc,vec3(.299,.587,.114));
 gl_FragColor = vec4(mix(outc,vec3(lum*.92+.03),grayLevel),1.0);
 }`;
@@ -4644,7 +4660,7 @@ const modeUniform=gl.getUniformLocation(program,'surfaceMode');
 const farUniform=gl.getUniformLocation(program,'farCut');
 const timeUniform=gl.getUniformLocation(program,'clockTime');
 const domainUniform=gl.getUniformLocation(program,'domainTint');
-const shrineLoc=gl.getUniformLocation(program,'shrinePlane');
+const shrineLoc=gl.getUniformLocation(program,'shrinePlane'),edgeLoc=gl.getUniformLocation(program,'domainEdge');
 const tintLoc=gl.getUniformLocation(program,'tint'),voidLoc=gl.getUniformLocation(program,'voidLevel'),grayLoc=gl.getUniformLocation(program,'grayLevel'),dreadLoc=gl.getUniformLocation(program,'dread'),dreadColLoc=gl.getUniformLocation(program,'dreadCol');
 const spellLightUniform=gl.getUniformLocation(program,'spellLight');
 const eyeUniform=gl.getUniformLocation(program,'eyePosition');
@@ -4855,6 +4871,23 @@ return e?ease((e.age-1.36)/.95)*ease((e.life-e.age)/.8):0;
 function domainLight(){
 const e=castEffects.find(q=>q.kind==='Malevolent Shrine');
 return e?ease((e.age-.1)/.9)*(1-ease((e.age-9)/1)):0;
+}
+const DOMAIN_R=18,domainRadius=e=>mix(64,DOMAIN_R,ease((e.age-.9)/1.9));
+function sealDomain(e){
+if(e.age<.9||e.age>9.4)return;
+const c=e.at||e.p,R=domainRadius(e)-.9;
+const hold=(x,z,r)=>{const dx=x-c[0],dz=z-c[2],l=Math.hypot(dx,dz);return l>r?[c[0]+dx/l*r,c[2]+dz/l*r,dx/l,dz/l]:null};
+const h=hold(p[0],p[2],R);
+if(h){p[0]=h[0];p[2]=h[1];p[1]=Math.max(p[1],under(p[0],p[2],p[1]+1.2));const out=vel[0]*h[2]+vel[2]*h[3];if(out>0){vel[0]-=h[2]*out;vel[2]-=h[3]*out}
+if(Math.random()<.4)spark([p[0]+h[2]*.6,p[1]+1+Math.random(),p[2]+h[3]*.6],'#ff5a2a',2,3)}
+for(const b of bosses){
+if(b.state==='dead'||b.minor&&e.age>2.8&&!(e.inside||(e.inside=new Set())).has(b)&&Math.hypot(b.x-c[0],b.z-c[2])>R+1)continue;
+if(b.minor&&Math.hypot(b.x-c[0],b.z-c[2])>DOMAIN_R+8&&!e.inside?.has(b))continue;
+(e.inside||(e.inside=new Set())).add(b);
+const q=hold(b.x,b.z,Math.max(3,R-.5*b.scale));if(!q)continue;
+b.x=q[0];b.z=q[1];const g=under(b.x,b.z,b.y+1.2);if(b.y<g)b.y=g;
+if(e.age>2.8&&!(e.warn>sceneTime)){e.warn=sceneTime+1.6;floatText('No way out',center(b,2.3),'stagger');spark(center(b,1),'#ff5a2a',12,6)}
+}
 }
 const fireRenderer=createFireRenderer(gl);
 const decal=(()=>{
@@ -6303,7 +6336,7 @@ continue;
 if(e.kind==='Divine Flame'){if(e.impact&&!bh[b.id]&&e.hit&&inReach(b,e.hit.p,11)){bh[b.id]=1;damageBoss(b,340,'crit')}continue}
 if(e.kind==='Malevolent Shrine'){
 const c=e.at||e.p,lp=bh[b.id]||0;
-if(e.pulse>lp){bh[b.id]=e.pulse;if(Math.hypot(b.x-c[0],b.z-c[2])<17)damageBoss(b,52*(e.pulse-lp),'spell')}
+if(e.pulse>lp){bh[b.id]=e.pulse;if(Math.hypot(b.x-c[0],b.z-c[2])<DOMAIN_R+1)damageBoss(b,52*(e.pulse-lp),'spell')}
 continue;
 }
 if((e.kind==='Earth'||e.kind==='Bloom')&&!bh[b.id]&&e.p&&e.age<.5&&inReach(b,e.p,3.4)){bh[b.id]=1;damageBoss(b,e.kind==='Earth'?95:70,'spell');continue}
@@ -7160,9 +7193,17 @@ b.hover=true;b.vy=0;b.y+=(g+Math.min(7.2,room-2.2*b.scale)+.4*Math.sin(sceneTime
 const SOUL_END=8.1;
 function heartSound(at=0){try{const c=audioContext;if(!c)return;const n=c.currentTime+.01+at;toneGrain(c,c.destination,n,.2,'sine',74,38,.42);toneGrain(c,c.destination,n+.17,.24,'sine',62,32,.3)}catch(_){}}
 function lockSound(i){try{const c=audioContext;if(!c)return;const n=c.currentTime+.01;noiseGrain(c,c.destination,n,.16,'bandpass',900+i*140,260,.34,1.2);toneGrain(c,c.destination,n,.3,'triangle',120+i*14,58,.26);toneGrain(c,c.destination,n+.02,.6,'sine',523*Math.pow(1.122,i),500*Math.pow(1.122,i),.05)}catch(_){}}
+const SOUND_HOME='https://wkjnadjkwa.github.io/wad/',OWN_VOLUME={domain:1,laugh:1},ownSounds={};
+for(const name of ['domain','laugh'])fetch(SOUND_HOME+name+'.mp3',{cache:'no-cache'}).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&new OfflineAudioContext(2,1,44100).decodeAudioData(b)).then(b=>{if(b)ownSounds[name]=b}).catch(()=>{});
+function playOwn(name,ctx,longest){
+const b=ownSounds[name];if(!b)return false;
+const s=ctx.createBufferSource(),g=ctx.createGain(),n=ctx.currentTime,end=Math.min(b.duration,longest);
+s.buffer=b;g.gain.setValueAtTime(OWN_VOLUME[name],n);g.gain.setValueAtTime(OWN_VOLUME[name],n+Math.max(0,end-.4));g.gain.linearRampToValueAtTime(0,n+end);
+s.connect(g);g.connect(ctx.destination);s.start(n,0,end);return true;
+}
 function laughSound(ctx=audioContext){
 try{
-if(!ctx)return;const n=ctx.currentTime+.03,bus=ctx.createGain(),echo=ctx.createDelay(1),fb=ctx.createGain(),wet=ctx.createGain();
+if(!ctx||playOwn('laugh',ctx,6))return;const n=ctx.currentTime+.03,bus=ctx.createGain(),echo=ctx.createDelay(1),fb=ctx.createGain(),wet=ctx.createGain();
 bus.gain.value=1.5;echo.delayTime.value=.19;fb.gain.value=.36;wet.gain.value=.34;bus.connect(ctx.destination);bus.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(wet);wet.connect(ctx.destination);
 const ha=(t,f,d,loud,open)=>{
 const at=n+t,env=ctx.createGain();env.gain.setValueAtTime(.0001,at);env.gain.exponentialRampToValueAtTime(loud,at+.028);env.gain.setValueAtTime(loud,at+d*.45);env.gain.exponentialRampToValueAtTime(.0001,at+d);env.connect(bus);
@@ -7226,8 +7267,8 @@ eye[1]=Math.max(eye[1],under(eye[0],eye[2],eye[1]+1)+.3);return {eye,at:m,lens:5
 }
 function drawSoul(){
 const f=soul.fly,spin=realTime*(f?26:1.2);
-if(f){const a0=spin,tilt=.35;fighter.dawnCrown((a,r)=>[f.p[0]+Math.cos(a+a0)*r,f.p[1]+Math.sin(a+a0)*r*tilt,f.p[2]+Math.sin(a+a0)*r],f.hold?2.7:2.1,0,1)}
-if(soul.t>=0&&soul.kind===2&&soul.t<4.4){const k=ease((soul.t-.35)/2.1),y=mix(11,1.95,k),s=mix(3.4,1,k),c=Math.cos(face),n=Math.sin(face);if(soul.t>.35)fighter.dawnCrown((a,r)=>[p[0]+c*Math.cos(a)*r+n*.3,p[1]+y+Math.sin(a)*r,p[2]-n*Math.cos(a)*r+c*.3],s,realTime*3,1)}
+if(f){const a0=spin,tilt=.35;fighter.dawnCrown((a,r,h=0)=>[f.p[0]+Math.cos(a+a0)*r,f.p[1]+Math.sin(a+a0)*r*tilt+h*.6,f.p[2]+Math.sin(a+a0)*r],f.hold?2.7:2.1,0,1)}
+if(soul.t>=0&&soul.kind===2&&soul.t<4.4){const k=ease((soul.t-.35)/2.1),y=mix(11,2.36,k),s=mix(4.2,1.12,k),tip=mix(.75,.3,k),c=Math.cos(face),n=Math.sin(face),tc=Math.cos(tip),tn=Math.sin(tip);if(soul.t>.35)fighter.dawnCrown((a,r,h=0)=>{const X=Math.cos(a)*r,Q=Math.sin(a)*r,Z=.03+Q*tc-h*tn;return [p[0]+c*X+n*Z,p[1]+y+h*tc+Q*tn,p[2]-n*X+c*Z]},s,realTime*3,1)}
 }
 function beginAscend(b){
 soul.kind=soul.next=((soul.next??Math.floor(Math.random()*3))+1)%3;soul.still=soul.crownCd=soul.breakCd=0;soul.fly=soul.rush=null;soul.far=0;
@@ -7307,7 +7348,7 @@ for(const o of [0,2.1]){let c=P(0);for(let j=1;j<=n;j++){const k=j/n,d=P(k),w=.2
 if(a.held)for(let i=0;i<5;i++){const q=i*1.257,r=.24;limb([Z[0]+Math.cos(q)*r,Z[1]-.1+i*.05,Z[2]+Math.sin(q)*r],[Z[0]+Math.cos(q+1.3)*r,Z[1]-.05+i*.05,Z[2]+Math.sin(q+1.3)*r],.07,.06,'#4f5a30')}}
 }
 function tollSound(){
-try{const c=audioContext;if(!c)return;const n=c.currentTime+.02,bus=c.createGain();bus.gain.value=.9;bus.connect(c.destination);
+try{const c=audioContext;if(!c||playOwn('domain',c,10))return;const n=c.currentTime+.02,bus=c.createGain();bus.gain.value=.9;bus.connect(c.destination);
 [[.05,98]].forEach(([d,f],i)=>{[[.5,.2,4],[1,.24,3.4],[1.183,.12,2.6],[1.506,.1,2],[2,.09,1.7],[2.74,.05,1.1],[3.76,.03,.7]].forEach(([k,g,len])=>toneGrain(c,bus,n+d,len,'sine',f*k*1.003,f*k,g*(1+i*.15)));noiseGrain(c,bus,n+d,.09,'bandpass',1900,600,.12,1)});
 for(let i=0;i<12;i++)noiseGrain(c,bus,n+.95+i*.145,.24,'bandpass',700+i*70,1900,.05,.8);
 [49,58.3,73.4,98].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain(),l=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=f*(1+i*.002);l.type='lowpass';l.frequency.setValueAtTime(140,n);l.frequency.setValueAtTime(140,n+.9);l.frequency.exponentialRampToValueAtTime(1100,n+2.75);l.frequency.exponentialRampToValueAtTime(150,n+4.6);l.frequency.exponentialRampToValueAtTime(700,n+7);l.frequency.exponentialRampToValueAtTime(90,n+9.2);g.gain.setValueAtTime(.0001,n);g.gain.setValueAtTime(.0001,n+.9);g.gain.exponentialRampToValueAtTime(.1,n+2.7);g.gain.exponentialRampToValueAtTime(.03,n+4.6);g.gain.exponentialRampToValueAtTime(.06,n+7);g.gain.exponentialRampToValueAtTime(.0001,n+9.3);o.connect(l);l.connect(g);g.connect(bus);o.start(n);o.stop(n+9.4)});
@@ -8283,6 +8324,7 @@ if(e.impact&&e.pops<5&&e.age-timing.charge-timing.flight>.22+e.pops*.17){
 const a=e.pops*2.4+e.p[0],r=2.6+e.pops*.55,x=e.p[0]+Math.cos(a)*r,z=e.p[2]+Math.sin(a)*r,at=[x,under(x,z,e.p[1])+.5,z];
 e.pops++;emberBurst(at,9,'#ffb648');smokeBurst(at,2,'#4a3a33',.8);roarSound(.4,.12,70,1500);quake=Math.max(quake,.4);
 }
+if(e.kind==='Malevolent Shrine')sealDomain(e);
 if(e.kind==='Malevolent Shrine'&&e.age>=.65&&!e.rising){
 e.rising=true;roarSound(2.0,.15,90,500);
 }
@@ -8944,7 +8986,7 @@ const vp=multiply(perspective(fov,canvas.width/canvas.height,.08,180),lookAt(eye
 gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 drawSky(eye,focus,fov,canvas.width/canvas.height,sceneTime);
 gl.uniformMatrix4fv(vpUniform,false,new Float32Array(vp));
-gl.uniform1f(domainUniform,domainLight());
+gl.uniform1f(domainUniform,domainLight());gl.uniform1f(edgeLoc,shrineCast?domainRadius(shrineCast):0);
 const facing=shrineCast?.facing||[0,0,-1];
 gl.uniform4fv(shrineLoc,shrineCast?[shrineCast.at[0],shrineCast.at[2],facing[0],facing[2]]:[0,0,0,-1]);
 gl.uniform1f(timeUniform,sceneTime);gl.uniform3fv(eyeUniform,eye);
