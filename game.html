@@ -697,7 +697,7 @@ addEventListener('click',e=>{if(e.target.closest('#fullBtn,#fullHud'))window.goF
 <header>
 <div id="mini" hidden><canvas id="miniMap" width="336" height="336"></canvas><kbd>M</kbd></div><div id="wayMark" hidden><i></i><span></span></div>
 <div class="wordmark">Merefield <span> / </span><small id="place">Arcane valley</small></div>
-<span><button id="fullHud" class="quiet" type="button" style="pointer-events:auto"><kbd>H</kbd> Full screen</button> <button id="menuButton" class="quiet"><kbd>P</kbd> Menu</button></span>
+<span><button id="fullHud" class="quiet" type="button" style="pointer-events:auto"><kbd>H</kbd> Full screen</button> <button id="menuButton" class="quiet"><kbd>Esc</kbd> Menu</button></span>
 </header>
 <div class="aim" aria-hidden="true"></div>
 <div id="riseHud"><span class="lvl">1</span><div><div class="xp"><i></i></div><div class="mana"><i></i><b></b></div></div><em class="pts" hidden></em></div>
@@ -863,7 +863,7 @@ addEventListener('click',e=>{if(e.target.closest('#fullBtn,#fullHud'))window.goF
 <div><kbd>E</kbd><span>Talk, trade, open doors and chests, enter dungeons</span></div><div><kbd>B</kbd><span>Swap the bar between powers and items · right click uses the item</span></div><div><kbd>I</kbd><span>Inventory, swords and wares · the creative menu in a creative world</span></div><div><kbd>N</kbd><span>Swap power set</span></div>
 <div><kbd>R</kbd><span>Boss fights: start the round over</span></div>
 </div>
-<p class="footnote" id="footnote">H is full screen and C frees the cursor. Hold right click to delay a power. For Cleave, draw up to five cuts with left-drag, then let go or press Enter. F cancels.</p>
+<p class="footnote" id="footnote">Esc opens and closes the menu. H is full screen and C frees the cursor. Hold right click to delay a power. For Cleave, draw up to five cuts with left-drag, then let go or press Enter. F cancels.</p>
 </section>
 </div>
 <script>
@@ -5581,8 +5581,19 @@ pitch=clamp(pitch+dy*.004,air.on?-1.35:-.65,air.on?1.42:1.22);
 }
 const FILMS=new Set(['Hollow Purple','Malevolent Shrine','Unlimited Void']);
 function captureLook(){
-if(!playing||cursorMode||document.pointerLockElement===canvas)return;
-try{canvas.requestPointerLock?.()?.catch(()=>{lockDenied=true})}catch(_){lockDenied=true}
+if(!playing||cursorMode||document.pointerLockElement===canvas||!document.hasFocus())return;
+try{canvas.requestPointerLock?.()?.catch(()=>{})}catch(_){lockDenied=true}
+}
+let escAt=-9e9,lockMiss=0;
+function lockFailed(){if(performance.now()-escAt>1500&&++lockMiss>12)lockDenied=true}
+function escape(){
+if(performance.now()-escAt<300)return;escAt=performance.now();
+if(!playing){if(started)menu(false);return}
+if(downed>0&&!$('deathPanel').hidden)return;
+if(travelOpen)travelMenu(false);
+else if(spells.open)showBook(false);
+else if(brush.active){brush.cancel();keys.clear();captureLook()}
+else if(!life.key('Escape'))menu(true);
 }
 function setCursor(on){
 cursorMode=on;drag=null;
@@ -5683,7 +5694,8 @@ if(open)$('deathPanel').hidden=true;
 if(open){releaseCharge();brush.clear();spells.show(false);travelOpen=false;$('travel').hidden=true;setCursor(false);}
 $('overlay').hidden=!open;$('hud').hidden=open;
 if(open) {
-setCursor(true);
+if(bagOpen)openBag(false);setCursor(true);
+if(document.pointerLockElement)document.exitPointerLock();
 if(started) {
 page=net.live?'online':'';try{vault.save(true);paintMenu()}catch(_){}
 }
@@ -6418,8 +6430,10 @@ addEventListener('keydown',e=>{
 const code=keyCode(e);
 if(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(code) && playing)e.preventDefault();
 if(e.repeat)return;
-if(/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')&&e.target.type!=='checkbox')return;
-if(code==='KeyP' && started){menu(playing);return;}
+const typing=/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')&&e.target.type!=='checkbox';
+if(e.ctrlKey||e.altKey||e.metaKey){if(code==='Escape'||e.metaKey||e.altKey&&code==='Tab'){if(playing)menu(true);return}}
+if(code==='Escape'){e.preventDefault();if(typing)e.target.blur();else escape();return}
+if(typing)return;
 if(!playing)return;
 if(soul.t>=0){if(soul.t>1&&(code==='Enter'||code==='Space'))soul.skip=1;return}
 if(downed>0){
@@ -6433,17 +6447,13 @@ if(code==='KeyH'&& !document.fullscreenElement){
 window.goFull();return;
 }
 if(code==='KeyM'&&!spells.open&&!bagOpen&&mode==='sandbox'){if(realm&&!travelOpen){toast('No map down here','','place');return}travelMenu(!travelOpen);return}
-if(travelOpen){
-if(code==='Escape')travelMenu(false);
-return;
-}
+if(travelOpen)return;
 if(life.key(code)){e.preventDefault();return}
 if(code==='KeyC'&&!spells.open&&!brush.active){
 setCursor(!cursorMode);if(!cursorMode)captureLook();return;
 }
 if(code==='Tab'){showBook(!spells.open);return;}
 if(spells.open){
-if(code==='Escape'){e.preventDefault();showBook(false);return;}
 if(code.startsWith('Digit'))spells.selectKey(code.slice(5));
 return;
 }
@@ -6452,7 +6462,7 @@ if(code==='KeyR'){if(!net.live&&mode!=='sandbox')reset();return;}
 if(code==='KeyX'){toggleFly();return}
 if(code==='KeyZ'){setHand(-gestureHand);return}
 if(brush.active){
-if(code==='KeyF'||code==='Escape'){e.preventDefault();brush.cancel();keys.clear();return;}
+if(code==='KeyF'){e.preventDefault();brush.cancel();keys.clear();return;}
 if(code==='Enter'){e.preventDefault();brush.commit();keys.clear();return;}
 if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(code)||net.live&&code==='Space')keys.add(code);
 return;
@@ -6530,20 +6540,25 @@ if(brush.active && e.button===0)brush.up(e.clientX,e.clientY,document.pointerLoc
 drag=null;
 });
 document.addEventListener('mousemove',e=>{
-if(document.pointerLockElement!==canvas)return;
+if(document.pointerLockElement!==canvas){
+if(playing&&!cursorMode&&!drag&&!brush.active&&!spells.open&&e.target===canvas)look(e.movementX,e.movementY);
+return;
+}
 if(cursorMode){movePointer(e.movementX,e.movementY);return}
 if(brush.active&&!brushLook){brush.move(e.movementX,e.movementY,0,0,true);return;}
 look(e.movementX,e.movementY);
 });
 document.addEventListener('pointerlockchange',()=>{
 const locked=document.pointerLockElement===canvas;
-if(wasLocked && !locked && brush.active)brush.cancel();
-brushLook=false;if(locked)lockDenied=false;
-wasLocked=locked;movePointer(0,0);
+const let_go=wasLocked&&!locked;
+brushLook=false;if(locked){lockDenied=false;lockMiss=0}
+wasLocked=locked;
+if(let_go&&playing)escape();else if(let_go&&brush.active)brush.cancel();
+movePointer(0,0);
 });
 canvas.addEventListener('pointercancel',()=>drag=null);
 canvas.addEventListener('lostpointercapture',()=>drag=null);
-document.addEventListener('pointerlockerror',()=>{lockDenied=true});
+document.addEventListener('pointerlockerror',lockFailed);
 const blocked=(x,z,y)=>world.blocked(x,z,y);
 function update(dt) {
 if(grab){
@@ -10116,7 +10131,8 @@ deathScreen(false);
 if(target!=='sandbox'){
 if(target!==mode||enteredDiff!==diffKey){bossPick=target;store('merefield-boss',target);enterMode(target)}else reset();
 }else{
-finale=null;downed=0;hp=HPMAX;iframes=1.5;
+finale=null;downed=0;hp=HPMAX;iframes=4;
+life.mem.resist=0;for(const b of [...life.L])if(b.who){if(b.state==='fight'){b.state='calm';b.foe=null}}else if(b.state!=='dead'&&Math.hypot(b.x-p[0],b.z-p[2])<60)life.drop(b);
 if(life.fell()){setCursor(false);canvas.focus();captureLook();return}
 const near=places.reduce((a,v)=>Math.hypot(v.x-p[0],v.z-p[2])<Math.hypot(a.x-p[0],a.z-p[2])?v:a);visit(near,true);
 }
