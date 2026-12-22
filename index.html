@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wad</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{height:100%;margin:0}
+body{display:grid;place-content:center;justify-items:center;gap:16px;background:linear-gradient(#2b2f4a,#7a5a5e 62%,#38452c 62%);color:#f6eedd;font:16px/1.4 Georgia,serif;text-align:center}
+button{font:700 22px Georgia,serif;color:#fff7e6;background:#a8321f;border:0;border-left:6px solid #ffc24a;padding:16px 34px;cursor:pointer}
+button:hover,button:focus-visible{background:#c23a22;outline:2px solid #ffc24a;outline-offset:3px}
+p{margin:0;min-height:1.4em}
+</style>
+</head>
+<body>
+<button id="go" type="button">Play</button>
+<p id="note" role="status">Opens in its own tab</p>
+<script>
+// The game is written straight into a blank tab, so there is no iframe anywhere.
+const note=document.getElementById('note');
+let game=null;
+const load=()=>game||(game=fetch('game.html').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{game=null;throw e}));
+load().catch(()=>{});
+document.getElementById('go').onclick=async()=>{
+  const w=window.open('about:blank','_blank');
+  if(!w){note.textContent='Allow pop-ups for this page, then press Play again.';return}
+  note.textContent='Loading…';
+  try{const t=await load();w.document.open();w.document.write(t);w.document.close();note.textContent='Playing in the other tab'}
+  catch(e){w.close();note.textContent='The game did not load. Check your connection and press Play again.'}
+};
+</script>
+</body>
+</html>
