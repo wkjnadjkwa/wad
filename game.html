@@ -510,7 +510,7 @@ body:has(#bossBar:not([hidden])) #toast{top:20%}#toast{position:fixed;left:50%;t
 #itemHud{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);display:none;pointer-events:auto}body.itemMode #itemHud{display:block}body.itemMode .spell-hud{display:none}
 .item-cap{display:flex;align-items:baseline;gap:12px;margin:0 0 7px 2px;color:#fff4de;text-shadow:0 1px 4px #000,0 0 2px #000;font:600 14px/1.2 var(--gothic);white-space:nowrap}.item-cap b{font:800 21px/1 var(--mincho)}.item-cap small{font:700 13px/1 var(--gothic);color:#e8c98a}
 #itemBar{display:flex;gap:7px}.item-slot{position:relative;width:58px;height:58px;padding:6px;border:0;border-radius:3px;background:#241f1bd9;box-shadow:inset 0 0 0 1px #ffffff1f}.item-slot svg{width:100%;height:100%;display:block}
-.item-slot.selected{transform:translateY(-4px);background:#4a3a24;box-shadow:inset 0 0 0 2px #ffd27a}.item-slot.worn{box-shadow:inset 0 0 0 2px #8fdcff}.item-slot.selected.worn{box-shadow:inset 0 0 0 2px #ffd27a,inset 0 0 0 4px #8fdcff}.wear{display:block;height:4px;margin-top:5px;background:linear-gradient(90deg,hsl(calc(var(--w)*110) 75% 52%) calc(var(--w)*100%),#0008 0)}.item-slot .wear{position:absolute;left:6px;right:6px;bottom:3px;margin:0}.item-slot.empty svg{filter:grayscale(1);opacity:.35}
+.item-slot.selected{transform:translateY(-4px);background:#4a3a24;box-shadow:inset 0 0 0 2px #ffd27a}.item-slot.worn{box-shadow:inset 0 0 0 2px #8fdcff}.item-slot.selected.worn{box-shadow:inset 0 0 0 2px #ffd27a,inset 0 0 0 4px #8fdcff}.wear{display:block;height:4px;margin-top:5px;background:linear-gradient(90deg,hsl(calc(var(--w)*110) 75% 52%) calc(var(--w)*100%),#0008 0)}.item-slot .wear{position:absolute;left:6px;right:6px;bottom:3px;margin:0}#armyHud{position:fixed;left:32px;top:252px;color:#fffaf0;font:700 13px/1.2 var(--gothic);text-shadow:0 1px 4px #000;cursor:pointer}#armyHud kbd{color:#ffcf7a;font:inherit}body.cinematic #armyHud,body.bossfilm #armyHud,body:not([data-mode=sandbox]) #armyHud{display:none}#sceneSub{position:fixed;left:50%;bottom:10vh;transform:translateX(-50%);z-index:6;max-width:min(760px,86vw);text-align:center;pointer-events:none;text-shadow:0 2px 10px #000,0 0 3px #000}#sceneSub small{display:block;color:#ffcf7a;font-weight:700;letter-spacing:.06em}#sceneSub p{margin:4px 0 0;color:#fffaf0;font-size:clamp(20px,2.5vw,30px);line-height:1.3}.world-head{margin:16px 0 8px;font-weight:700}.item-slot.empty svg{filter:grayscale(1);opacity:.35}
 .item-slot kbd{position:absolute;left:4px;top:3px;padding:0;border:0;background:none;box-shadow:none;color:#efe6d4b0;font-size:11px}.item-slot b{position:absolute;right:5px;bottom:3px;font:800 14px/1 var(--gothic);color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 #purse{position:fixed;left:24px;bottom:78px;display:flex;align-items:center;gap:7px;color:#ffe6a8;font:800 19px/1 var(--gothic);text-shadow:0 1px 3px #000}#purse[hidden],#wantedBar[hidden],#questLine[hidden],#talk[hidden],#bag[hidden]{display:none}#purse svg{width:22px;height:22px}
 body.rise #purse{bottom:122px}body.rise #wantedBar{bottom:121px}#wantedBar{position:fixed;left:116px;bottom:77px;display:flex;gap:3px}#wantedBar i{width:20px;height:23px;background:#1c1915b0;clip-path:polygon(50% 0,100% 16%,92% 66%,50% 100%,8% 66%,0 16%)}#wantedBar i.on{background:linear-gradient(#ff7a5a,#c22a1c)}
@@ -525,7 +525,7 @@ body.rise #purse{bottom:122px}body.rise #wantedBar{bottom:121px}#wantedBar{posit
 .rank-box{display:grid;gap:6px;margin-top:auto;padding-top:14px}.rank-box b{font:800 24px/1 var(--mincho);color:#ffe08a}.rank-box i{height:9px;background:linear-gradient(90deg,#ffd27a calc(var(--k)*100%),#3a3228 0)}.rank-box span{font:500 14px/1.3 var(--gothic);color:#c4b596}.land-list h3{margin:10px 0 0;font:800 18px/1 var(--mincho);color:#ffe08a}.task-row.alert{background:#4a1f1c}.land-top{display:flex;gap:14px;align-items:center;padding:12px 14px;background:#2a241e}.land-top i{width:34px;height:44px;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}.land-top b{display:block;font:800 23px/1.1 var(--mincho);color:#fff4de}.land-top span{font:600 14.5px/1.3 var(--gothic);color:#dccfb6}.land-foot{display:grid;gap:6px;margin-top:auto}
 .fame h3{margin:6px 0 0!important}
 #deeds li b{white-space:nowrap}#deeds .goal span{color:#bfeaff}
-#bubs{position:fixed;inset:0;pointer-events:none;z-index:4}.bub{position:absolute;left:0;top:0;max-width:240px;padding:7px 12px;border-radius:14px;background:#fffaf0;color:#1c1915;font:700 14.5px/1.3 var(--gothic);box-shadow:0 3px 12px #0006;text-align:center}.bub::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#fffaf0;transform:rotate(45deg)}
+#bubs{position:fixed;inset:0;pointer-events:none;z-index:4}.bub{position:absolute;left:0;top:0;max-width:240px;padding:7px 12px;border-radius:14px;transform-origin:50% 100%;background:#fffaf0;color:#1c1915;font:700 14.5px/1.3 var(--gothic);box-shadow:0 3px 12px #0006;text-align:center}.bub::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#fffaf0;transform:rotate(45deg)}
 #fadeOut{position:fixed;inset:0;z-index:30;background:#08070a;opacity:0;pointer-events:none;transition:opacity .25s}#fadeOut.on{opacity:1}
 #bag{position:fixed;inset:0;margin:auto;z-index:19;width:min(1000px,95vw);height:min(640px,92vh);display:flex;flex-direction:column;background:#1b1714;color:#fff4de;box-shadow:0 0 0 100vmax #0b0a0ea8,0 20px 70px #000}
 #bag header{display:flex;align-items:center;gap:18px;padding:14px 20px;background:#12100e}#bag h2{margin:0;font:800 28px/1 var(--mincho)}#bag nav{display:flex;gap:4px;flex:1}#bag nav button,.bag-btn,#bag .x{padding:10px 14px;border:0;border-radius:2px;background:#2e2822;color:#fff4de;font:700 15px/1.1 var(--gothic)}#bag nav button[aria-pressed=true]{background:#ffd27a;color:#2a1c05}
@@ -759,7 +759,7 @@ addEventListener('click',e=>{if(e.target.closest('#fullBtn,#fullHud'))window.goF
 <span><kbd>F</kbd> Guard</span>
 <span><kbd>G</kbd> Grab / throw</span>
 <span><kbd>TAB</kbd> Soul menu</span>
-<span><kbd>M</kbd> Map</span><span><kbd>C</kbd> Cursor</span><span><kbd>H</kbd> Fullscreen</span><span><kbd>,</kbd> First person</span><span><kbd>- +</kbd> Output</span>
+<span><kbd>M</kbd> Map</span><span><kbd>C</kbd> Cursor</span><span><kbd>H</kbd> Fullscreen</span><span><kbd>,</kbd> First person</span><span><kbd>- +</kbd> Output</span><span><kbd>.</kbd> Army orders</span>
 <span><kbd>E</kbd> Talk / open</span><span><kbd>B</kbd> Items or powers</span><span><kbd>I</kbd> Inventory</span>
 <span><kbd>R</kbd> Restore</span>
 </div>
@@ -898,7 +898,7 @@ addEventListener('click',e=>{if(e.target.closest('#fullBtn,#fullHud'))window.goF
 <div><kbd>CLICK ×3</kbd><span>Jab, cross, uppercut</span></div>
 <div><kbd>X</kbd><span>Fly, once you are a Demon Lord (always in creative) · Shift speeds up · Space climbs · punch or cast while flying · in survival a hard hit knocks you down</span></div><div><kbd>R</kbd><span>Your first special move, from level 8 in survival. J, Y and N are the next three, one for each awakening. The Tab menu shows what they do</span></div><div><kbd>O</kbd><span>Show or hide your aura</span></div><div><kbd>P</kbd><span>Hide or show your true form, so nobody suspects you</span></div><div><kbd>U</kbd><span>Rite of return, or of descent once you rule below</span></div><div><kbd>L</kbd><span>Tasks</span></div>
 <div><kbd>V</kbd><span>Rush</span></div><div><kbd>T</kbd><span>Lock on to an enemy · flick the mouse to switch</span></div><div><kbd>PUNCH → CAST</kbd><span>Linked power: faster and stronger with every hit before it</span></div><div><kbd>Q → CLICK</kbd><span>Flash step behind a locked enemy</span></div><div><kbd>G</kbd><span>Climb a staggered boss and strike its head</span></div><div><kbd>E</kbd><span>Throw the crown (unbound Warden)</span></div><div><kbd>Y</kbd><span>Four-hand break (unbound Warden)</span></div>
-<div><kbd>TAB / WHEEL</kbd><span>Status, abilities, unlocks and evolution / change power</span></div><div><kbd>Z</kbd><span>Cast with the other hand</span></div><div><kbd>M</kbd><span>Map and waypoint</span></div><div><kbd>,</kbd><span>First person or third person</span></div><div><kbd>- / +</kbd><span>Survival: your output. More of it hits harder and breaks more, but burns far more mana, stamina and food</span></div>
+<div><kbd>TAB / WHEEL</kbd><span>Status, abilities, unlocks and evolution / change power</span></div><div><kbd>Z</kbd><span>Cast with the other hand</span></div><div><kbd>M</kbd><span>Map and waypoint</span></div><div><kbd>,</kbd><span>First person or third person</span></div><div><kbd>- / +</kbd><span>Survival: your output. Opens with your awakenings. Hits harder and breaks more, but every blow and power eats a lot of mana</span></div>
 <div><kbd>E</kbd><span>Talk, trade, open doors and chests, enter dungeons</span></div><div><kbd>B</kbd><span>Swap the bar between powers and items · right click uses the item</span></div><div><kbd>I</kbd><span>Inventory, swords and wares · the creative menu in a creative world</span></div>
 <div><kbd>R</kbd><span>Boss fights: start the round over</span></div>
 </div>
@@ -2999,8 +2999,9 @@ if(!groups.get(id).some(q=>q.alive))removeGroup(id);
 if(dirty.size)rebuildStructures(dirty,true);
 return tested.size;
 }
+function groupAt(p){let g=null,d0=1.9;for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++)for(const q of buckets.get(key(Math.floor(p[0]/4)+x,Math.floor(p[2]/4)+z))||[])if(q.alive){const d=distanceTo(q,p);if(d<d0){d0=d;g=q.group}}return g}
 function breakAt(hit) {
-if(!hit)return;
+if(!hit||hit.type==='piece'&&!groups.has(hit.group))return;
 const r=random((performance.now()*1000)>>>0),p=hit.p;
 if(hit.type==='piece'){
 let removed=false;
@@ -3910,7 +3911,7 @@ for(const t of structureMeshes.values())freeMesh(t.mesh);structureMeshes.clear()
 for(const m of [rubbleMesh,crackMesh,bloomMesh,backdrop])freeMesh(m);rubbleMesh=crackMesh=bloomMesh=null;
 }
 if(OPEN)focus(0,0);
-return {snapshot,revive,stream,filled,ready:(x,z)=>!OPEN||landAt(x,z).ready,landAt:(x,z)=>OPEN?landAt(x,z).k:'',get villages(){return villages},get marks(){return marks},lavaAt,get cone(){return OPEN&&focusAt?lands.get(focusAt).g.cone:null},get dungeons(){return dungeons},get nests(){return nests},pathDistance,riverDistance,pondDistance,rooms,lamps,chests,arena:ARENA,biomeId:(x,z)=>biomeAt(x,z),biomeName:(x,z)=>HELL?'The underworld':CRYPT?'Dungeon':BIO[biomeAt(x,z)].n,get broken(){return broken},dispose,waterY,purpleSweep,bore,fill,floorUnder,wallAt,solidAt,setFields:list=>{fields=list},grabAt,moveGrab,releaseGrab,bounds,ground,terrainColor,blocked,camWall,floorAt,stepHeight,interact,doorPrompt,rayHit,breakAt,slashAt,cleave,earth,bloom,mend,update,restore,draw};
+return {snapshot,revive,stream,filled,ready:(x,z)=>!OPEN||landAt(x,z).ready,landAt:(x,z)=>OPEN?landAt(x,z).k:'',get villages(){return villages},get marks(){return marks},lavaAt,get cone(){return OPEN&&focusAt?lands.get(focusAt).g.cone:null},get dungeons(){return dungeons},get nests(){return nests},pathDistance,riverDistance,pondDistance,rooms,lamps,chests,arena:ARENA,biomeId:(x,z)=>biomeAt(x,z),biomeName:(x,z)=>HELL?'The underworld':CRYPT?'Dungeon':BIO[biomeAt(x,z)].n,get broken(){return broken},dispose,waterY,purpleSweep,bore,fill,floorUnder,wallAt,solidAt,setFields:list=>{fields=list},grabAt,moveGrab,releaseGrab,bounds,ground,terrainColor,blocked,camWall,floorAt,stepHeight,interact,doorPrompt,rayHit,breakAt,groupAt,slashAt,cleave,earth,bloom,mend,update,restore,draw};
 }
 </script>
 <script>
@@ -5928,7 +5929,7 @@ const icon=$('pointer');
 icon.hidden=!cursorMode||document.pointerLockElement!==canvas;
 if(icon.hidden)return;
 mx=clamp(mx+dx,1,innerWidth-1);my=clamp(my+dy,1,innerHeight-1);
-icon.style.left=mx+'px';icon.style.top=my+'px';
+icon.style.left=mx+'px';icon.style.top=my+'px';if(travelOpen)chart.pull({clientX:mx,clientY:my});
 const next=document.elementFromPoint(mx,my)?.closest('button');
 if(next!==pointed){pointed?.classList.remove('pointed');next?.classList.add('pointed');pointed=next}
 }
@@ -5981,10 +5982,12 @@ c.strokeStyle='#3a3228';c.lineWidth=1;c.beginPath();for(let q=Math.ceil((cx-r)/s
 c.imageSmoothingEnabled=true;for(const s of sheets.values()){const x=X(s.i*LANDM-HALF),z=Z(s.j*LANDM-HALF),w=LANDM*ppm;if(x>W||z>H||x+w<0||z+w<0)continue;c.drawImage(s.img,x,z,w+.6,w+.6)}
 if(full){c.textAlign='center';const big=ppm>.55;c.font='700 '+(big?17:14)+'px "Kaisei Tokumin",serif';for(const v of [MERE,...towns]){if(!big&&v.size!=='city'&&v.size!=='town'&&v!==MERE&&!v.tribe)continue;if(!known(v.x,v.z))continue;const x=X(v.x),y=Z(v.z);if(x<-60||y<-20||x>W+60||y>H+20)continue;c.lineWidth=4;c.strokeStyle='#1c1915';c.fillStyle=life.mine?.(v.name)?'#a8f08a':v.tribe?'#ffb09a':v.size==='city'?'#ffe08a':'#fff4da';c.strokeText(v.name,x,y-14);c.fillText(v.name,x,y-14)}}
 const dot=(x,z,r,col)=>{c.beginPath();c.arc(X(x),Z(z),r,0,7);c.fillStyle=col;c.fill();c.lineWidth=1.5;c.strokeStyle='#1c1915';c.stroke()};
-for(const b of bosses){if(b.state==='dead'||!b.remote&&(b.state!=='fight'&&Math.hypot(b.x-p[0],b.z-p[2])>45||!known(b.x,b.z)))continue;dot(b.x,b.z,b.remote?5.5:b.elite?4.5:3.5,b.remote?'#5ab8ff':b.elite?'#ffc23a':'#e8384c')}
+for(const b of bosses){if(b.ally){if(b.state!=='dead'&&!b.ally.npc)dot(b.x,b.z,3.6,'#7be07a');continue}if(b.state==='dead'||!b.remote&&(b.state!=='fight'&&Math.hypot(b.x-p[0],b.z-p[2])>45||!known(b.x,b.z)))continue;dot(b.x,b.z,b.remote?5.5:b.elite?4.5:3.5,b.remote?'#5ab8ff':b.elite?'#ffc23a':'#e8384c')}
 hero.eachOrb(o=>{if(!known(o.x,o.z))return;const x=X(o.x),y=Z(o.z);if(x<0||y<0||x>W||y>H)return;c.fillStyle='#8ff4ff';c.strokeStyle='#0f3440';c.lineWidth=1.2;c.beginPath();c.moveTo(x,y-5);c.lineTo(x+3.6,y);c.lineTo(x,y+5);c.lineTo(x-3.6,y);c.closePath();c.fill();c.stroke()});
 if(way){let x=X(way[0]),y=Z(way[1]);{const dx=x-W/2,dy=y-H/2,m=Math.max(Math.abs(dx),Math.abs(dy)),L=W/2-13;if(m>L){x=W/2+dx/m*L;y=H/2+dy/m*L}}
 c.fillStyle='#ffc23a';c.strokeStyle='#1c1915';c.lineWidth=2;c.beginPath();c.moveTo(x,y+2);c.lineTo(x-7,y-11);c.arc(x,y-13,7.6,2.75,.4);c.closePath();c.fill();c.stroke();c.beginPath();c.arc(x,y-13,2.6,0,7);c.fillStyle='#1c1915';c.fill();if(full&&mark){c.font='700 15px "Kaisei Tokumin",serif';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#1c1915';c.strokeText(mark,x,y-28);c.fillStyle='#ffd27a';c.fillText(mark,x,y-28)}}
+const m_=life.march;if(m_){let x=X(m_.x),y=Z(m_.z);c.save();c.setLineDash([7,6]);c.lineWidth=2.5;c.strokeStyle='#7be07a';c.beginPath();c.moveTo(x,y);c.lineTo(X(p[0]),Z(p[2]));if(!net.live||life.mem.land.lead===net.me)c.stroke();c.restore();
+const dx=x-W/2,dy=y-H/2,m=Math.max(Math.abs(dx),Math.abs(dy)),E=W/2-20;if(m>E){x=W/2+dx/m*E;y=H/2+dy/m*E}c.fillStyle='#7be07a';c.strokeStyle='#1c1915';c.lineWidth=2;c.beginPath();c.moveTo(x-6,y+10);c.lineTo(x-6,y-12);c.lineTo(x+12,y-7);c.lineTo(x-3.5,y-1);c.lineTo(x-3.5,y+10);c.closePath();c.fill();c.stroke();c.font='700 13px "Kaisei Tokumin",serif';c.textAlign='center';c.lineWidth=4;c.strokeText(m_.n,x+9,y+11);c.fillText(m_.n,x+9,y+11)}
 c.save();c.translate(X(p[0]),Z(p[2]));c.rotate(-yaw);c.beginPath();c.moveTo(0,-10);c.lineTo(7,8);c.lineTo(0,4);c.lineTo(-7,8);c.closePath();c.fillStyle='#fffaf0';c.strokeStyle='#1c1915';c.lineWidth=2;c.fill();c.stroke();c.restore();
 }
 const cam=()=>view||(view={x:p[0],z:p[2],k:1}),mini=()=>sheet($('miniMap').getContext('2d'),336,2.7,p[0],p[2],false),big=()=>{const v=cam();sheet($('bigMap').getContext('2d'),768,v.k,v.x,v.z,true)};
@@ -6002,14 +6005,15 @@ if((draw-=dt)<0){draw=travelOpen?.05:.09;travelOpen?big():mini()}
 }
 function set(w,name=''){way=w;mark=w?name:'';$('clearWay').disabled=!w;if(travelOpen)big()}
 const B=$('bigMap'),off=e=>{const r=B.getBoundingClientRect();return [((e.clientX||mx)-r.left-r.width/2)*768/r.width,((e.clientY||my)-r.top-r.height/2)*768/r.height]};
-B.addEventListener('pointerdown',e=>{const v=cam(),o=off(e);drag={o,x:v.x,z:v.z,far:0};try{B.setPointerCapture(e.pointerId)}catch(_){}});
-B.addEventListener('pointermove',e=>{if(!drag)return;const v=cam(),o=off(e),dx=o[0]-drag.o[0],dy=o[1]-drag.o[1];drag.far=Math.max(drag.far,Math.hypot(dx,dy));if(drag.far>6){v.x=drag.x-dx/v.k;v.z=drag.z-dy/v.k}});
-B.addEventListener('click',e=>{const far=drag?.far||0;drag=null;if(far>6)return;const v=cam(),o=off(e),x=v.x+o[0]/v.k,z=v.z+o[1]/v.k;clickSound(0,1.4);set(way&&Math.hypot(way[0]-x,way[1]-z)<14/v.k?null:[x,z])});
-addEventListener('pointerup',()=>setTimeout(()=>drag=null));
+const press=e=>{const v=cam();drag={o:off(e),x:v.x,z:v.z,far:0};B.style.cursor='grabbing'},
+pull=e=>{if(!drag)return;const v=cam(),o=off(e),dx=o[0]-drag.o[0],dy=o[1]-drag.o[1];drag.far=Math.max(drag.far,Math.hypot(dx,dy));if(drag.far>6){v.x=drag.x-dx/v.k;v.z=drag.z-dy/v.k;big()}},
+release=e=>{const d=drag;drag=null;B.style.cursor='';if(!d||d.far>6)return;const v=cam(),o=off(e),x=v.x+o[0]/v.k,z=v.z+o[1]/v.k;clickSound(0,1.4);set(way&&Math.hypot(way[0]-x,way[1]-z)<14/v.k?null:[x,z])};
+B.addEventListener('pointerdown',e=>{if(e.button)return;press(e);try{B.setPointerCapture(e.pointerId)}catch(_){}});
+B.addEventListener('pointermove',pull);B.addEventListener('pointerup',release);B.addEventListener('pointercancel',()=>{drag=null;B.style.cursor=''});
 B.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const o=off(e);zoom(e.deltaY<0?1.2:1/1.2,o[0],o[1])},{passive:false});
 $('mapIn').onclick=()=>zoom(1.4);$('mapOut').onclick=()=>zoom(1/1.4);$('mapMe').onclick=()=>{view=null;big()};
 $('clearWay').addEventListener('click',()=>set(null));
-return {load,dump,restore,step,big:()=>{view=view?{...view,x:p[0],z:p[2]}:null;$('mapSeed').textContent=worldSeed;$('clearWay').disabled=!way;big()},get way(){return way},get mark(){return mark},get towns(){return towns},set,known,get seen(){return count}};
+return {press,pull,release,load,dump,restore,step,big:()=>{drag=null;view=view?{...view,x:p[0],z:p[2]}:null;$('mapSeed').textContent=worldSeed;$('clearWay').disabled=!way;big()},get way(){return way},get mark(){return mark},get towns(){return towns},set,known,get seen(){return count}};
 })();
 function visit(v,keep){
 const gate=$('gate');gate.classList.remove('go');void gate.offsetWidth;gate.classList.add('go');
@@ -6834,7 +6838,7 @@ else if(!life.wheel(e.deltaY))spells.cycle(Math.sign(e.deltaY));
 },{passive:false});
 canvas.addEventListener('pointerdown',e=>{
 if(cursorMode){
-if(e.button===0&&document.pointerLockElement===canvas){movePointer(0,0);pointed?.click()}
+if(e.button===0&&document.pointerLockElement===canvas){movePointer(0,0);if(travelOpen&&!pointed&&document.elementFromPoint(mx,my)===$('bigMap'))chart.press({clientX:mx,clientY:my});else pointed?.click()}
 return;
 }
 if(!playing||spells.open)return;
@@ -6866,6 +6870,7 @@ look(e.clientX-drag[0],e.clientY-drag[1]);
 drag=[e.clientX,e.clientY];
 });
 canvas.addEventListener('pointerup',e=>{
+if(travelOpen&&e.button===0)chart.release({clientX:mx,clientY:my});
 if(e.button===2)brushLook=false;
 if(brush.active && e.button===0)brush.up(e.clientX,e.clientY,document.pointerLockElement===canvas);
 drag=null;
@@ -7003,11 +7008,12 @@ return {list,by:Object.fromEntries(list.map(n=>[n.id,n]))};
 })();
 let fpv=load('merefield-first',false)===true,firstNow=false;const realmFade=()=>loadingNow;
 function setView(v=!fpv){fpv=v;store('merefield-first',fpv);if(!fpv)pitch=clamp(pitch,-.65,1.22);for(const id of ['viewHud','viewBtn']){const b=$(id);if(b){b.setAttribute('aria-pressed',String(fpv));b.lastChild.textContent=id==='viewHud'?(fpv?' Third person':' First person'):'View · '+(fpv?'First person':'Third person')}}}
-const OUTS=[{n:'×1',lv:1,d:1,w:1,m:1,s:1},{n:'×1.5',lv:6,d:1.2,w:1.5,m:1.5,s:1.6},{n:'×2',lv:14,d:1.45,w:2,m:2.2,s:2.4},{n:'×3',lv:24,d:1.8,w:2.7,m:3.4,s:3.6},{n:'×4',lv:36,d:2.2,w:3.5,m:5,s:5}];
+const OUTS=[{n:'×1',f:0,d:1,w:1,m:1,s:1},{n:'×1.5',f:1,d:1.25,w:1.5,m:2.5,s:1.7},{n:'×2',f:3,d:1.55,w:2,m:4.5,s:2.6},{n:'×3',f:4,d:2,w:2.7,m:8,s:3.8},{n:'×4',f:4,lv:60,d:2.5,w:3.5,m:12,s:5}];
+const outOk=o=>life.form>=o.f&&hero.d.lvl>=(o.lv||1),OUTN={1:'your first awakening',3:'your second awakening',4:'your last awakening'};
 let stam=100,stamT=0,winded=false;
-const outI=()=>{if(!hero.on)return 0;let i=0;while(OUTS[i+1]&&hero.d.lvl>=OUTS[i+1].lv)i++;return Math.min(i,hero.d.out||0)},outNow=()=>OUTS[stam<=0?0:outI()];
-function spend(n,flat){if(!hero.on)return;const o=OUTS[outI()];stam=Math.max(0,stam-n*(flat?1:o.s));stamT=stam>0?.7:1.2;if(stam<=0&&!winded){winded=true;floatText('Out of breath',[p[0],p[1]+2.4,p[2]],'block')}if(!flat&&o.s>1&&life.mem.food>0)life.mem.food=Math.max(0,life.mem.food-n*(o.s-1)*.012)}
-function setOut(k){if(!hero.on)return;const i=outI()+k;if(i<0)return;const o=OUTS[i];if(!o){clickSound(0,.7);return}if(hero.d.lvl<o.lv){clickSound(0,.7);toast('Output '+o.n,'Opens at level '+o.lv,'deed');return}hero.d.out=i;hero.save();clickSound(0,1+i*.2);if(i)spark([p[0],p[1]+1,p[2]],'#ffd27a',8*i,5+i*2);toast('Output '+o.n,i?'Hits '+Math.round((o.d-1)*100)+'% harder, breaks more · costs '+o.m+'× mana and '+o.s+'× stamina':'Normal strength, normal cost','level')}
+const outI=()=>{if(!hero.on)return 0;let i=0;while(OUTS[i+1]&&outOk(OUTS[i+1]))i++;return Math.min(i,hero.d.out||0)},outNow=()=>OUTS[stam<=0||mana<3?0:outI()];
+function spend(n,flat){if(!hero.on)return;const o=OUTS[outI()];stam=Math.max(0,stam-n*(flat?1:o.s));stamT=stam>0?.7:1.2;if(stam<=0&&!winded){winded=true;floatText('Out of breath',[p[0],p[1]+2.4,p[2]],'block')}if(!flat&&o.m>1)mana=Math.max(0,mana-n*(o.m-1)*.22);if(!flat&&o.s>1&&life.mem.food>0)life.mem.food=Math.max(0,life.mem.food-n*(o.s-1)*.012)}
+function setOut(k){if(!hero.on)return;const i=outI()+k;if(i<0)return;const o=OUTS[i];if(!o){clickSound(0,.7);return}if(!outOk(o)){clickSound(0,.7);toast('Output '+o.n+' is locked',life.form<o.f?'Opens with '+OUTN[o.f]:'Opens at level '+o.lv,'deed');return}hero.d.out=i;hero.save();clickSound(0,1+i*.2);if(i)spark([p[0],p[1]+1,p[2]],'#ffd27a',8*i,5+i*2);toast('Output '+o.n,i?'Hits '+Math.round((o.d-1)*100)+'% harder, breaks more · costs '+o.m+'× mana and '+o.s+'× stamina':'Normal strength, normal cost','level')}
 const worldK=()=>Math.min(1.25,(.3+.014*Math.min(45,hero.d.lvl)+.06*life.form)*outNow().w),worn=new Map();
 function tough(k,a){
 if(!hero.on)return a;const s=worldK();
@@ -7130,7 +7136,7 @@ if(air.on){flown+=air.v*dt;if(flown>10){H.tell('fly',Math.round(flown));flown=0}
 if(d.deeds.length)d.deeds=[];
 if(dirty&&(dirty+=dt)>5)H.save();
 if((hud-=dt)<0){hud=.12;
-const m=H.max();b.querySelector('.mana i').style.transform=`scaleX(${clamp(mana/m,0,1)})`;b.querySelector('.mana b').textContent=Math.floor(mana)+' / '+m;{const s=$('lifeBar').querySelector('.stam');s.firstChild.style.transform='scaleX('+stam/100+')';s.classList.toggle('low',winded);const o=b.querySelector('.out b'),t='Output '+OUTS[outI()].n;if(o.textContent!==t){o.textContent=t;o.parentNode.dataset.o=outI()}}
+const m=H.max();b.querySelector('.mana i').style.transform=`scaleX(${clamp(mana/m,0,1)})`;b.querySelector('.mana b').textContent=Math.floor(mana)+' / '+m;{const s=$('lifeBar').querySelector('.stam');s.firstChild.style.transform='scaleX('+stam/100+')';s.classList.toggle('low',winded);const o=b.querySelector('.out b'),t='Output '+(OUTS[outI()].n)+(outOk(OUTS[1])?'':' · locked');if(o.textContent!==t){o.textContent=t;o.parentNode.dataset.o=outI()}}
 b.querySelector('.lvl').textContent=d.lvl;b.querySelector('.xp i').style.transform=`scaleX(${d.xp/H.need()})`;const t=b.querySelector('.pts');t.hidden=!d.pts;t.textContent=d.pts+(d.pts>1?' points':' point')+' · Tab';
 const L=$('deeds'),html=life.taskHtml();if(L.dataset.h!==html){L.dataset.h=html;L.innerHTML=html}
 const bar=$('spellBar').children;spells.loadout.forEach((n,i)=>{const c=H.cost(n),el=bar[i];if(!el)return;el.classList.toggle('dry',c>mana);if(el.dataset.cost!==String(c)){el.dataset.cost=c}});
@@ -7357,7 +7363,7 @@ function paintMenu(){
 $('overlay').classList.toggle('title',!started);$('toMain').hidden=!started;$('toMain').lastChild.textContent=net.live?'Leave the match':mode==='sandbox'?'Save and go to main menu':'Give up and go to main menu';
 for(const b of $('modeRow').children)b.setAttribute('aria-pressed',page===b.dataset.m);for(const b of $('extraRow').children)b.setAttribute('aria-pressed',page===b.dataset.p);
 $('sheet').hidden=!page;const old=vault.list[0]&&[...vault.list].sort((a,b)=>b.t-a.t)[0];$('resume').hidden=started?!net.live&&mode==='sandbox'&&!vault.cur:!old;$('resumeText').textContent=started?'Resume':'Continue';$('resumeSub').textContent=started?(vault.cur&&mode==='sandbox'?vault.cur.meta.name:''):old?old.name:'';
-$('worldsPanel').hidden=!(page==='sandbox'&&!vault.making&&!net.live);$('lookPanel').hidden=page!=='look';if(page==='look')paintLook();$('backWorlds').hidden=!vault.list.length;$('guide').hidden=$('footnote').hidden=page!=='controls';$('settings').hidden=page!=='settings';
+$('worldsPanel').hidden=!(page==='sandbox'&&!vault.making&&!net.live);$('lookPanel').hidden=page!=='look';if(page==='look')paintLook();$('backWorlds').hidden=!vault.list.length&&!vault.shared.length;$('guide').hidden=$('footnote').hidden=page!=='controls';$('settings').hidden=page!=='settings';
 const modal=['sandbox','bosses','online'].includes(page);$('who').hidden=!(['bosses','online','look'].includes(page)||page==='sandbox'&&vault.making&&!net.live);$('risePanel').hidden=!(page==='sandbox'&&vault.making&&!net.live);
 $('menuTitle').textContent=started?'Paused':'Merefield';$('overline').textContent=!started?'Start with two fists. End with a crown, or horns.':net.live?(net.kind==='duel'?'Paused · Duel':'Paused · Shared world'):mode==='sandbox'?'Paused · Seed '+worldSeed:mode==='ember'?'Paused · The burned field':'Paused · The Azure Keep';
 for(const b of document.querySelectorAll('.path-btn'))b.setAttribute('aria-pressed',b.dataset.r===hero.path);
@@ -7456,6 +7462,11 @@ const nid=()=>Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36
 const where=()=>{if(realm)return realm==='under'?'The underworld':'A dungeon';const v=worlds.sandbox.villages.find(v=>Math.abs(p[0]-v.x)<v.hw+3&&Math.abs(p[2]-v.z)<v.hd+4);return v?v.name:worlds.sandbox.biomeName(p[0],p[2])};
 if(!list.length){const h=load('merefield-hero',null);if(h&&h.d===undefined&&(h.lvl>1||h.xp>0)&&h.r){const w={id:nid(),name:'My first world',seed:(()=>{try{return localStorage.getItem('merefield-seed')||newSeed()}catch(_){return newSeed()}})(),rule:'rise',lvl:h.lvl,day:1,place:'Merefield',t:Date.now(),s:0};list.push(w);put(K(w.id),JSON.stringify({v:1,hero:h}));index();making=false}}
 const blip=t=>{let b=$('savedNote');b.textContent=t;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')};
+let asked=false,nameFor='';const mates_=()=>net.lobby?.saves||[],boss=()=>!!net.lobby&&net.lobby.host===net.id,openNow=w=>net.lobby?.phase==='play'&&net.lobby.open===w.rule+w.seed;
+function openShared(w){
+const L=net.lobby;page=menuMode='online';if(!L){paintMenu();return}
+if(L.phase==='play'){if(openNow(w)&&!net.live)netSend({t:'join'});else if(net.live)menu(false);paintMenu();return}
+if(boss()){netSend({t:'set',mode:w.rule==='free'?'world':'survival'});netSend({t:'set',seed:w.seed});netSend({t:'ready',v:1});netSend({t:'start'})}else $('netNote').textContent='Only the host can open a world';paintMenu()}
 function save(deep,quiet){
 if(net.live){netKeep();return false}if(!cur||mode!=='sandbox'||!started)return false;if(!realm&&downed<=0)last=[p[0],p[1],p[2],yaw].map(v=>Math.round(v*100)/100);
 const old=deep?null:cur.land,r={v:2,hero:cur.rule==='rise'?hero.d:null,life:life.dump(),sky:clima.dump(),map:chart.dump(),at:last,land:deep?worlds.sandbox.snapshot():old};cur.land=r.land;
@@ -7479,7 +7490,7 @@ function pack(w){if(cur?.meta===w)save(true,true);const data=load(K(w.id),{}),b=
 function unpack(file){const R=new FileReader();R.onload=()=>{try{const o=JSON.parse(R.result);if(o.merefield!==1||!o.world||typeof o.world.seed!=='string')throw 0;const w=make(String(o.world.name||'Loaded world'),o.world.seed,o.world.rule==='free'?'free':'rise');Object.assign(w,{lvl:Math.max(1,o.world.lvl|0),day:Math.max(1,o.world.day|0),place:String(o.world.place||'').slice(0,40)});if(!put(K(w.id),JSON.stringify(o.data||{}))){erase(w);throw 1}index();making=false;note='"'+w.name+'" is loaded.'}catch(e){note=e===1?'There is no room left in this browser. Delete a world first.':'That file is not a Merefield world.'}paintMenu()};R.readAsText(file)}
 const ago=t=>{const m=(Date.now()-t)/6e4;return m<1.5?'just now':m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
 function paint(){
-const L=$('worldList');L.textContent='';$('worldNote').textContent=note||(works?'':'This browser does not let the game keep anything here. Save your world to a file before you close it.');
+const L=$('worldList');if(L.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;L.textContent='';$('worldNote').textContent=note||(works?'':'This browser does not let the game keep anything here. Save your world to a file before you close it.');
 for(const w of list){
 const d=document.createElement('div');d.className='world'+(cur?.meta===w?' now':'');const b=document.createElement('button');b.type='button';b.className='world-go';const pic=document.createElement('i');if(/^data:image\/jpeg;base64,[\w+/=]+$/.test(w.img||''))pic.style.backgroundImage='url('+w.img+')';
 const n=document.createElement('b'),s=document.createElement('span'),u=document.createElement('small');n.textContent=w.name;s.textContent=(w.rule==='free'?'Creative':'Survival · Level '+(w.lvl||1))+' · Day '+(w.day||1)+' · '+(w.place||'');u.textContent=(cur?.meta===w?'Open now':'Played '+ago(w.t))+' · Seed '+w.seed;const t=document.createElement('span');t.className='world-text';t.append(n,s,u);b.append(pic,t);
@@ -7489,9 +7500,19 @@ B('Rename',()=>{const i=document.createElement('input');i.value=w.name;i.maxLeng
 B('To file',()=>pack(w));B(armed===w.id?'Really delete?':'Delete',()=>{if(armed!==w.id){armed=w.id;paint();setTimeout(()=>{if(armed===w.id){armed='';if(!$('worldsPanel').hidden)paint()}},3500);return}armed='';erase(w);paintMenu()}).className='del';
 d.append(b,act);L.append(d);
 }
+const head=t=>{const h=document.createElement('p');h.className='world-head';h.textContent=t;L.append(h)},S=mates_();
+if(!window.MF_HOST){head('Worlds with friends are kept on the PC that hosts them. Start HOST MEREFIELD and open the game from there to see them here.');return}
+head(S.length?'Worlds with friends':net.lobby?'No worlds with friends yet. Start one under Play with friends and it stays here.':'Worlds with friends · connecting to the host');
+for(const w of S){
+const k='s:'+w.rule+w.seed,on=openNow(w),d=document.createElement('div');d.className='world shared'+(on?' now':'');const b=document.createElement('button');b.type='button';b.className='world-go';const pic=document.createElement('i'),n=document.createElement('b'),s=document.createElement('span'),u=document.createElement('small'),t=document.createElement('span');
+n.textContent=w.name||w.land||'World '+w.seed;s.textContent=(w.rule==='free'?'Creative':'Survival · Day '+w.day)+' · '+(w.people.join(', ')||'nobody yet');u.textContent=(on?'Open now':'Played '+ago(w.t||Date.now()))+' · Seed '+w.seed;t.className='world-text';t.append(n,s,u);b.append(pic,t);b.onclick=()=>openShared(w);
+d.append(b);if(boss()&&!on){const act=document.createElement('div');act.className='world-act';const B=(x,f)=>{const q=document.createElement('button');q.type='button';q.textContent=x;q.onclick=f;act.append(q);return q};
+B('Rename',()=>{const i=document.createElement('input');i.value=n.textContent;i.maxLength=28;i.className='world-name';t.replaceChild(i,n);b.onclick=null;i.focus();i.select();i.onblur=()=>{netSend({t:'world',op:'name',seed:w.seed,rule:w.rule,name:i.value});i.remove();setTimeout(paint,60)};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')i.blur()}});
+B(armed===k?'Really delete?':'Delete',()=>{if(armed!==k){armed=k;paint();setTimeout(()=>{if(armed===k){armed='';if(!$('worldsPanel').hidden)paint()}},3500);return}armed='';netSend({t:'world',op:'delete',seed:w.seed,rule:w.rule})}).className='del';d.append(act)}
+L.append(d)}
 }
 addEventListener('pagehide',()=>save(true,true));document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true,true)});
-return {get cur(){return cur},get list(){return list},get making(){return making},set making(v){making=v;note=''},save,open,make,erase,pack,unpack,paint,index,
+return {get cur(){return cur},get list(){return list},get shared(){return mates_()},openShared,get making(){return making&&(asked||!mates_().length)},set making(v){making=v;asked=v;note=''},save,open,make,erase,pack,unpack,paint,index,
 leave(){if(cur){save(true,true);cur=null}},get note(){return note},
 tick(dt){if(!cur||!playing||mode!=='sandbox'||net.live)return;seen+=dt;timer+=dt;if(timer>40){timer=0;full++;const calm=!bosses.some(b=>b.state==='fight')&&!castEffects.length;save(full%4===0&&calm,full%3!==0);shoot=1}},
 shot(){if(!shoot||!cur||realm||document.body.classList.contains('cinematic'))return;shoot=0;try{const c=small.getContext('2d'),r=canvas.width/canvas.height,h=canvas.height,w=Math.min(canvas.width,h*16/9);c.drawImage(canvas,(canvas.width-w)/2,0,w,h,0,0,208,117);img=small.toDataURL('image/jpeg',.6);cur.meta.img=img;index()}catch(_){}}};
@@ -7612,8 +7633,8 @@ const L=net.lobby,me=L?.players.find(q=>q.id===net.id),host=!!L&&L.host===net.id
 $('netState').textContent=L?'Connected':$('netState').textContent;$('netRule').textContent=L?(host?'You are the host':'The host chooses'):'';
 for(const b of document.querySelectorAll('.net-kind button')){b.setAttribute('aria-pressed',b.dataset.k===S.mode);b.disabled=!host||!idle}
 for(const b of document.querySelectorAll('#netDuelSet button')){b.setAttribute('aria-pressed',b.dataset.a===S.arena);b.disabled=!host||!idle}
-$('netDuelSet').hidden=S.mode!=='duel';$('netWorldSet').hidden=S.mode==='duel';const sv=$('netSaves');sv.hidden=S.mode!=='survival';sv.textContent='';
-if(S.mode==='survival')for(const w of [...(L?.saves||[]),null]){const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');b.type='button';n.textContent=w?(w.land||'World '+w.seed)+' · Day '+w.day:'New world';s.textContent=w?w.people.join(', '):'Type a seed below, or leave it empty';b.append(n,s);b.setAttribute('aria-pressed',w?w.seed===S.seed:!(L?.saves||[]).some(q=>q.seed===S.seed));b.disabled=!host||!idle;b.onclick=()=>netSend({t:'set',seed:w?w.seed:''});sv.append(b)}
+$('netDuelSet').hidden=S.mode!=='duel';$('netWorldSet').hidden=S.mode==='duel';const sv=$('netSaves');sv.hidden=S.mode==='duel';sv.textContent='';
+const kept=(L?.saves||[]).filter(w=>w.rule===(S.mode==='world'?'free':'rise'));if(S.mode!=='duel')for(const w of [...kept,null]){const b=document.createElement('button'),n=document.createElement('span'),s=document.createElement('small');b.type='button';n.textContent=w?(w.name||w.land||'World '+w.seed)+(w.rule==='free'?'':' · Day '+w.day):'New world';s.textContent=w?w.people.join(', '):'Type a seed below, or leave it empty';b.append(n,s);b.setAttribute('aria-pressed',w?w.seed===S.seed:!kept.some(q=>q.seed===S.seed));b.disabled=!host||!idle;b.onclick=()=>netSend({t:'set',seed:w?w.seed:''});sv.append(b)}
 if(document.activeElement!==$('netSeed'))$('netSeed').value=S.seed;$('netSeed').disabled=$('netPvp').disabled=!host||!idle;$('netPvp').checked=!!S.pvp;
 const ul=$('netList');ul.textContent='';
 (L?.players||[]).forEach((q,i)=>{const li=document.createElement('li'),n=document.createElement('span'),s=document.createElement('small'),b=document.createElement('b');li.className=q.ready||q.playing?'ok':'';
@@ -7664,7 +7685,7 @@ else if(m.t==='fell'){const n=q=>q===net.id?'You':net.mates.get(q)?.name||'Someo
 function netStart(m){
 const first=!net.live||net.kind!==m.kind;net.live=true;net.kind=m.kind;net.pvp=m.kind==='duel'||!!m.pvp;net.ids=m.ids;net.taken=[];net.stun=net.stunCd=0;net.fell=0;
 for(const id of [...net.mates.keys()])if(!m.ids.includes(id))netDrop(id);
-net.log={};net.todo=[];net.edits=[];realm='';
+net.log={};net.todo=[];net.late=[];net.edits=[];realm='';
 vault.leave();net.rule=m.kind==='world'?m.rule||'free':'';const mine_=m.people.find(q=>q.id===net.id);if(mine_){net.me=mine_.name;if(fighter.chars[mine_.char])choose(mine_.char,true)}net.t0=m.clock>=0?m.clock-performance.now()/1000:null;
 if(net.rule==='rise'){const d=m.me||{};hero.path='rise';net.keptAt=performance.now();loadWorld(m.seed,true);hero.load(d.hero);life.load(d.life);life.sharedIn(m.mem,true);enterMode('sandbox');life.load(d.life);life.sharedIn(m.mem,true);chart.restore(d.map)}
 else if(m.kind==='world'){loadWorld(m.seed,true);life.load(null);enterMode('sandbox')}else{ARENA_OF.duel=m.arena==='castle'?'castle':'fox';enterMode('duel')}
@@ -7703,14 +7724,17 @@ if(net.live&&net.muted)return EDITS[k];a=tough(k,a);if(!a)return EDITS[k];if(!ne
 const r=own(...a);if(r!==false&&net.edits.length<400)net.edits.push([where,k,netPack(k==='breakAt'&&a[0]?[{type:a[0].type,group:a[0].group,p:a[0].p,blastRadius:a[0].blastRadius}]:a)]);return r}}
 }
 function netHooks(){for(const k in worlds)netHook(worlds[k],k)}
+const netDo=(w,k,a)=>{const W=worlds[w];if(!W)return;const q=k==='breakAt'?a[0]?.p:k==='bore'?a[0]:null;
+if(Array.isArray(q)&&!W.ready(q[0],q[2])){(net.late=net.late||[]).push([w,k,a]);return}
+if(k==='breakAt'&&a[0]?.type==='piece'){const g=W.groupAt(q);if(g==null)return;a=[{...a[0],group:g}]}
+try{(W.raw?.[k]||W[k])(...a)}catch(err){console.error(err)}};
 function netApply(){
-const t0=performance.now();
+const t0=performance.now();if(net.late?.length&&!(net.lateAt>t0)){net.lateAt=t0+600;const l=net.late;net.late=[];for(const q of l)netDo(...q)}
 while(net.todo.length&&performance.now()-t0<9){
-const m=net.todo.shift();for(const [w,k,a] of m.e||[]){if(!(k in EDITS)||!Array.isArray(a))continue;(net.log[w]=net.log[w]||[]).push([k,a]);const W=worlds[w];if(!W)continue;
-try{(W.raw?.[k]||W[k])(...a)}catch(err){console.error(err)}}
+const m=net.todo.shift();for(const [w,k,a] of m.e||[]){if(!(k in EDITS)||!Array.isArray(a))continue;(net.log[w]=net.log[w]||[]).push([k,a]);netDo(w,k,a)}
 }
 }
-function netReplay(w,W){for(const [k,a] of net.log[w]||[])try{(W.raw?.[k]||W[k])(...a)}catch(_){}}
+function netReplay(w){for(const [k,a] of net.log[w]||[])netDo(w,k,a)}
 function netSnap(b,m,hard){
 const now=performance.now(),d=now-(+m.T||now);
 if(b.off==null||hard||Math.abs(d-b.off)>1500){b.off=d;b.jit=b.jit??12;b.snaps=[];b.px=b.pz=0}
@@ -7883,7 +7907,7 @@ const L=[],byId=new Map(),HZ=[],TH=[];
 const rng=s=>{let a=(s>>>0)||1;return()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296}};
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>13;return Math.imul(h,1540483477)>>>0};
 const pick=(r,a)=>a[Math.floor(r()*a.length)],any=a=>a[Math.floor(Math.random()*a.length)],near=(b,x=p[0],z=p[2])=>Math.hypot(b.x-x,b.z-z);
-const fresh=()=>({wear:{},fr:{},op:{},dead:{},rep:{},kills:{},wanted:0,cool:0,coins:40,quest:null,log:[],paid:{},runs:{},done:0,bag:{bread:2,red:1},hot:['bread','red'],sword:'',folk:true,mobs:true,met:0,food:100,form:0,tasks:[],track:'',gp:0,story:0,st:{},party:[],hold:0,ench:{},dash:1,souls:0,slain:0,aura:0,tn:{},drakes:[],drake:'',eggs:[],play:0,duels:{},know:{},land:null,kd:{},own:{},raid:null,throne:0,lord:0,oath:'',people:{elf:0,goblin:0,orc:0,oni:0},box:{},pack:0,book:'',got:{},put:[]});
+const fresh=()=>({betrayed:[],favour:{},wear:{},fr:{},op:{},dead:{},rep:{},kills:{},wanted:0,cool:0,coins:40,quest:null,log:[],paid:{},runs:{},done:0,bag:{bread:2,red:1},hot:['bread','red'],sword:'',folk:true,mobs:true,met:0,food:100,form:0,tasks:[],track:'',gp:0,story:0,st:{},party:[],hold:0,ench:{},dash:1,souls:0,slain:0,aura:0,tn:{},drakes:[],drake:'',eggs:[],play:0,duels:{},know:{},land:null,kd:{},own:{},raid:null,throne:0,lord:0,oath:'',people:{elf:0,goblin:0,orc:0,oni:0},box:{},pack:0,book:'',got:{},put:[]});
 let partyT=1,mend=0,mendV=0,selling=null,craftSel='',craftKind='all',brokeN=0,hungerT=0;const DROPS=[];
 let mem=fresh(),clock=0,seq=1,spawnT=2,netT=0,talk=null,run=null,itemMode=false,slot=0,boost={},barT=0,crusade=60,lastTown='',haltT=0,skyT=0,webbed=0,dropN=0;
 const goat=()=>/^\s*goats?\s*$/i.test(worldSeed);
@@ -7901,7 +7925,7 @@ function person(o,K,b){
 const ph=o.anim,sp=clamp(o.speed/5,0,1),w=K.w||1,far=b.far,t=sceneTime+b.x,A=b.act,ak=A?clamp(A.t/A.d,0,1):0,hip=.92+.03*Math.abs(Math.cos(ph))*sp;
 const boot=K.boot||'#4a382c',leg=K.leg||'#5b4a3c',top=K.top||'#8a6a4a',trim=K.trim||'#d8b46a',skin=K.skin||'#e8b994',thin=K.bone?.45:1;
 for(const s of [-1,1]){
-const q=Math.sin(ph+(s>0?0:Math.PI)),c=Math.cos(ph+(s>0?0:Math.PI)),lift=Math.max(0,c)*sp,foot=[s*.115*w,.05+lift*.2,-q*.42*sp],knee=[s*.125*w,.5+lift*.1,foot[2]*.42-.05-.09*lift];
+const q=Math.sin(ph+(s>0?0:Math.PI)),c=Math.cos(ph+(s>0?0:Math.PI)),lift=Math.max(0,c)*sp,foot=[s*.115*w,.05+lift*.2,-q*.42*sp],knee=[s*.125*w,.5+lift*.1,foot[2]*.42-.05-.09*lift];if(b.kneel>0){const u=b.kneel;knee[1]=mix(knee[1],.5,u);knee[2]=mix(knee[2],-.12,u);foot[1]=mix(foot[1],.49,u);foot[2]=mix(foot[2],.42,u)}
 limb([s*.1*w,hip,0],knee,.105*w*thin,.075*w*thin,leg);limb(knee,foot,.076*w*thin,.055*w*thin,K.bone?leg:boot);if(!far)limb([foot[0],foot[1],foot[2]+.05],[foot[0],foot[1]-.01,foot[2]-.17],.06*thin+.01,.04*thin+.01,boot);
 if(K.armor&&!far)limb([knee[0],knee[1]+.09,knee[2]-.03],[knee[0],knee[1]-.32,knee[2]*.6+foot[2]*.4-.02],.1*w,.07*w,K.armor);
 }
@@ -7955,6 +7979,8 @@ const sh=[s*.25*w,1.41,0],q=Math.sin(ph+(s>0?Math.PI:0)),sit=.03*Math.sin(t*1.7+
 let to=[s*(.33*w+.02),.93+sit,-q*.34*sp-.03];
 if(A){
 if(A.k==='swing'&&(s>0||A.both)){const u=ak<.45?ease(ak/.45):1,v=ak<.45?0:ease((ak-.45)/.22);to=L2(L2(to,[s*.42,1.92,.12],u),[s*-.02,1.0,-.62],v)}
+else if(A.k==='clutch'){const u=ease(clamp(A.t/.35,0,1));to=L2(to,[s*.05,1.17+s*.05,-.25],u)}
+else if(A.k==='reach'){const u=ease(clamp(A.t/.5,0,1));to=L2(to,s>0?[.1,1.42,-.6]:[-.05,1.15,-.25],u)}
 else if(A.k==='thrust'&&s>0){const v=ak<.45?-ease(ak/.45)*.35:ease((ak-.45)/.2);to=[.22,1.25,-.2-.5*v]}
 else if(A.k==='cast'){const u=ease(ak/.3);to=L2(to,[s*.24,1.5+.05*Math.sin(t*9),-.5],u)}
 else if(A.k==='wave'&&s>0)to=[.42+.1*Math.sin(t*9),1.85,-.08];
@@ -8195,13 +8221,13 @@ const rule_=()=>!net.live||!mem.land||!mem.land.king||mem.land.king===me_()||!!m
 function grab_(b){if(!net.live||!b.puppet)return;b.puppet=false;b.own=net.id;b.claim=clock+2;b.tx=null;send({k:'mine',i:b.id})}
 const sieged=new Map(),siegeAt=n=>siege?.v.name===n||sieged.get(n)>clock;
 const op=id=>mem.op[id]?.[0]||0,rep=n=>mem.rep[n]||0,townAt=(x=p[0],z=p[2],pad=10)=>realm?null:world.villages.find(v=>Math.abs(x-v.x)<v.hw+pad&&Math.abs(z-v.z)<v.hd+pad)||null;
-const harmed=n=>(mem.kills[n]||0)>0||rep(n)<-3,wantHere=()=>{const v=townAt();return v&&!harmed(v.name)?0:mem.wanted};
+const harmed=n=>(mem.kills[n]||0)>0||rep(n)<-3,atHome=(x=p[0],z=p[2])=>!realm&&!!mem.land&&world.villages.some(v=>Math.abs(x-v.x)<v.hw+45&&Math.abs(z-v.z)<v.hd+45&&ownTown(v)),wantHere=()=>{if(!mem.wanted||atHome())return 0;const v=townAt();return v&&!harmed(v.name)?0:mem.wanted};
 function feel(id,n,why){const o=mem.op[id]||(mem.op[id]=[0,'']);o[0]=clamp(o[0]+n,-100,100);if(why)o[1]=why}
 function standing(name,n){mem.rep[name]=clamp(rep(name)+n,-100,100)}
 function log(s){mem.log.unshift(s);mem.log.length=Math.min(mem.log.length,30)}
 function want(n,why){const was=mem.wanted;mem.wanted=clamp(mem.wanted+n,0,5);mem.cool=0;if(mem.wanted>was)toast(['','Trouble','Wanted','Hunted','Holy Knights are coming','Crusade'][mem.wanted],why,'deed')}
 function crime(b,dead){
-const f=b.who;if(!f)return;if(f.v.tribe)return tribeCrime(b,dead);const v=f.v.name,elf=f.race==='elf',high=['king','noble','magistrate','archmage'].includes(f.job);
+const f=b.who;if(!f)return;if(f.v.tribe)return tribeCrime(b,dead);if(ownTown(f.v)){const o=mem.own[f.v.name];if(!dead)return feel(f.id,-12,'You hurt me.');mem.dead[f.id]={t:Date.now(),v:f.v.name,n:f.extra?'':f.name,j:JOB[f.job],k:f.kin,x:Math.round(b.x),z:Math.round(b.z)};if(o)o.l=Math.max(0,o.l-10);toast('You killed one of your own',f.v.name+' is less loyal now','deed');log('Killed '+f.name+' of '+f.v.name);return}const v=f.v.name,elf=f.race==='elf',high=['king','noble','magistrate','archmage'].includes(f.job);
 if(dead){mem.dead[f.id]={t:Date.now(),v,n:f.extra?'':f.name,j:JOB[f.job],k:f.kin,x:Math.round(b.x),z:Math.round(b.z)};mem.kills[v]=(mem.kills[v]||0)+1;standing(v,elf?-34:-22);if(elf)people('elf',-9);const ko=kOf(f.v);if(ko){const k=kd(ko.id);k.rel=clamp(k.rel-(f.job==='king'?70:7),-100,100);if(f.job==='king'){k.str=Math.round(k.str*.5);toast('The crown of '+ko.id+' is on the floor','Its army is half of what it was. Its people will not forget','deed')}}log('Killed '+f.name+', '+JOB[f.job].toLowerCase()+' of '+v)}
 else{feel(f.id,-35,'You hurt me.');standing(v,elf?-8:-4)}
 let seen=0;for(const o of L)if(o.who&&o!==b&&o.state!=='dead'&&near(o,b.x,b.z)<30){seen++;const kin=f.kin===o.who.id||o.who.kin===f.id;feel(o.who.id,dead?(kin?-100:-55):-14,dead?(kin?'You killed '+f.name.split(' ')[0]+'. My own family.':'I watched you kill '+f.name.split(' ')[0]+'.'):'I saw you hit '+f.name.split(' ')[0]+'.');if(!o.guard){o.fear=9;o.from=[b.x,b.z]}else o.alarm=14}
@@ -8211,7 +8237,7 @@ if(seen||dead)want(dead?(high?3:elf||f.job==='guard'?2:1):mem.wanted?0:1,dead?(s
 function tribeCrime(b,dead){
 const f=b.who,t=f.v.tribe,h=hostile(t)&&!b.peace;if(dead){mem.dead[f.id]={t:Date.now(),v:f.v.name,n:'',tribe:1,j:JOB[f.job]};if(!h){people(t,-25);log('Killed '+f.name+' of '+f.v.name)}else if(!b.war)people(t,-6);else if((mem.people[t]||0)<16)people(t,1)}else if(!h){b.peace=1;people(t,-9)}}
 function good(v,n,why){if(!v)return;standing(v.name,n);for(const o of L)if(o.who?.v===v&&o.state!=='dead'&&!(op(o.who.id)<-60))feel(o.who.id,n*1.4,why)}
-const extra=v=>v.tribe||v.poor?0:Math.min(6,(mem.kills[v.name]||0)*2+(rep(v.name)<-30?1:0));
+const extra=v=>v.tribe||v.poor||ownTown(v)?0:Math.min(6,(mem.kills[v.name]||0)*2+(rep(v.name)<-30?1:0));
 function hit(b,d,kind){
 const D=b.def;if(boost.might>0)d*=1.4;if(fist&&mem.sword){const E=runes(mem.sword);d*=SW[mem.sword].k*(1+.1*(E.keen||0));if(E.holy&&(D.demon||D.dead))d*=1+.4*E.holy;if(SW[mem.sword].x==='holy'&&(D.demon||D.dead))d*=2}
 if(D.brain==='furnace'&&!(b.open>0)&&kind!=='quiet'){d*=.22;if(Math.random()<.5)floatText('Armoured',center(b,2.2),'block')}
@@ -8221,7 +8247,7 @@ b.mine=1;b.hurtAt=sceneTime;return d;
 }
 function struck(b,d,by){
 if(b.who&&by==='me'&&!b.accused){b.accused=1;crime(b,false)}
-if(b.state==='calm'||b.state==='idle'){if(b.asleep){wake(b);return}if(b.war){b.angry=60;for(const o of L)if(o.war&&o.tribe===b.tribe&&o.state==='calm'&&near(o,b.x,b.z)<26){o.angry=60;o.state='fight'}}if(b.guard||!b.who||b.war){b.state='fight';b.wait=.3;b.startAt=performance.now();for(const o of L)if(!o.who&&o.kind===b.kind&&o.state!=='dead'&&near(o,b.x,b.z)<14&&o.state!=='fight')o.state='fight'}else{b.fear=12;b.from=[p[0],p[2]]}}
+if(b.state==='calm'||b.state==='idle'){if(b.asleep){wake(b);return}if(b.war){b.angry=60;for(const o of L)if(o.war&&o.tribe===b.tribe&&o.state==='calm'&&near(o,b.x,b.z)<26){o.angry=60;o.state='fight'}}if(b.guard&&!(by==='me'&&b.who&&ownTown(b.who.v))||!b.who||b.war){b.state='fight';b.wait=.3;b.startAt=performance.now();for(const o of L)if(!o.who&&o.kind===b.kind&&o.state!=='dead'&&near(o,b.x,b.z)<14&&o.state!=='fight')o.state='fight'}else{b.fear=12;b.from=[p[0],p[2]]}}
 if(b.big)$('bossBar').hidden=false;if(b.poiseNow>=b.poise*.9&&b.big)b.wind=0;
 }
 function kill(b,by='me'){
@@ -8238,7 +8264,7 @@ function harvest(r){let n=0;for(const s of SOULS)if(s.R===realm&&!s.go&&Math.hyp
 function soulStep(dt){for(let i=SOULS.length-1;i>=0;i--){const s=SOULS[i];s.t+=dt;if(!s.go){if(s.t>120)SOULS.splice(i,1);continue}
 s.go+=dt;const k=1-Math.exp(-dt*(1.5+s.go*7)),to=[p[0],p[1]+1.2,p[2]];s.x+=(to[0]-s.x)*k;s.y+=(to[1]-s.y)*k;s.z+=(to[2]-s.z)*k;
 if(Math.hypot(s.x-to[0],s.y-to[1],s.z-to[2])<.55||s.go>3){SOULS.splice(i,1);mem.souls+=s.n;floatText('+'+s.n+(s.n>1?' souls':' soul'),[p[0],p[1]+2.5,p[2]],'crit');spark(to,'#bfe8ff',10,5);clickSound(0,1.7);if(!mem.ripe&&canWake()){mem.ripe=1;toast('Something in you is ready to wake','Press Tab and open Awakenings','level');roarSound(2,.2,40,700)}}}}
-function drawSouls(){for(const s of SOULS)if(s.R===realm&&Math.abs(s.x-p[0])<60&&Math.abs(s.z-p[2])<60){const w=.05*Math.sin(sceneTime*3+s.x),y=s.y+.12*Math.sin(sceneTime*1.8+s.z),f=s.t>112?(120-s.t)/8:1,q=Math.max(.05,f)*(s.n>1?1.3:1);limb([s.x,y-.05,s.z],[s.x+w,y+.16*q,s.z],.15*q,.12*q,'#9fd8ff','#e8fbff');limb([s.x+w,y+.15*q,s.z],[s.x-w*1.6,y+.58*q,s.z+w],.12*q,.004,'#6fb8f0','#d8f4ff');limb([s.x,y-.02,s.z],[s.x+w*.6,y+.13*q,s.z],.075*q,.06*q,'#ffffff','#ffffff')}}
+function drawSouls(){drawTrag();for(const s of SOULS)if(s.R===realm&&Math.abs(s.x-p[0])<60&&Math.abs(s.z-p[2])<60){const w=.05*Math.sin(sceneTime*3+s.x),y=s.y+.12*Math.sin(sceneTime*1.8+s.z),f=s.t>112?(120-s.t)/8:1,q=Math.max(.05,f)*(s.n>1?1.3:1);limb([s.x,y-.05,s.z],[s.x+w,y+.16*q,s.z],.15*q,.12*q,'#9fd8ff','#e8fbff');limb([s.x+w,y+.15*q,s.z],[s.x-w*1.6,y+.58*q,s.z+w],.12*q,.004,'#6fb8f0','#d8f4ff');limb([s.x,y-.02,s.z],[s.x+w*.6,y+.13*q,s.z],.075*q,.06*q,'#ffffff','#ffffff')}}
 function reward(b,mine){
 const D=b.def;
 if(mine&&hero.on&&!b.duel){if(b.who&&!b.who.v.tribe)mem.slain++;const n=['knight','sky'].includes(b.kind)?4:b.who?.race==='human'?b.guard?2:1:0;if(n)leaveSoul(b,n)}
@@ -8364,9 +8390,9 @@ const ox=b.x,oz=b.z;if(b.hop&&(vx||vz)&&!b.def.fly&&b.vy===0&&b.y<=under(b.x,b.z
 moveBoss(b,vx,vz,dt);b.jam=Math.hypot(b.x-ox,b.z-oz)<Math.hypot(vx,vz)*dt*.3&&(vx||vz)?(b.jam||0)+dt:0;
 if(b.jam>.35&&b.vy===0&&!b.def.fly&&b.state==='fight')b.vy=8.5;
 }
-function lawFoe(b){
+function lawFoe(b){if(clock<graceT)return null;
 let best=null,d0=b.who?34:60;
-for(const t of players()){const w=t.w%10,d=Math.hypot(t.x-b.x,t.z-b.z);if(t.dead||t.hide||w<1||d>(b.alarm>0?60:d0)||Math.abs(t.y-b.y)>60)continue;if(t.w>=10||w>=4){if(d<d0+20){best=t;d0=d}}}
+for(const t of players()){const w=t.w%10,d=Math.hypot(t.x-b.x,t.z-b.z);if(t.dead||t.hide||w<1||b.who&&ownTown(b.who.v)||d>(b.alarm>0?60:d0)||Math.abs(t.y-b.y)>60)continue;if(t.w>=10||w>=4){if(d<d0+20){best=t;d0=d}}}
 if(!best)for(const o of L)if(!o.who&&!o.ally&&!o.def.law&&!o.def.calm&&o.state!=='dead'){const d=near(o,b.x,b.z);if(d<22&&d<d0){best=o;d0=d}}
 return best;
 }
@@ -8409,6 +8435,33 @@ const TLINE={goblin:['Shiny? You have shiny?','No biting today.','You smell of s
 const LINES={
 warm:['Lovely light today.','Mind the slimes on the road.','Come back any time!'],gruff:['What do you want?','Busy.','Hmph.'],shy:['Oh! Hello…','S-sorry, in your way.'],chatty:['Did you hear about the dungeon?','My cousin saw a wyvern. A wyvern!','You have to try the honey cake.'],proud:['Do keep your distance.','You may admire the town.'],
 child:['Are you a hero?','Do a magic trick!','I am going to be a knight!'],good:['There you are! Good to see you.','You are always welcome here.','We told everyone about you.'],elf:['Mind the robes, short-life.','The lower quarter is that way.','I suppose you may pass.'],guard:['Keep it civil.','Eyes open.','Quiet day.'],watch:['I am watching you.','One wrong move.','We have not forgotten.'],night:['It is late. Get inside.','They come out after dark.'],rain:['My washing!','Rain again…'],goat:['Baa?','They were here before us.','Do not look the king in the eyes.']};
+const SAY={
+new:[['Who is that?','New face. Hm.','Did somebody come in from the road?','Look at those clothes.','Not from here, that one.'],['Hm? Oh, a traveller.','Are they coming over here?','Stand straight. They are looking.','You there. Lost?'],null],
+known:[['I have seen that one before.','Is that the fighter from the road?','They say wolves run from that one.','That is the one with the powers.'],['Oh, it is you again.','Back already?','Still in one piece, I see.'],['Good hunting out there?','You look stronger than last time.','If you go past the forest, watch the left side.','Word gets around, you know.']],
+hero:[['There! That is our hero.','They saved this place, you know.','I told my sister about that one.','See? {t} has a protector.'],['Hey! Over here!','You are back!','Make way, make way!'],['You never pay for bread again. Not here.','My children play at being you.','{t} owes you. I owe you.','Shake my hand. I want to tell people.']],
+friend:[['Oh! I know that walk.','That is my friend, over there!','About time they came by.'],['Hey, you!','There you are!','I saved you a seat.'],['I was hoping it was you.','You look tired. Eat something.','Tell me everything. Slowly.','Come by tonight. I mean it.']],
+ruler:[['Is that not the ruler of {n}?','A crown from another land. Here?','What does {n} want with us?'],['Careful. That one has an army.','Do we bow? I think we bow.','No guards? Brave.'],['Welcome to {t}, ruler of {n}.','Please tell me you come in peace.','Is it true? No hunger in {n}?','We are only small people here.']],
+lord:[['The lord of {t} is walking around again.','Look busy. Look busy!','Our lord. On foot, like us.'],['My liege!','Straighten your hat. Quick.','Good day to {n}!'],['We sleep better since you came.','The roof held this winter, my liege.','Could you look at the well some day?','Taxes are fair. Do not tell anyone I said so.']],
+king:[['The crown! The crown is here!','That is the ruler of all {n}.','Quiet, everyone. Quiet!','I never thought I would see them this close.','Get the children. They should see this.'],['Your Majesty!','Kneel, you fool, kneel!','Long live {n}!','Make way for the crown!'],['Your Majesty. My house is your house.','I will tell my grandchildren about today.','{t} stands with you. Always.','You remember people like us. That is rare.','May {n} last a thousand years.']],
+dark:[['Do not look. Do not look at them.','The one who sits below…','The candles went out. Again.'],['It got cold.','Please keep walking. Please.','Those eyes…'],['W-we paid our respects, ruler of the deep.','Take the goat. Take anything.','Is it warm down there? Sorry. Sorry!']],
+traitor:[['That one. That one was in the room.','{k} trusted them.','Lock the door.','Smile, but do not turn around.'],['Hush. They can hear us.','Do not call them friend. You saw how that ends.','Keep your hands where they are.'],['They say {k} died asking why.','I have nothing you want. Truly.','Would you do it again?','I would not turn my back on you. No offence.']],
+wanted:[['Is that the face from the poster?','Somebody should call the watch.','Do not stare.'],['I have seen nothing. I know nothing.','Keep going, please.'],['The guards asked about you.','You should not be here.','I did not see you. All right?']]},
+KID={king:[['A crown! A real crown!','Is that a REAL king?!'],['Look at me! Look at me!','Can I have a castle too?'],['Can I be your knight?','Is the crown heavy?','Do you have to brush your teeth?']],hero:[['It is them! It is THEM!','I saw them first!'],['Do the thing! Do the thing!','Wait for me!'],['Teach me one punch. Just one.','I am you when we play. I always win.']],dark:[['Mama…?'],['Are you a monster?'],['You do not look that scary.','Do you know the ghost in our attic?']],new:[['Somebody new! Somebody new!'],['Hi! Hi! Hi!'],null]},
+WATCH={king:[['Backs straight! The crown is coming.'],['Attention!','Weapons up!'],['All quiet, Your Majesty.','The gate is yours, Your Majesty.','We would die for {n}.']],lord:[['The lord is making a round.'],['Attention!'],['All quiet, my liege.','Two drunks and a goat, my liege. Nothing more.']],hero:[['That is the one who fights better than us.'],['Evening, champion.'],['If you ever want a post here, say so.','Glad you are on our side.']],traitor:[['Eyes on that one.'],['Slowly. Hands where I see them.'],['One of ours called you friend. I will not.']],new:[['Someone at the gate.'],['Keep it civil.'],['No trouble in here, understood?','Eyes open. Quiet day so far.']]};
+const standing_=b=>{const v=b.who.v,k=mem.fr[b.who.id];if(ownTown(v))return k&&Math.random()<.5?'friend':myTowns_().length>2||myTowns_().some(q=>q[1].s==='city')?'king':'lord';if(k)return'friend';if(mem.wanted&&harmed(v.name))return'wanted';if(mem.betrayed.length&&Math.random()<.6)return'traitor';if(mem.throne===1)return'dark';if(mem.land&&Math.random()<.7)return'ruler';if(townRank(v.name)>1)return'hero';return op(b.who.id)>12||hero.d?.lvl>11&&Math.random()<.6?'known':'new'};
+let myTowns_=()=>[],sayT=0;const said=[];
+function chatterTick(dt){
+for(const b of L)if(b.bow>0){b.bow-=dt;const u=Math.min(1,b.bow*3,(b.bow0-b.bow)*3);b.kneel=b.state==='calm'?Math.max(0,u):0;b.sunk=.183*b.kneel;if(b.bow<=0||b.state!=='calm'){b.bow=b.kneel=b.sunk=0}}
+if((sayT-=dt)>0||downed||realm||talk||trag||siege||duel||hero.on&&!mem.folk)return;sayT=.3;let c=null,cs=-1,up=0,far_=0;
+for(const b of L){const w=b.who;if(!w)continue;if(b.bub){up++;if(b.sg===0)far_++}if(b.state!=='calm'||b.fear>0||b.asleep||b.tail||b.goalP||b.tribe||b.ally||b.homeward||Math.abs(b.y-p[1])>5)continue;const d=near(b);if(d>22){b.sg=undefined;continue}
+const s=d<4.4?2:d<9.5?1:d<17?0:-1;if(s<0||(b.sg??-1)>=s&&!(b.sgT<clock))continue;if(s===(b.sg??-1)&&s<2)continue;const q=s*100-d;if(!c||q>cs){c=b;cs=q}}
+if(!c||up>4)return;const s=near(c)<4.4?2:near(c)<9.5?1:0;if(s===0&&(far_>1||Math.random()<.35)){c.sg=0;c.sgT=clock+30;return}
+const h=center(c,1.5),o=[p[0],p[1]+1.5,p[2]],v=sub(h,o),l=Math.hypot(...v);if(s<2&&l>1&&world.rayHit(o,norm(v),l-.6)){c.sg=(c.sg??-1);sayT=.15;c.sgT=clock+4;if(s>c.sg)c.sg=s;return}
+const w=c.who,r=c.role=c.sg===undefined||!c.role?standing_(c):c.role,T=w.job==='child'?KID:c.guard?WATCH:SAY,A=T[r]||(T===KID?T[{lord:'king',ruler:'king',friend:'hero',traitor:'dark',wanted:'dark'}[r]||'new']:T[{ruler:'new',friend:'hero',dark:'traitor',wanted:'traitor'}[r]||'new']);
+let l_=A[s]||(goat()&&Math.random()<.6?LINES.goat:op(w.id)>25?LINES.good:w.job==='child'?LINES.child:w.race==='elf'?LINES.elf:clima.night>.6&&Math.random()<.5?LINES.night:LINES[w.mood]||LINES.warm);const fresh_=l_.filter(q=>!said.includes(q));if(fresh_.length)l_=fresh_;const t=any(l_);said.push(t);if(said.length>14)said.shift();
+bubble(c,t.replace('{n}',mem.land?.n||'').replace('{t}',w.v.name).replace('{k}',(mem.betrayed.at(-1)?.n||'').split(' ')[0]),s?3.2:2.6,1);c.sg=s;c.sgT=clock+(s===2?11+Math.random()*12:30);sayT=.55;
+if(s&&!c.puppet){if(r==='king'&&!c.guard&&w.job!=='child'&&!w.v.tribe&&!(c.bowed>clock)){c.bow=c.bow0=2.6;c.bowed=clock+45;c.act=null}else if(!c.act&&(['hero','friend','lord','king'].includes(r)||w.mood==='warm'))c.act={k:'wave',t:0,d:1.4}}
+}
 function calmStep(b,dt){
 if(b.ally?.npc){turnTo(b,p[0],p[2],4,dt);return[0,0]}if(b.ally)return allyStep(b,dt);if(b.homeward){const x=b.homeward[0]-b.x,z=b.homeward[1]-b.z,l=Math.hypot(x,z);if(l<4){b.homeward=null}else{turnTo(b,b.homeward[0],b.homeward[1],6,dt);return[x/l*5,z/l*5]}}
 const t=players().reduce((a,q)=>Math.hypot(q.x-b.x,q.z-b.z)<Math.hypot(a.x-b.x,a.z-b.z)?q:a),d=Math.hypot(t.x-b.x,t.z-b.z);b.think-=dt;
@@ -8428,7 +8481,7 @@ if(b.fear<=0&&bad&&d<11&&!t.dead&&Math.abs(t.y-b.y)<7){b.fear=6;b.from=[t.x,t.z]
 if(b.fear>0){b.mood='fear';const m=L.find(q=>!q.who&&!q.ally&&!q.def.law&&q.state==='fight'&&near(q,b.x,b.z)<9),f=m?[m.x,m.z]:b.from||[t.x,t.z],x=b.x-f[0],z=b.z-f[1],l=Math.hypot(x,z)||1;if(l>26||b.jam>.6&&l>7){if(!b.act)b.act={k:'cower',t:0,d:1};return[0,0]}const q=b.jam>.2?1.3:.2*Math.sin(sceneTime+b.x),c=Math.cos(q),s=Math.sin(q),X=x/l*c-z/l*s,Z=x/l*s+z/l*c;turnTo(b,b.x+X*4,b.z+Z*4,9,dt);return[X*b.speed,Z*b.speed]}
 b.mood='';const m=b.war?null:L.find(q=>!q.who&&!q.ally&&!q.def.law&&!q.def.calm&&q.state==='fight'&&near(q,b.x,b.z)<12);if(m){b.fear=5;b.from=[m.x,m.z];say_(b,'Monster!');return[0,0]}
 if(talk?.b===b){turnTo(b,p[0],p[2],7,dt);return[0,0]}
-if(d<5&&t.me&&!b.met){b.met=20+Math.random()*30;const K=b.who,k=goat()&&Math.random()<.6?'goat':o>25?'good':K.job==='child'?'child':K.race==='elf'?'elf':clima.night>.6&&Math.random()<.5?'night':K.mood;say_(b,any(b.tribe?TLINE[b.tribe]:LINES[k]||LINES.warm));if(o>10||K.mood==='warm')b.act={k:'wave',t:0,d:1.5}}
+if(b.bow>0){turnTo(b,t.x,t.z,7,dt);b.lookY=0;return[0,0]}
 if(b.met>0)b.met=Math.max(0,b.met-dt);if(d<4.5){const a=angDiff(Math.atan2(-(t.x-b.x),-(t.z-b.z)),b.face);b.lookY=mix(b.lookY,clamp(a,-1,1),dt*6)}else b.lookY*=1-dt*2;
 }
 if(b.think<=0||b.jam>.5){b.think=2.5+Math.random()*6;b.jam=0;const R=b.who?clima.night>.7&&!b.guard?3:13:9,a=Math.random()*6.28,r=Math.random()*R;b.goal=Math.random()<.42?null:[b.home[0]+Math.cos(a)*r,b.home[1]+Math.sin(a)*r];if(!b.goal&&b.who&&!b.act){const o=L.find(q=>q.who&&q!==b&&q.state==='calm'&&near(q,b.x,b.z)<3.4);if(o){turnTo(b,o.x,o.z,60,.1);b.act={k:Math.random()<.5?'point':'wave',t:0,d:1.6}}else if(['smith','baker','farmer'].includes(b.who.job))b.act={k:'work',t:0,d:3}}}
@@ -8475,7 +8528,7 @@ if(mem.mobs&&skyT>9&&fly<3&&lv>=6){skyT=0;const big=lv>=12&&(mem.done%3===2||Mat
 }
 function lawTick(dt){
 const v=townAt(),n=v?.name||'';
-if(n!==lastTown){lastTown=n;if(v&&mem.folk){const k=mem.kills[n]||0,paid=mem.paid?.[n]||0;if(k>paid&&mem.wanted<Math.min(4,k+1)){want(Math.min(4,k-paid+1)-mem.wanted,'They remember you in '+n)}else if(rep(n)>40)toast('Welcome back',n+' is glad to see you','level')}}
+if(n!==lastTown){lastTown=n;if(v&&mem.folk&&!ownTown(v)){const k=mem.kills[n]||0,paid=mem.paid?.[n]||0;if(k>paid&&mem.wanted<Math.min(4,k+1)){want(Math.min(4,k-paid+1)-mem.wanted,'They remember you in '+n)}else if(rep(n)>40)toast('Welcome back',n+' is glad to see you','level')}}
 if(mem.wanted){mem.cool+=v?0:dt;if(mem.cool>95){mem.cool=0;mem.wanted--;mem.resist=0;toast(mem.wanted?'They are losing your trail':'The hunt is over',mem.wanted?'':'But the town you hurt will remember','place')}}
 haltT-=dt;
 if(wantHere()&&mem.wanted<4&&!mem.resist&&!talk&&haltT<=0&&!downed){const g=L.find(b=>(b.guard||b.def.law)&&b.state==='calm'&&near(b)<4.6&&Math.abs(b.y-p[1])<4);if(g)arrest(g)}
@@ -8519,7 +8572,7 @@ close();const box=document.createElement('form');box.id='nameBox';box.innerHTML=
 const end=()=>{box.remove();setCursor(false);canvas.focus();captureLook()};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')end()};i.onkeyup=e=>e.stopPropagation();box.onsubmit=e=>{e.preventDefault();const v=i.value.replace(/\s+/g,' ').trim();end();if(v)done(v)};box.querySelector('[type=button]').onclick=end;setTimeout(()=>{i.focus();i.select()},30)}
 function choose(i){const o=talk,q=o?.opts[i];if(!q)return;o.off=null;talk=null;tk.hidden=true;clickSound(0,1.6);q[1]?.()}
 function close(b){if(!talk||b&&talk.b!==b)return;const o=talk;talk=null;tk.hidden=true;o.off?.()}
-function bubble(b,text,s=3){if(near(b)>30)return;if(!b.bub){b.bub=document.createElement('div');b.bub.className='bub';bubs.append(b.bub)}b.bub.textContent=text;b.bubT=s;if(net.live&&!b.puppet)send({k:'say',i:b.id,x:text})}
+function bubble(b,text,s=3,own){if(near(b)>30)return;if(!b.bub){b.bub=document.createElement('div');b.bub.className='bub';bubs.append(b.bub)}b.bub.textContent=text;b.bubT=s;if(!own&&net.live&&!b.puppet)send({k:'say',i:b.id,x:text})}
 const first=f=>f.name.split(' ')[0],RACE={elf:'Elf',beast:'Beastkin',dwarf:'Dwarf',lizard:'Lizardfolk',goblin:'Goblin',orc:'Orc',oni:'Oni'};
 const SMALL=[
 ['I burned the bread this morning. My wife ate it anyway and smiled.',[['That is love.','It is, is it not?',6],['That is a waste of flour.','You sound like my mother.',-2]]],
@@ -8559,21 +8612,33 @@ const D=hero.on&&['guild','hunter','captain','chief'].includes(J)&&(mem.dash||1)
 if(J==='guild'&&hero.on)O.push(['A lesson · 1 power point · 500 coins',()=>{if(mem.coins<500)return root('Training is not free.');coins(-500);hero.d.pts++;hero.save();toast('+1 point','Guild training','level');root('Again tomorrow, if your arms still work.')}]);
 const W=offers(b);if(W.length)O.push([J==='guild'?'What is on the board?':'You look worried',()=>board(b,W,say,back,bye),'gold']);
 extraTalk?.(b,O,say,back,bye,root);
+if(J==='king'&&mem.fr[f.id]&&!mine)O.unshift(['Ask your friend a favour',()=>favour(),'gold'],['Betray them',()=>say(any(['You look pale, my friend. Is something wrong?','Why are you looking at me like that?']),[[op(f.id)>=60?'Do it. They trust you completely':'Do it. They are still careful around you',()=>betray(b),'bad'],['Nothing. Forget it',()=>root('Good. You had me worried for a moment.'),'soft']]),'bad']);
 O.push([mem.fr[f.id]?'Sit down with me, friend':'Chat for a while',()=>sit()],['Ask the way',()=>ways()]);
 if(J!=='child')O.push([mine?'I have orders for you':'Something between us',()=>us()]);O.push(bye);say(text,O.slice(0,9));
 }
+function favour(text){const k=kd(kOf(v).id),d=clima.day,q=mem.favour[f.id]||(mem.favour[f.id]={}),O=[];
+if((q.k??-9)<d-1)O.push(['Lend me three of your knights',()=>{q.k=d;for(let i=0;i<3;i++){const a=join({id:'kg'+i+'_'+Date.now().toString(36),K:{...KNIGHT()},s:1.1,n:'Royal knight',i:9+i,soldier:'ally',lv:hero.on?hero.d.lvl+2:20},p[0]+i*1.4-1.4,p[2]+2);a.made=1;a.allyT=1;a.until=mem.play+420}toast('Three royal knights','They follow you for seven minutes','level');favour('Take my best. Bring them back, if you can.')}]);
+if((q.c??-9)<d-2)O.push(['I need money',()=>{q.c=d;const c=150+Math.round(k.str*2);coins(c);favour('A crown is heavy, a purse should not be. '+c+' coins. Do not thank me.')}]);
+if(mem.wanted)O.push(['Make the guards forget me',()=>{settle_(v.name);favour('It is done. You were with me the whole evening.')}]);
+if((q.s??-9)<d)O.push(['What keeps you awake at night?',()=>{q.s=d;feel(f.id,8,'I told you things I tell nobody.');favour(any(['That I will be the last one to wear this. That nobody will even remember why.','My brother wore this crown before me. He trusted the wrong person. I think about that when I hear steps outside.','Everyone here bows. You are the only one who sits down. Do you know what that is worth?','If something happens to me, look after '+v.name+'. There is nobody else I would ask.']))}]);
+O.push(back,bye);say(text||'For you? Name it.',O)}
 function sit(text){
 const now=clima.day*1000+Math.floor(clock/90);if(b.tkT!==now){b.tkT=now;b.tk={}}const o=op(f.id),fr=mem.fr[f.id],O=[],tribe=!!v.tribe,
 once=(k,label,fn)=>{if(!b.tk[k])O.push([label,()=>{b.tk[k]=1;fn()}])},on=t=>sit(t);
-if(!fr&&o>=30)O.push(['Shall we be friends?',()=>{mem.fr[f.id]={n:f.name,v:v.name,j:JOB[J]||'Villager',d:clima.day,g:-1};feel(f.id,14,'We are friends.');standing(v.name,3);stat('friend');if(hero.on)hero.gain(40);b.act={k:'wave',t:0,d:1.8};spark(center(b,2),'#ffb8d0',18,4);clickSound(0,1.9);toast('New friend',f.name+' · '+v.name,'level');on(any(tribe?['Friend! Good word. Strong word.','Yes. You eat at my fire now.']:J==='child'?['Best friends? BEST friends?','Yes! I have to tell everyone!']:['I thought you would never ask.','I would like that. Truly.','Friends, then. Come by whenever you pass.']))},'gold']);
+if(!fr&&o>=30)O.push(['Shall we be friends?',()=>{if(J==='king'&&o<30+15*mem.betrayed.length)return on('I heard what happened to '+mem.betrayed.at(-1).n+'. They called you friend too. I need more time.');mem.fr[f.id]={n:f.name,v:v.name,j:JOB[J]||'Villager',d:clima.day,g:-1};feel(f.id,14,'We are friends.');standing(v.name,3);stat('friend');if(hero.on)hero.gain(40);b.act={k:'wave',t:0,d:1.8};spark(center(b,2),'#ffb8d0',18,4);clickSound(0,1.9);toast('New friend',f.name+' · '+v.name,'level');on(any(tribe?['Friend! Good word. Strong word.','Yes. You eat at my fire now.']:J==='child'?['Best friends? BEST friends?','Yes! I have to tell everyone!']:['I thought you would never ask.','I would like that. Truly.','Friends, then. Come by whenever you pass.']))},'gold']);
 if(fr&&fr.g!==clima.day)O.push(['Do you have something for me?',()=>{fr.g=clima.day;const k=any(['bread','honeycake','berry','red','rope','moon','skewer'].filter(q=>IT[q]));give(k,1);on('I kept this for you. '+IT[k].n+'.')},'gold']);
 once('small','Talk about this and that',()=>small());
 once('you','Tell me about yourself',()=>{feel(f.id,5,'You listened to me.');on(any(['I am '+(/^[aeiou]/i.test(JOB[J]||'v')?'an ':'a ')+(JOB[J]||'villager').toLowerCase()+' in '+v.name+'. My hands know it better than my head does.','Born in '+v.name+', and I will be buried here. In between I would like to see the sea.',fr?'You know most of it already. I still cannot sleep when it storms.':'Nobody asks me that. Let me think. I like mornings.']))});
 once('joke','Tell a joke',()=>{const good=Math.random()<({proud:.35,gruff:.45}[f.mood]??.72);feel(f.id,good?6:-2,good?'You make me laugh.':'');b.act={k:good?'wave':'point',t:0,d:1.2};on(good?any(['Ha! No. Stop. Another one.','I am telling that one tonight.','That is terrible. I love it.']):any(['…I do not get it.','My goat tells better ones.']))});
+once('story','Tell a story about yourself',()=>{const T=[[mem.lord,'I told them how the Ember Lord fell.','You were BELOW? And came back?!'],[(mem.st.clear||0)>0,'I told them about the dungeon.','And the walls moved? I would have died at the door.'],[mem.land,'I told them how '+(mem.land?.n||'')+' began.','From one village to a country. And you still talk to people like me.'],[(mem.st.hatch||0)>0,'I told them about my dragon.','It sleeps on your BED?'],[hero.on&&hero.d.lvl>9,'I told them about the worst fight of my life.','And then? AND THEN?'],[1,'I told them about my first night outside.','One wolf? I would have climbed a tree.']].filter(q=>q[0]),q=any(T.slice(0,3));feel(f.id,J==='child'?12:7,'You tell good stories.');b.act={k:'wave',t:0,d:1.4};on(q[2])});
+if(J!=='child'&&mem.coins>=10)O.push(['Throw dice · 10 coins',()=>dice()]);
 once('kind','Say something kind',()=>{feel(f.id,4,'You were kind to me.');on(any(['Oh. Thank you. I needed that today.','You are good at this.','Careful, I might believe you.']))});
 O.push(back,bye);
 say(text||(fr?any(['There you are. Sit.','I was just thinking about you.','For you I always have time.']):o>=30?'You are good company, you know that?':o>=14?'It is nice to talk to you.':'I have a moment. What is on your mind?'),O);
 }
+function dice(text,n=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6)){if(mem.coins<10)return sit('Your purse is lighter than my dice.');
+const go=up=>()=>{const m=2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6),win=up?m>n:m<n;clickSound(0,.7);setTimeout(()=>clickSound(0,.9),90);if(m===n)return dice(m+' again! Nobody wins.',m);coins(win?10:-10);feel(f.id,win?1:3,'We play dice.');b.act={k:win?'point':'wave',t:0,d:1};dice((win?any(['You have luck today. ','Hmpf. ','Show me those hands. ']):any(['Ha! Mine. ','Pay up. ','That one is mine. ']))+'It was '+m+'.',m)};
+say((text?text+' ':'')+'I have '+n+' on the table. Will the next throw be higher or lower?',[['Higher',go(1),'gold'],['Lower',go(0),'gold'],['Enough for today',()=>sit('Come back when you feel lucky.'),'soft']])}
 function small(){const day=clima.day+Math.floor(clock/90),S=f.job==='child'?SMALL_C:v.tribe?SMALL_T:f.race==='elf'?SMALL_E.concat(SMALL.slice(5)):SMALL,q=S[hash(f.id+day)%S.length];if(b.said===day)return say(any(['I have said what I had to say today.','Later. My feet hurt.','You talk more than my aunt.']),[['What do people say?',line(rumour(v,f))],back,bye]);b.said=day;
 say(q[0],q[1].map(([t,a,n])=>[t,()=>{feel(f.id,n,n>4?'You are good company.':'');if(n>4)standing(v.name,1);say(a,[['What do people say?',line(rumour(v,f))],back,bye])}]).concat([['What do people say here?',line(rumour(v,f))]]))}
 function ways(){
@@ -8650,7 +8715,17 @@ function drillAsk(b,say,back,bye){const n=mem.dash||1,lv=DLV[n],c=20+n*25;if(her
 say('Dash number '+(n+1)+'. I set up rings around here. You go through all of them before the sand runs out. '+c+' coins for the rings.',[['Start',()=>{if(mem.coins<c)return say('Rings cost coins.',[back,bye]);coins(-c);const pts=[],r=rng(hash(b.who.id+clima.day+n+clock)),m=6+n;let x=b.x,z=b.z,a=r()*6.28,len=0;for(let i=0;i<m;i++){for(let k=0;k<30;k++){const A=a+(r()-.5)*(1+k*.1),D=12+r()*7,s=freeSpot(x+Math.cos(A)*D,z+Math.sin(A)*D);if(ground(s[0],s[1])<world.waterY+.3||Math.hypot(s[0]-x,s[1]-z)<8)continue;len+=Math.hypot(s[0]-x,s[1]-z);a=A;x=s[0];z=s[1];break}pts.push([x,z])}drill={pts,i:0,t:len/(8.4+n*.35)+2.5,n};toast('Go!','Run and dash through the rings','level');roarSound(.8,.14,300,2600)},'gold'],back,bye])}
 function drillTick(dt){if(!drill)return;drill.t-=dt;const q=drill.pts[drill.i];if(q&&Math.hypot(q[0]-p[0],q[1]-p[2])<2.4){drill.i++;clickSound(0,1.2+drill.i*.08);spark([q[0],ground(q[0],q[1])+1.4,q[1]],'#ffe08a',18,8);if(drill.i>=drill.pts.length){drill=null;mem.dash=Math.min(6,(mem.dash||1)+1);toast('Dash '+mem.dash+' learned','You can dash '+mem.dash+' times in a row','level');hero.gain(60*mem.dash);return}}if(drill.t<=0||downed||air.on){drill=null;toast('Too slow',air.on?'No flying':'Ask for another try','deed')}}
 MOB.ally={n:'Companion',hp:190,s:1,sp:8.6,dm:11,rc:2.6,xp:0,ally:1,glow:'#9fe0ff',hot:'#ffffff',a:['slash','dash'],draw:(o,b)=>person(o,b.K,b)};
-const ORDER=['follow you','wait here'];
+const ORD={follow:['Following you','Follow me','Right behind you!'],hold:['Holding this place','Hold this place','We hold here!'],charge:['Attacking everything in sight','Attack everyone in sight','CHARGE!'],defend:['Staying close to defend you','Stay close and defend me','Shields up! Around the crown!'],peace:['Not fighting','Put your weapons down','As you say. Blades down.']},FORM=['column','line','circle'],FORMN={column:'Column behind you',line:'Line beside you',circle:'Circle around you'};
+const troops=()=>L.filter(b=>b.ally&&!b.ally.npc&&!b.ally.foreign&&!b.puppet&&b.state!=='dead'),ordNow=()=>mem.hold?'hold':mem.ord||'follow';
+function order(k){mem.ord=k;mem.hold=k==='hold'?1:0;mem.focus='';for(const b of troops()){if(k==='peace'||k==='follow'){b.state='calm';b.foe=null;b.atk=null}b.think=0;b.goal=null}const l=troops().sort((a,b)=>near(a)-near(b));l.slice(0,3).forEach((b,i)=>setTimeout(()=>{if(b.state!=='dead'&&byId.has(b.id))say_(b,i?any(['Yes!','Understood!','Move, move!']):ORD[k][2])},i*220));for(const b of l)if(!b.act)b.act={k:'halt',t:0,d:.7};
+if(k==='follow'&&mem.land&&!mem.land.muster&&armyN()&&rule_())muster();else toast(ORD[k][0],l.length?l.length+' with you':'Nobody is with you yet','level');if(l.length)roarSound(.8,.14,190,1500);pose_()}
+const pose_=()=>{if(!combatTime){combatKind='Upper';combatTime=.5}};
+function orders(){
+if(!hero.on||realm[0]==='d'&&!troops().length)return;const N=mem.land,T=troops(),k=ordNow(),m=marchOf(),A=N?armyN():0,mineA=!!N?.muster&&(!net.live||N.lead===me_()),O=[],f=mem.formn||'column',foe=lockFoe&&lockFoe.life&&!lockFoe.ally&&lockFoe.state!=='dead'?lockFoe:null;
+if(!T.length&&!A)return toast('Nobody follows you yet','Ask friends to come with you, or train soldiers in I, Country','deed');
+O.push([!mineA&&A&&rule_()?'Follow me · call the army':ORD.follow[1],()=>order('follow'),'gold']);if(T.length){O.push([ORD.hold[1],()=>order('hold')]);if(foe)O.push(['Attack '+foe.name,()=>{order('charge');mem.focus=foe.id},'bad']);O.push([ORD.charge[1],()=>order('charge'),'bad'],[ORD.defend[1],()=>order('defend')],[ORD.peace[1],()=>order('peace')],['Formation: '+FORMN[f],()=>{mem.formn=FORM[(FORM.indexOf(f)+1)%3];orders()}])}
+if(mineA)O.push([m?'Call off the march':'Send the soldiers home',()=>{sendHome();toast('The soldiers go home','','place')}]);O.push(['Never mind',()=>{},'soft']);
+ask({who:'Army orders',sub:m?'Soldiers arrive in '+marchIn()+' s':T.length?T.length+' with you'+(A?' · army of '+A:''):'Army of '+A+' waiting at home',text:T.length?'Now: '+ORD[k][0].toLowerCase()+'.':m?'Your soldiers are on the march. Give them a moment.':'Your soldiers are at home. Call them and they follow you.',opts:O})}
 function recruit(b,lv,extra={}){
 grab_(b);const f=b.who||extra.f,K={...f.K,guard:1};if(!K.weapon||K.weapon==='spear'&&!b.guard){K.weapon=f.job==='hunter'?'bow':f.job==='scholar'||f.job==='archmage'?'staff':'sword';K.sword='iron'}const q={id:'p'+Date.now().toString(36)+Math.floor(Math.random()*99),f:f.id,n:f.name,race:f.race,job:f.job,K,s:f.s,lv,xp:0,v:f.v.name};
 mem.party.push(q);mem.dead[f.id]={t:Date.now(),v:'',n:'',j:'away'};stat('hire');const x=b.x,z=b.z;drop(b);const c=join(q,x,z);say_(c,any(['Lead the way.','About time something happened.','I will get my boots.']));toast(q.n+' joins you','Press E to give orders · '+mem.party.length+' of '+partyMax(),'level')}
@@ -8658,19 +8733,23 @@ const drakeSize=q=>q.g>=80?1.75:q.g>=30?1.05:.5;
 function join(q,x,z){
 if(q.drake){const b=make('pet',x,z,{id:q.id,name:q.n,title:'Your dragon',K:{...DRK[q.c]},s:drakeSize(q),state:'calm',at:p[1]+1}),k=q.g>=80?3.6:q.g>=30?1.7:.7;b.ally=q;b.lv=1+Math.floor(q.g/12);b.max=b.hpNow=Math.round(220*k);b.def={...MOB.pet,fly:q.g>=80?2.2:1.2,dm:6+q.g*.16};b.speed=11;return b}
 const b=make('ally',x,z,{id:q.id,name:q.n,title:'With you',K:q.K,s:q.s,state:'calm',at:p[1]+1,lv:q.lv});b.ally=q;b.max=b.hpNow=Math.round(190*(.6+.12*q.lv)*({orc:1.4,oni:1.6,goblin:.8}[q.race]||1));b.lv=q.lv;b.dmgK=1;const w=q.K.weapon;b.def={...MOB.ally,a:w==='bow'?[]:w==='staff'?['volley','bolt']:w==='club'||w==='axe'?['slam','slash']:['slash','dash'],dm:9+q.lv*1.1};b.speed=8.8;return b}
+let troopN=0;const aHud=document.createElement('div');aHud.id='armyHud';aHud.hidden=true;aHud.innerHTML='<kbd>.</kbd> <span></span>';aHud.onclick=()=>orders();$('hud').append(aHud);
+function armyHud(){const n=hero.on&&!realm.startsWith('d')?troops().length:0,m=marchOf(),A=hero.on&&mem.land&&rule_()?armyN():0,t=m?'Army arrives in '+marchIn()+' s':n?n+' with you · '+ORD[ordNow()][0].toLowerCase():A?'Army orders':'';aHud.hidden=!t;const s=aHud.lastChild;if(s.textContent!==t)s.textContent=t}
 function partyTick(){
-if(!hero.on&&!mem.party.length||downed)return;const R=[...mem.party],dk=mem.drakes.find(q=>q.id===mem.drake);if(dk&&!mount&&realm[0]!=='d')R.push(dk);R.push(...soldiers());
-R.forEach((q,i)=>{let b=byId.get(q.id);if(b&&b.state==='dead')return;if(!b){if(q.hurt>0){q.hurt--;return}if(mem.hold&&q.at&&(q.at[2]||'')===realm&&Math.hypot(q.at[0]-p[0],q.at[1]-p[2])>90)return;if(air.on||loadingNow)return;const a=yaw+2.6+i*.7,x=p[0]-Math.sin(a)*-3,z=p[2]-Math.cos(a)*-3,s=blocked(x,z,p[1]+1)?[p[0],p[2]]:[x,z];b=join(q,s[0],s[1]);b.y=under(b.x,b.z,p[1]+2)}
+if(!hero.on&&!mem.party.length||downed)return;marchStep();troopN=L.reduce((a,b)=>a+(b.ally?.soldier&&b.state!=='dead'?1:0),0);armyHud();const R=[...mem.party],dk=mem.drakes.find(q=>q.id===mem.drake);if(dk&&!mount&&realm[0]!=='d')R.push(dk);R.push(...soldiers());
+R.forEach((q,i)=>{let b=byId.get(q.id);if(b&&b.state==='dead')return;if(!b){if(q.hurt>0){q.hurt--;return}if(mem.hold&&q.at&&(q.at[2]||'')===realm&&Math.hypot(q.at[0]-p[0],q.at[1]-p[2])>90)return;if(air.on||loadingNow)return;const a=yaw+2.6+i*.7,come=q.soldier&&!realm&&realTime-cameAt<5,x=come?p[0]+Math.cos(cameA)*(20+(i>>2)*2.4)-Math.sin(cameA)*(i%4-1.5)*2.4:p[0]-Math.sin(a)*-3,z=come?p[2]+Math.sin(cameA)*(20+(i>>2)*2.4)+Math.cos(cameA)*(i%4-1.5)*2.4:p[2]-Math.cos(a)*-3,s=come?freeSpot(x,z):blocked(x,z,p[1]+1)?[p[0],p[2]]:[x,z];b=join(q,s[0],s[1]);b.y=under(b.x,b.z,p[1]+2)}
 else if(!mem.hold&&!air.on&&near(b)>42){const a=yaw+2.6+i*.7,x=p[0]+Math.sin(a)*3,z=p[2]+Math.cos(a)*3;if(!blocked(x,z,p[1]+1)){b.x=x;b.z=z;b.y=under(x,z,p[1]+2);b.foe=null;b.state='calm'}}
 if(b.hpNow<b.max&&b.state==='calm')b.hpNow=Math.min(b.max,b.hpNow+b.max*.03);if(mem.hold)q.at=[b.x,b.z,realm]})}
-function allyFoe(b){if(lockFoe&&lockFoe.state!=='dead'&&!lockFoe.ally&&lockFoe.life&&near(lockFoe,b.x,b.z)<34)return lockFoe;let best=null,d0=mem.hold?14:24;for(const o of L){if(o.state==='dead'||o.ally||o.def.ally||o.duel||o.yield)continue;const foe=o.war&&o.state==='fight'||!o.who&&!o.def.law&&(o.state==='fight'||!o.def.calm&&o.state==='idle'&&near(o)<12)||(o.guard||o.def.law)&&o.state==='fight'&&(!o.foe?.life||o.foe?.ally);if(!foe)continue;const d=near(o,b.x,b.z);if(d<d0&&near(o)<34){best=o;d0=d}}return best}
+function allyFoe(b){const od=ordNow();if(od==='peace')return null;if(mem.focus){const o=byId.get(mem.focus);if(o&&o.state!=='dead'&&!o.ally&&near(o)<60)return o;mem.focus='';mem.ord='follow'}
+if(lockFoe&&lockFoe.state!=='dead'&&!lockFoe.ally&&lockFoe.life&&near(lockFoe,b.x,b.z)<34)return lockFoe;let best=null,d0=mem.hold?14:od==='charge'?46:od==='defend'?13:24;const R0=od==='charge'?50:od==='defend'?12:34;for(const o of L){if(o.state==='dead'||o.ally||o.def.ally||o.duel||o.yield)continue;const foe=o.war&&o.state==='fight'||!o.who&&!o.def.law&&(o.state==='fight'||!o.def.calm&&o.state==='idle'&&near(o)<(od==='charge'?40:12))||(o.guard||o.def.law)&&o.state==='fight'&&(!o.foe?.life||o.foe?.ally);if(!foe)continue;const d=near(o,b.x,b.z);if(d<d0&&near(o)<R0){best=o;d0=d}}return best}
 function allyStep(b,dt){
 b.think-=dt;if(b.think<=0){b.think=.4;const f=allyFoe(b);if(f){b.state='fight';b.foe=f;b.wait=.3;if(Math.random()<.2)say_(b,any(['On it!','Behind you!','This one is mine!']));return[0,0]}}
 if(talk?.b===b){turnTo(b,p[0],p[2],7,dt);return[0,0]}if(mem.hold){b.lookY*=1-dt*2;return[0,0]}
-const i=b.ally.drake?4:b.ally.soldier?5+b.ally.i:mem.party.indexOf(b.ally),a=yaw+Math.PI+(i%2?.55:-.55)*(1+(i>>1)*.5),D=2.6+(i>>1)*1.1,x=p[0]-Math.sin(a)*D,z=p[2]-Math.cos(a)*D,dx=x-b.x,dz=z-b.z,d=Math.hypot(dx,dz);if(d<1.2){if(Math.random()<dt*.012)say_(b,any(['My feet.','Did you hear that?','What is for dinner?','I like this road.','We should rest soon.']));return[0,0]}turnTo(b,b.x+dx,b.z+dz,8,dt);const v=Math.min(b.speed*(d>9?1.5:1),d*3);return[dx/d*v,dz/d*v]}
+const S_=b.ally.soldier&&b.ally.i<20,i=b.ally.drake?4:S_?b.ally.i:mem.party.indexOf(b.ally),fm=mem.formn||'column',dc=ordNow()==='defend',n_=Math.max(1,troopN),a=S_?b.fa??(b.fa=face):yaw+Math.PI+(i%2?.55:-.55)*(1+(i>>1)*.5),D=2.6+(i>>1)*1.1;if(S_&&Math.hypot(vel[0],vel[2])>1.5)b.fa+=angDiff(face,b.fa)*Math.min(1,dt*2.5);
+const lx=!S_?0:dc||fm==='circle'?Math.sin(i/n_*6.283)*(dc?3.2:4.6):fm==='line'?(i%2?1:-1)*(2+(i>>1)*1.7):(i%3-1)*1.8,lz=!S_?0:dc||fm==='circle'?Math.cos(i/n_*6.283)*(dc?3.2:4.6):fm==='line'?.8:4+Math.floor(i/3)*1.9,x=S_?p[0]+Math.cos(a)*lx+Math.sin(a)*lz:p[0]-Math.sin(a)*D,z=S_?p[2]-Math.sin(a)*lx+Math.cos(a)*lz:p[2]-Math.cos(a)*D,dx=x-b.x,dz=z-b.z,d=Math.hypot(dx,dz);if(d<(S_?.6:1.2)){if(S_)turnTo(b,dc||fm==='circle'?b.x+(b.x-p[0]):b.x-Math.sin(b.fa),dc||fm==='circle'?b.z+(b.z-p[2]):b.z-Math.cos(b.fa),6,dt);if(Math.random()<dt*.012)say_(b,any(['My feet.','Did you hear that?','What is for dinner?','I like this road.','We should rest soon.']));return[0,0]}turnTo(b,b.x+dx,b.z+dz,8,dt);const v=Math.min(b.speed*(d>9?1.5:1),d*3);return[dx/d*v,dz/d*v]}
 function allyGrow(b,x){const q=b.ally;if(!q||q.foreign||q.npc)return;if(q.drake){q.g=Math.min(120,q.g+x*.01);return}if(q.soldier)return;q.xp+=x;const need=60+q.lv*40;if(q.xp>=need&&q.lv<(hero.on?hero.d.lvl+3:50)){q.xp-=need;q.lv++;b.lv=q.lv;b.max=Math.round(190*(.6+.12*q.lv)*({orc:1.4,oni:1.6,goblin:.8}[q.race]||1));b.hpNow=b.max;b.def.dm=9+q.lv*1.1;floatText('Level '+q.lv,center(b,2.3),'xp')}}
 function allyTalk(b){
-if(b.ally.foreign)return;if(b.ally.npc)return hermit(b);if(b.ally.drake)return drakeTalk(b);if(b.ally.soldier)return ask({b,who:b.name,sub:'Soldier of '+mem.land.n,text:any(['Orders?','For '+mem.land.n+'!','Ready.']),opts:[[mem.hold?'Follow me':'Hold this place',()=>{mem.hold=mem.hold?0:1},'gold'],['Send all soldiers home',()=>{mem.land.muster=0;for(const o of [...L])if(o.ally?.soldier)drop(o)}],['Carry on',()=>{},'soft']]});
+if(b.ally.foreign)return;if(b.ally.npc)return hermit(b);if(b.ally.drake)return drakeTalk(b);if(b.ally.soldier)return ask({b,who:b.name,sub:'Soldier of '+mem.land.n,text:any(['Orders?','For '+mem.land.n+'!','Ready.']),opts:[['Give orders',()=>orders(),'gold'],[mem.hold?'Follow me':'Hold this place',()=>order(mem.hold?'follow':'hold')],['Send all soldiers home',()=>sendHome()],['Carry on',()=>{},'soft']]});
 const q=b.ally,r=t=>{const O=[[mem.hold?'Follow me again':'Wait here',()=>{mem.hold=mem.hold?0:1;say_(b,mem.hold?'Do not be long.':'Right behind you.')},'gold']];const g=['red','bandage','stew','bread'].find(count);if(g&&b.hpNow<b.max)O.push(['Take this '+IT[g].n.toLowerCase(),()=>{take(g);b.hpNow=Math.min(b.max,b.hpNow+b.max*.6);say_(b,'Better. Much better.')}]);
 const S=Object.keys(mem.bag).filter(k=>IT[k]?.sw&&IT[k].sw!==mem.sword&&q.K.weapon==='sword'&&SW[IT[k].sw].k>(SW[q.K.sword]?.k||0)).sort((a,c)=>SW[IT[c].sw].k-SW[IT[a].sw].k)[0];if(S)O.push(['Use this '+IT[S].n,()=>{const old=q.K.sword;take(S);q.K.sword=IT[S].sw;q.arm=SW[q.K.sword].k;if(old&&old!=='iron'&&IT[old+'_sword'])give(old+'_sword',1);say_(b,'For me? It is beautiful.')}]);
 O.push(['How are you?',()=>r(any(['I have walked further this week than in my whole life.','Good. Tired. Good.','I miss my bed and I would not go back to it.','Level '+q.lv+', and I can feel it in every bone.']))],['I have a new name for you',()=>nameBox('A new name for '+q.n,q.n,n=>{q.n=b.name=n;mem.tn[q.f]=n;say_(b,n+'? I can live with that.')})],['Go home. Thank you',()=>{mem.party=mem.party.filter(o=>o!==q);delete mem.dead[q.f];say_(b,'It was an honour.');setTimeout(()=>drop(b),1400)},'bad'],['Nothing',()=>{},'soft']);
@@ -8733,13 +8812,26 @@ let siege=null,warT=0;
 function kOf(v){if(!v||v.tribe)return null;if(v.kg!==undefined)return v.kg;let c=null,d0=1050;for(const o of world.villages)if(o.size==='city'){const d=Math.hypot(o.x-v.x,o.z-v.z);if(d<d0){c=o;d0=d}}if(!c)return null;const r=rng(hash(worldSeed+c.name+'realm'));for(let i=0;i<4;i++)r();return v.kg={id:c.name,n:'Kingdom of '+c.name,x:c.x,z:c.z,temper:pick(r,['calm','greedy','proud','warlike']),str:Math.round(34+r()*46)}}
 function kd(id){const v=world.villages.find(v=>v.name===id),k=v&&kOf(v);return mem.kd[id]||(mem.kd[id]={rel:0,war:0,treaty:0,trade:0,ally:0,vassal:0,fallen:0,str:k?.str||50,temper:k?.temper||'calm',x:Math.round(v?.x||0),z:Math.round(v?.z||0),wins:0})}
 const owner=v=>{const o=mem.own[v.name];if(o)return o.o;const k=kOf(v);return k?mem.kd[k.id]?.fallen?'me':k.id:''},myTowns=()=>Object.entries(mem.own).filter(q=>q[1].o==='me'),armyN=()=>mem.land?Object.values(mem.land.army).reduce((a,b)=>a+b,0):0,power=()=>mem.land?Object.entries(mem.land.army).reduce((a,[k,n])=>a+n*UNIT[k].p,0)+mem.party.length*2+(mem.drakes.some(d=>d.g>=80)?8:0):0,armyMax=()=>Math.round(myTowns().reduce((a,q)=>a+SZ[q[1].s]*2,mem.throne===1?10:0));
-ownTown=v=>hero.on&&!!mem.land&&owner(v)==='me';
+myTowns_=myTowns;ownTown=v=>hero.on&&!!mem.land&&owner(v)==='me';
 const COLS=['#b8403a','#3a6ab8','#3f9a5a','#8a4ab0','#d8963a','#2f9a98'];
-function claim(v,l){if(!mem.land)return;mem.own[v.name]={o:'me',x:Math.round(v.x),z:Math.round(v.z),s:v.size,t:v.tribe||'',l};v.flag=null}
+function claim(v,l){if(!mem.land)return;mem.own[v.name]={o:'me',x:Math.round(v.x),z:Math.round(v.z),s:v.size,t:v.tribe||'',l};v.flag=null;for(const b of [...L])if(b.who?.v===v){if(b.who.extra)drop(b);else if(b.guard&&b.state==='fight'){b.state='calm';b.foe=null}}}
 function found(v,then){if(mem.land)return rule_()?then():noRule();nameBox('Name your country',v.name+' Free State',n=>{mem.land={n,king:me_(),co:{},lead:'',c:COLS[hash(n)%6],gold:60,tax:1,day:clima.day,muster:0,army:{sword:0,bow:0,knight:0,tribe:0,demon:0}};then();stat('land');roarSound(1.6,.2,120,2600);showCard('A new country',n,v.name+' is your first town','win');log('Founded '+n)})}
 const news=s=>{if(mem.land){(mem.land.news||(mem.land.news=[])).unshift('Day '+(clima.day||1)+': '+s);mem.land.news.length=Math.min(12,mem.land.news.length)}};
+let cameAt=-99,cameA=0;const goal_=()=>realm?[back.x,back.z]:[p[0],p[2]],marchOf=()=>mem.land?.muster&&mem.land.march||null,marchIn=()=>{const m=marchOf(),g=goal_();return m?Math.max(1,Math.ceil((Math.hypot(m.x-g[0],m.z-g[1])-40)/m.s)):0};
+function muster(){
+const N=mem.land,g=goal_();if(!armyN())return toast('You have no soldiers','Train some in Country first','deed');let c=null,d=1e9;for(const [n,o] of myTowns()){const q=Math.hypot(o.x-g[0],o.z-g[1]);if(q<d){d=q;c=[n,o.x,o.z]}}
+let x=c?c[1]:g[0],z=c?c[2]:g[1];if(d<130||!c){const a=siege?Math.atan2(g[1]-siege.v.z,g[0]-siege.v.x)+(Math.random()-.5):Math.random()*6.28;x=g[0]+Math.cos(a)*130;z=g[1]+Math.sin(a)*130;d=130}
+N.muster=1;N.lead=me_();mem.hold=0;mem.ord='follow';N.march={x:Math.round(x),z:Math.round(z),s:Math.max(9,Math.round(d/70*10)/10),n:Math.min(LITE?5:10,armyN())};partyT=1;clickSound(0,.8);toast('Your soldiers are on the way',(c?'From '+c[0]+' · ':'')+'about '+marchIn()+' seconds. The enemy does not know. Follow them on the map','level')}
+function sendHome(){const N=mem.land;N.muster=0;N.lead='';N.march=null;for(const o of [...L])if(o.ally?.soldier)drop(o);partyT=0}
+function marchStep(){
+const m=marchOf();if(!m||net.live&&mem.land.lead!==me_())return;const g=goal_(),dx=g[0]-m.x,dz=g[1]-m.z,d=Math.hypot(dx,dz)||1;
+if(d>42){const s=Math.min(m.s,d-40);mem.land.march={...m,x:Math.round((m.x+dx/d*s)*10)/10,z:Math.round((m.z+dz/d*s)*10)/10};return}
+if(air.on||loadingNow||realm&&realm!=='under')return;mem.land.march=null;cameAt=realTime;cameA=Math.atan2(-dz,-dx);roarSound(1.8,.24,150,1300);let n=0;
+for(const b of L)if(!b.ally&&!b.big&&b.state==='fight'&&near(b)<45){b.stun=Math.max(b.stun,1.8);if(!n++)say_(b,any(['Behind us! BEHIND US!','Where did they come from?!','It is a trap!']))}
+toast('Your soldiers are here',n?'The enemy never saw them coming':'Ready for orders','level')}
 function soldiers(){
-if(!mem.land?.muster||net.live&&mem.land.lead!==me_()||realm&&realm!=='under'){SOLD.clear();return[]}const max=Math.min(LITE?5:8,armyN()),want=[];for(const k of ['knight','demon','tribe','bow','sword'])for(let i=0;i<mem.land.army[k]&&want.length<max;i++)want.push(k+i);
+if(marchOf())return[];
+if(!mem.land?.muster||net.live&&mem.land.lead!==me_()||realm&&realm!=='under'){SOLD.clear();return[]}const max=Math.min(LITE?5:10,armyN()),want=[];for(const k of ['knight','demon','tribe','bow','sword'])for(let i=0;i<mem.land.army[k]&&want.length<max;i++)want.push(k+i);
 return want.map((id,i)=>{let q=SOLD.get('s_'+id);if(!q){const k=id.replace(/\d+$/,''),c=mem.land.c,sk=any(SKIN),K=k==='demon'?{...MOB.demon.K(),cape:c}:k==='tribe'?{...any([MOB.orc,MOB.oni,MOB.goblin].filter((m,j)=>(mem.people[['orc','oni','goblin'][j]]||0)>=45).concat([])||[MOB.orc])?.K?.()||MOB.orc.K(),cape:c}:{skin:sk,hair:any(HAIR),armor:k==='knight'?'#e8ecf2':'#9aa3ad',armor2:c,helm:k==='bow'?'':k==='knight'?'#f0f2f6':'#8b949e',plume:k==='knight'?c:'',cape:c,weapon:k==='bow'?'bow':'sword',sword:'iron',guard:1,trim:'#e0b85a',leg:'#4a4f5c'};q={id:'s_'+id,soldier:k,n:UNIT[k].n,K,s:k==='demon'?1.2:k==='tribe'?1.15:1.02,race:k==='tribe'?'orc':''};SOLD.set(q.id,q)}q.i=i;q.lv=Math.max(2,Math.round((hero.d?.lvl||10)*(k_(q)?.95:.7)));return q})}
 const k_=q=>q.soldier==='knight'||q.soldier==='demon';
 const before=extraTalk;extraTalk=(b,O,say,back,bye,root)=>{before(b,O,say,back,bye,root);if(!hero.on)return;const f=b.who,v=f.v,J=f.job,own=owner(v),k=kOf(v);
@@ -8760,13 +8852,13 @@ if(k.vassal)return say('We pay what we agreed, 40 coins a day. Is there more?',[
 if(k.war){const c=Math.max(60,Math.round(k.str*5-k.wins*70));O.push(['Peace, for '+c+' coins',pay(c,()=>{k.war=0;k.rel=-15;news('Peace with '+id);r('Then let the smiths make ploughs for a while.')}),'gold']);if(k.str<=24)O.push(['You have lost. Kneel, and keep your head',()=>{k.war=0;k.vassal=1;k.rel=10;news(id+' became a vassal');toast(id+' kneels','40 coins a day for your treasury','level');r('…We will pay. Forty coins a day.')},'gold'])}
 else{if(!k.trade)O.push(['A trade agreement · 120 coins',k.rel<0?()=>r('Trade with you? Not before I trust you. Gifts help. So does leaving my people alone.'):pay(120,()=>{k.trade=1;k.rel+=6;news('Trade with '+id);r('Our wagons leave in the morning. Eighteen coins a day for your treasury.')})]);if(!k.treaty)O.push(['A treaty: we do not attack each other · 80 coins',k.rel<-20?()=>r('Your word is not worth that much ink.'):pay(80,()=>{k.treaty=1;k.rel+=5;news('Treaty with '+id);r('Signed. Break it and every crown will hear of it.')})]);if(!k.ally)O.push(['An alliance',k.rel<45?()=>r('You have '+Math.round(k.rel)+' of the 45 friendship an ally needs.'):()=>{k.ally=k.treaty=1;news('Alliance with '+id);toast('Alliance with '+id,'Three of their knights join your battles','level');r('Your wars are my wars. Try not to have too many.')}]);O.push(['A gift · 100 coins',pay(100,()=>{k.rel=clamp(k.rel+11,-100,100);r('How thoughtful. We will remember it.')})],['This means war',()=>{war(id);say_(talk?.b||{x:1e9,z:1e9},'So be it.')},'bad'])}
 O.push(back);say((k.war?'We are at war. My army still has '+Math.round(k.str)+' strength.':'Friendship between us: '+Math.round(k.rel)+'.'+(k.ally?' We are allies.':k.treaty?' We have a treaty.':''))+' What do you propose?',O.slice(0,8))}
-function squad(v,kinds,lv,far_){const out=[];for(const kind of kinds){const a=Math.random()*6.28,d=far_?v.rad*.9+4:7+Math.random()*7,s=freeSpot(v.x+Math.cos(a)*d,v.z+Math.sin(a)*d),b=make(kind,s[0],s[1],{at:999,lv,state:'fight',name:{guard:'Soldier',knight:'Royal knight',captain:'Captain of the guard'}[kind],K:kind==='guard'?guardLook({skin:any(SKIN),hair:any(HAIR)},v.elven):undefined});b.y=ground(b.x,b.z);b.def={...b.def,law:0,xp:{guard:46,knight:90,captain:220}[kind]||60,a:b.def.a.filter(q=>q!=='net')};b.siege=1;b.taskMob=1;b.made=1;out.push(b)}return out}
+function squad(v,kinds,lv,far_){const out=[];for(const kind of kinds){const a=Math.random()*6.28,d=far_?v.rad*.9+4:7+Math.random()*7,s=freeSpot(v.x+Math.cos(a)*d,v.z+Math.sin(a)*d),b=make(kind,s[0],s[1],{at:999,lv,hp:1.2,state:'fight',name:{guard:'Soldier',knight:'Royal knight',captain:'Captain of the guard'}[kind],K:kind==='guard'?guardLook({skin:any(SKIN),hair:any(HAIR)},v.elven):undefined});b.y=ground(b.x,b.z)+(b.def.fly||0);if(kind==='captain')champion(b);b.def={...b.def,law:0,xp:{guard:46,knight:90,captain:220}[kind]||60,a:b.def.a.filter(q=>q!=='net')};b.siege=1;b.taskMob=1;b.made=1;out.push(b)}return out}
 function beginSiege(v,raid){
 if(siege)return;if(!raid&&!rule_())return noRule();if(siegeAt(v.name))return raid?0:toast('The battle has begun','Fight at your friend\'s side','deed');const k=kOf(v);if(!raid){if(!mem.land)return found(v,()=>beginSiege2(v,k));}beginSiege2(v,k,raid)}
 function beginSiege2(v,k,raid){
 if(!raid&&k){war(k.id,'You drew your sword in '+v.name)}for(const b of [...L])if(b.who?.v===v){if(b.guard&&!raid)drop(b);else if(!b.guard){b.fear=30;b.from=[p[0],p[2]]}}
-const n=v.poor&&!raid?0:{city:4,town:3,village:2,hamlet:1,camp:1}[v.size];siege={v,k:raid?raid.k:k?.id||'',raid:!!raid,wave:0,waves:raid?2:n,b:[],gap:raid?1:2.5};if(kd_ally()&&boss_())for(let i=0;i<3;i++){const f={id:'al'+i+Date.now(),K:{...KNIGHT()},s:1.08,n:'Allied knight',i:9+i,soldier:'ally',lv:hero.d.lvl},b=join(f,p[0]+i*1.4-1.4,p[2]+2);b.made=1;b.allyT=1}
-if(!raid){standing(v.name,-20)}toast(raid?'Defend '+v.name:'Battle for '+v.name,raid?'Beat back both waves':n?n+(n>1?' waves':' wave')+' of defenders. Do not leave the town':'Nobody here can fight you','level');roarSound(2,.26,60,1100)}
+const cut_=raid?0:cutW,n=v.poor&&!raid?0:-cut_+{city:5,town:4,village:3,hamlet:2,camp:1}[v.size];if(!raid)cutW=0;siege={v,k:raid?raid.k:k?.id||'',raid:!!raid,wave:0,waves:raid?(kd(raid.k).str>55?4:3):n,b:[],gap:raid?1:2.5};if(kd_ally()&&boss_())for(let i=0;i<3;i++){const f={id:'al'+i+Date.now(),K:{...KNIGHT()},s:1.08,n:'Allied knight',i:9+i,soldier:'ally',lv:hero.d.lvl},b=join(f,p[0]+i*1.4-1.4,p[2]+2);b.made=1;b.allyT=1}
+if(!raid){standing(v.name,-20)}toast(raid?'Defend '+v.name:'Battle for '+v.name,raid?'Beat back every wave':n?n+(n>1?' waves':' wave')+' of defenders. Do not leave the town':'Nobody here can fight you','level');roarSound(2,.26,60,1100)}
 const kd_ally=()=>Object.values(mem.kd).some(k=>k.ally);
 function siegeEnd(won){
 if(!siege)return;const {v,k,raid}=siege,K=k&&mem.kd[k];for(const b of siege.b)if(b.state!=='dead')drop(b);for(const b of [...L])if(b.allyT)drop(b);siege=null;if(raid)mem.raid=null;
@@ -8784,9 +8876,9 @@ if(k.war){k.str=Math.min(90,k.str+1.5);if(!mem.raid&&T.length&&Math.random()<.5)
 else{if(T.length&&k.rel>-30&&k.rel<0)k.rel-=k.temper==='greedy'?1:0;const c=k.rel<-60?.5:k.treaty?0:k.rel<-20?({warlike:.4,proud:.2,greedy:.25,calm:.06}[k.temper]||.1):T.length>3&&k.temper==='warlike'?.12:0;if(T.length&&Math.random()<c)war(id,{warlike:'"Your towns would look better in my colours."',proud:'"There is room for one crown here."',greedy:'"You have what I want."',calm:'"You left me no choice."'}[k.temper])}}}
 function landTick(dt){
 if(!hero.on||(warT-=dt)>0&&!siege)return;if(warT<=0)warT=.5;const N=mem.land;if(N&&N.day===undefined)N.day=clima.day;if((mem.dayN??clima.day)<clima.day||mem.dayN===undefined){const first=mem.dayN===undefined;mem.dayN=clima.day;if(!first)newDay()}
-const q=mem.raid;if(q&&!siege&&!siegeAt(q.v)){const v=world.villages.find(o=>o.name===q.v);if(v&&!realm&&!downed&&Math.hypot(q.x-p[0],q.z-p[2])<v.rad+18&&now_()>q.at-150)beginSiege(v,q);else if(now_()>q.at&&head_()){const K=kd(q.k),me=power()*.8+(mem.own[q.v]?.l||0)*.06,it=K.str*.28*(.7+Math.random()*.6);mem.raid=null;if(me>=it){K.str=Math.max(0,K.str-6);K.wins++;for(const k in N.army)N.army[k]-=Math.floor(N.army[k]*.15);news('Your army held '+q.v+' without you');toast('Your army held '+q.v,'','level')}else{for(const k in N.army)N.army[k]-=Math.ceil(N.army[k]*.3);lose(q.v,q.k)}}}
+const q=mem.raid;if(q&&!siege&&!siegeAt(q.v)){const v=world.villages.find(o=>o.name===q.v);if(v&&!realm&&!downed&&Math.hypot(q.x-p[0],q.z-p[2])<v.rad+18&&now_()>q.at-150)beginSiege(v,q);else if(now_()>q.at&&head_()){const K=kd(q.k),me=power()*.8+(mem.own[q.v]?.l||0)*.06,it=K.str*.36*(.7+Math.random()*.6);mem.raid=null;if(me>=it){K.str=Math.max(0,K.str-6);K.wins++;for(const k in N.army)N.army[k]-=Math.floor(N.army[k]*.15);news('Your army held '+q.v+' without you');toast('Your army held '+q.v,'','level')}else{for(const k in N.army)N.army[k]-=Math.ceil(N.army[k]*.3);lose(q.v,q.k)}}}
 if(!siege)return;if(net.live&&!(siege.told>clock)){siege.told=clock+1.5;send({k:'siege',v:siege.v.name})}const S=siege;S.b=S.b.filter(b=>b.state!=='dead'&&byId.has(b.id));if(downed||realm||Math.hypot(S.v.x-p[0],S.v.z-p[2])>S.v.rad+(S.raid?120:75))return siegeEnd(false);
-if(!S.b.length&&(S.gap-=S.last===clock?0:dt)<=0){if(S.wave>=S.waves)return siegeEnd(true);S.wave++;S.gap=2;const c=S.v.size==='city',l=[],n=3+Math.min(3,S.wave)+(c?1:0);for(let i=0;i<n;i++)l.push(i%3===2&&(S.wave>1||c)?'knight':'guard');if(S.wave===S.waves&&(c||S.v.size==='town'))l.push('captain');const lv=Math.max(2,Math.round((hero.d.lvl||1)*.8+(c?2:0)));S.b=squad(S.v,l,lv,S.raid);toast('Wave '+S.wave+' of '+S.waves,l.length+' soldiers','deed')}}
+if(S.b.length<=(S.wave&&S.wave<S.waves?1:0)&&(S.gap-=S.last===clock?0:dt)<=0){if(S.wave>=S.waves)return siegeEnd(true);S.wave++;const end_=S.wave===S.waves;S.gap=2;const c=S.v.size==='city',l=[],n=4+Math.min(3,S.wave)+(c?1:0)+(S.raid?1:0)-(LITE?2:0);for(let i=0;i<n;i++)l.push(i%3===2||i%3===1&&(S.wave>2||c&&S.wave>1)?'knight':'guard');if(end_&&(c||S.raid))l.push('sky');if(end_&&S.v.size!=='hamlet'&&S.v.size!=='camp')l.push('captain');const lv=Math.max(2,Math.round((hero.d.lvl||1)*.95)+S.wave-1+(c?2:0));S.b.push(...squad(S.v,l,lv,S.raid));toast('Wave '+S.wave+' of '+S.waves,l.length+' soldiers','deed')}}
 const bannerAt=v=>{if(v.flag)return v.flag;const s=freeSpot(v.x+3,v.z+3);return v.flag={x:s[0],z:s[1],y:ground(...s)}};
 let rite=null;const easy=()=>mem.throne===1||!hero.on;
 function startRite(kind,x=p[0],z=p[2]){if(rite)return;if(L.some(b=>b.state==='fight'&&near(b)<16&&!b.ally))return toast('Not in a fight','','deed');rite={kind,x,z,y:under(x,z,p[1]+1),t:0,T:easy()?4:11,w:0};toast(kind==='up'?'Rite of return':'Rite of descent',mem.throne===1?'The dark knows its ruler':'Stay inside the seal until it opens','level');roarSound(2,.24,34,500)}
@@ -8807,6 +8899,57 @@ function drawLand(vis){
 if(!realm&&mem.land)for(const v of world.villages)if(world.ready(v.x,v.z)&&vis(v.x,v.z,90)&&owner(v)==='me'){const q=bannerAt(v),c=mem.land.c;limb([q.x,q.y,q.z],[q.x,q.y+6,q.z],.1,.06,'#5a4632');ballW([q.x,q.y+6.1,q.z],.14,.14,'#ffd24a','#e0a83a',1,7);let a=null;for(let i=0;i<=6;i++){const u=i/6,w=Math.sin(sceneTime*3-u*4)*.16*u,t=[[q.x+u*2.1,q.y+5.8-u*.1,q.z+w],[q.x+u*2.1,q.y+4.3+u*.12+(i===6?.3:0),q.z+w]];if(a){for(const f of [0,1]){const was=plain;plain=true;f?quad(a[0],t[0],t[1],a[1],i%2?c:c):quad(a[1],t[1],t[0],a[0],c);plain=was}}a=t}}
 if(rite){const q=rite,k=q.t/q.T,c=q.kind==='up'?'#8fd8ff':'#ff6a3a',P=(a,r)=>{const x=q.x+Math.cos(a)*r,z=q.z+Math.sin(a)*r;return[x,Math.max(q.y-.4,Math.min(q.y+.6,under(x,z,q.y+1)))+.05,z]},T=sceneTime*.3;for(const [r,n] of [[3.4,28],[2.7,24]])for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,on=i/n<=k;limb(P(a,r),P(b,r),on?.07:.03,on?.07:.03,on?'#fff0d0':c)}for(let i=0;i<5;i++){const a=T+i*1.2566,b=a+2.5133;let o=P(a,2.7);for(let j=1;j<=4;j++){const u=j/4,A=P(a,2.7),B=P(b,2.7),x=mix(A[0],B[0],u),z=mix(A[2],B[2],u),n=[x,clamp(under(x,z,q.y+1),q.y-.4,q.y+.6)+.05,z];limb(o,n,.035,.035,c);o=n}const s=P(a,3.4);limb(s,[s[0],s[1]+.45,s[2]],.09,.08,'#efe6d0');limb([s[0],s[1]+.45,s[2]],[s[0],s[1]+.72+.06*Math.sin(sceneTime*9+i),s[2]],.07,.004,c)}if(k>.6)portal(q.x,q.y,q.z,c,.5+k*.5)}
 if(realm==='under'&&mem.lord&&!mem.throne&&vis(0,-90,60))portal(0,ground(0,-90),-90,'#ff5a2a',.7)}
+let trag=null,cutW=0,graceT=-9;const subEl=document.createElement('div');subEl.id='sceneSub';subEl.hidden=true;document.body.append(subEl);
+const subtitle=(who,text)=>{subEl.hidden=!text;subEl.textContent='';if(!text)return;const a=document.createElement('small'),t=document.createElement('p');a.textContent=who;t.textContent=text;subEl.append(a,t)};
+function betray(b){
+const f=b.who,v=f.v,good=op(f.id)>=60;close();
+if(!good){delete mem.fr[f.id];feel(f.id,-200,'You raised your hand against me.');say_(b,'TRAITOR! GUARDS! GUARDS!');b.fear=20;b.from=[p[0],p[2]];roarSound(1.6,.22,90,900);toast('They never fully trusted you',f.name+' got away. Fight for the city','deed');cutW=1;setTimeout(()=>{if(downed)return;if(mem.land)return beginSiege(v);mem.wanted=Math.max(3,mem.wanted);mem.resist=1;for(const o of L)if((o.guard||o.def.law)&&near(o)<45&&o.state==='calm'){o.state='fight';o.foe=players()[0];o.wait=.5}},1200);return}
+grab_(b);air.on=false;const x=p[0]-b.x,z=p[2]-b.z,a0=Math.atan2(x,z);let at=null;for(const o of [0,.5,-.5,1,-1,1.6,-1.6,2.4,-2.4,3.14]){const X=b.x+Math.sin(a0+o)*1.6,Z=b.z+Math.cos(a0+o)*1.6;if(!blocked(X,Z,b.y+.6)&&Math.abs(under(X,Z,b.y+1)-b.y)<.5){at=[X,under(X,Z,b.y+1),Z];break}}
+if(at)p=at;face=yaw=camYaw=Math.atan2(-(b.x-p[0]),-(b.z-p[2]));trag={b,f,v,t:0,n:0,x:b.x,z:b.z,y:b.y,hal:roster_()==='halcyon',crown:null,gone:0,side:0};b.fear=0;b.act=null;b.home=[b.x,b.z];
+const S=q=>{const h=world.rayHit([(p[0]+b.x)/2,b.y+1.3,(p[2]+b.z)/2],[Math.cos(face)*q,0,-Math.sin(face)*q],4.5);return h?Math.hypot(h.p[0]-(p[0]+b.x)/2,h.p[2]-(p[2]+b.z)/2):4.5};trag.side=S(1)>=S(-1)?1:-1;trag.room=Math.max(S(1),S(-1));
+let n=0;for(const o of L)if(o!==b&&(o.who||o.def.law)&&near(o)<24){grab_(o);const a=n++*2.4,q=freeSpot(b.x+Math.sin(a)*32,b.z+Math.cos(a)*32);o.x=q[0];o.z=q[1];o.y=ground(...q);o.goal=null;o.fear=0;o.alarm=0;if(o.state==='fight'){o.state='calm';o.foe=null}}
+const l=Math.hypot(b.x-p[0],b.z-p[2])||1;trag.f2=[(b.x-p[0])/l,(b.z-p[2])/l];trag.d0=l;heartSound()}
+function tragTick(dt){
+const S=trag;if(!S)return;if(S.t>1&&keys.has('Space')&&S.t<17)S.t=Math.max(S.t,17);const t0=S.t;S.t+=dt;const t=S.t,b=S.b,beat=(n,w,f)=>{if(t>=w&&S.n<n){S.n=n;f()}},C=[b.x,b.y+1.15,b.z],me=S.hal?'Halcyon':'Warden',K2=(a,b)=>ease(clamp((t-a)/(b-a),0,1));
+{const D=mix(mix(mix(mix(S.d0,1.7,K2(0,1.5)),1.05,K2(4.72,4.94)),1.8,K2(5.7,6.3)),1.15,K2(14.86,15.08));p[0]=S.x-S.f2[0]*D;p[2]=S.z-S.f2[1]*D;p[1]=Math.abs(under(p[0],p[2],S.y+1)-S.y)<.6?under(p[0],p[2],S.y+1):S.y;grounded=true}
+if(t>4.6&&t<6){combatKind='Punch';combatSide=1;combatTime=t<4.94?.42-.21*K2(4.7,4.94):t<5.7?.21:Math.max(.01,.21*(1-K2(5.7,6)))}
+else if(t>14.2&&t<16.4){combatKind=S.hal?'Upper':'Slam';combatSide=1;combatTime=S.hal?mix(.49,.06,K2(14.9,15.12)):mix(.44,.02,K2(14.92,15.12))}
+vel=[0,0,0];iframes=.6;keys.clear();mem.food=Math.max(mem.food,1);if(downed)return tragEnd();for(const o of L)if(o!==b&&near(o)<26&&o.state!=='dead'){o.sunk=1;o.hid=1}
+if(b.state!=='dead'){b.stun=0;b.state='calm';b.fear=0;b.x=S.x;b.z=S.z;b.y=S.y-.42*(b.kneel||0);b.vy=0;b.push=null;turnTo(b,p[0],p[2],20,1);b.think=9;b.lookY=0;if(S.pose&&(!b.act||b.act.k!==S.pose||b.act.t>b.act.d*.9))b.act={k:S.pose,t:b.act?.k===S.pose?1:0,d:9}}
+beat(1,.5,()=>subtitle(S.f.name,'You came. Good. I sent the guards away. There is nobody I trust more than you.'));
+beat(2,3.7,()=>{subtitle();heartSound()});
+beat(3,4.75,()=>whoosh(C,.8,1900));
+beat(4,4.95,()=>{S.pose='clutch';impactSound(C,'Black Verdict');quake=1.1;slow(.35);spark(C,S.hal?'#ff5a3a':'#ffd27a',26,8);spark(C,'#b01c2a',22,5);roarSound(.8,.2,60,500)});
+if(t>5.3)b.kneel=ease(clamp((t-5.3)/.9,0,1));
+beat(5,6.1,()=>{smokeBurst([S.x,S.y+.1,S.z],3,'#a89a86',.6);impactSound([S.x,S.y,S.z],'Blue');subtitle(S.f.name,'Why…?')});
+beat(6,7.7,()=>{S.pose='reach';heartSound();subtitle(S.f.name,'I called you my friend. You sat at my table. Why?')});
+beat(7,10.9,()=>{heartSound();subtitle(me,S.hal?"I'm a demon. What did you expect? Idiot.":"Hey, don't judge me. The strong survive. You were just weak.");if(!S.hal)laughSound()});
+beat(8,14.8,()=>{subtitle();whoosh(C,1.2,1500)});
+beat(9,15.12,()=>{S.flash=1;S.pose='';slow(.6);quake=1.8;slashSound();impactSound(C,S.hal?'Hellblaze':'Vermilion');spark(C,S.hal?'#ff3a24':'#ffe6b0',60,13);spark(C,'#b01c2a',36,8);if(S.hal)emberBurst(C,24,'#ff5a2a');b.K={...b.K,hat:''};S.crown={x:S.x,z:S.z,y:S.y+1.5,vy:3.2,a:0,t:0};S.from=[S.x,S.z];b.inv=0;kill(b,'me')});
+if(b.state==='dead'&&b.kneel>0){b.kneel=Math.max(0,b.kneel-dt*1.3);b.y=S.y-.42*b.kneel}
+if(S.flash>0)S.flash=Math.max(0,S.flash-dt*3.2);
+const c=S.crown;if(c){c.t+=dt;const side=S.side,u=1-Math.exp(-c.t*1.5);c.vy-=13*dt;c.y+=c.vy*dt;const g=under(c.x,c.z,S.y+1)+.15;if(c.y<g){c.y=g;if(c.vy<-1.2){clickSound(0,1.9);lockSound(2)}c.vy=c.vy<-1.2?-c.vy*.35:0}const X=S.x+(Math.cos(face)*side*.95+Math.sin(face)*.7)*u,Z=S.z+(-Math.sin(face)*side*.95+Math.cos(face)*.7)*u;if(!blocked(X,Z,S.y+.5)){c.x=X;c.z=Z}c.a=9*u}
+if(t>=18.6)tragEnd()}
+function tragEnd(){
+const S=trag;if(!S)return;for(const o of L)if(o.hid){o.hid=0;o.sunk=0}if(S.b.state!=='dead'&&!downed){S.b.kneel=0;S.b.y=S.y;S.b.inv=0;kill(S.b,'me')}S.b.kneel=0;trag=null;graceT=clock+9;subtitle();if(downed)return;for(const o of L)if((o.guard||o.def.law)&&o.state==='fight'&&!o.foe?.life){o.state='calm';o.foe=null;o.atk=null;o.wind=0}const v=S.v,k=kOf(v);delete mem.fr[S.f.id];mem.betrayed.push({n:S.f.name,v:v.name,d:clima.day});mem.wanted=Math.min(mem.wanted,3);
+for(const o in mem.kd)if(o!==k?.id)mem.kd[o].rel=clamp(mem.kd[o].rel-12,-100,100);if(k&&mem.land&&!mem.kd[k.id]?.war)war(k.id,'You murdered their ruler');log('Betrayed '+S.f.name+' of '+v.name);stat('betray');if(hero.on)hero.gain(300+hero.d.lvl*25);
+showCard('Betrayed',S.f.name,'They trusted you to the end','lose');
+setTimeout(()=>{if(downed||realm||trag||siege||talk||Math.hypot(p[0]-S.x,p[2]-S.z)>14)return;ask({at:[S.x,S.z],who:'The crown of '+v.name,sub:'Still warm',text:'It rolled to a stop at your feet. The guards will come back soon. Without a ruler they will not fight as well.',opts:[['Put it on. Take the city',()=>{cutW=2;beginSiege(v)},'bad'],['Take the gold and disappear',()=>{graceT=clock+12;coins(400);mem.wanted=Math.max(0,mem.wanted-2);toast('400 coins','You were never here','level')},'gold'],['Leave it on the floor',()=>{},'soft']]})},2600)}
+function tragShot(){
+const S=trag;if(!S||!playing)return null;const t=S.t,ux=S.x-p[0],uz=S.z-p[2],l=Math.hypot(ux,uz)||1,u=[ux/l,uz/l],s=[-u[1]*S.side,u[0]*S.side],m=[(S.x+p[0])/2,S.y,(S.z+p[2])/2],h=l/2,w=Math.min(1,S.room/4),P=(a,y,q)=>[m[0]+u[0]*a+s[0]*q,m[1]+y,m[2]+u[1]*a+s[1]*q],k=(a,b)=>ease(clamp((t-a)/(b-a),0,1));let eye,at,lens;
+if(t<1.7){const q=k(0,1.9);eye=P(-.5+.5*q,1.75-.2*q,(3.9-.7*q)*w);at=P(0,1.35,0);lens=44}
+else if(t<3.7){const q=k(1.7,3.9);eye=P(-h-.75+.12*q,1.82,.62-.06*q);at=P(h,1.6,0);lens=31-2*q}
+else if(t<4.7){const q=k(3.7,4.8);eye=P(h+.05-.15*q,1.56,.5);at=P(-h,1.66,0);lens=42-4*q}
+else if(t<6.7){const q=k(4.7,6.7);eye=P(.2,1.15-.25*q,(2.9-.3*q)*w);at=P(.25*h,1.15-.2*q,0);lens=50}
+else if(t<10.8){const q=k(6.7,10.8);eye=P(-h-.05+.3*q,1.72-.2*q,.62-.12*q);at=P(h,1.2,0);lens=43-7*q}
+else if(t<14.8){const q=k(10.8,14.8);eye=P(h+.35-.25*q,1.42+.06*q,.72-.06*q);at=P(-h,1.62,0);lens=41-6*q}
+else if(t<16.1){const q=k(14.8,16.1);eye=P(.35,.75,(3.4-.4*q)*w);at=P(.35*h,1,0);lens=52}
+else{const q=k(16.1,18.6),c=S.crown||{x:S.x,z:S.z,y:S.y};eye=[c.x+s[0]*(1.5-.25*q)+u[0]*.35,S.y+.4,c.z+s[1]*(1.5-.25*q)+u[1]*.35];at=[mix(c.x,p[0],.12+.2*q),S.y+.2+.14*q,mix(c.z,p[2],.12+.2*q)];lens=46}
+const h1=world.rayHit(at,norm(sub(eye,at)),Math.hypot(...sub(eye,at)));if(h1){const d=sub(eye,at),n=Math.hypot(...d),q=Math.max(.6,Math.hypot(...sub(h1.p,at))-.2)/n;eye=at.map((v,i)=>v+d[i]*Math.min(1,q))}
+eye[1]=Math.max(eye[1],under(eye[0],eye[2],eye[1]+1)+.14);return{eye,at,lens:lens*Math.PI/180}}
+function drawTrag(){
+const S=trag;if(!S)return;const c=S.crown;if(c)for(let i=0;i<8;i++){const a=i*.785+c.a,d=a+.785,T=Math.max(0,1-c.t*1.1)*1.2,P=(q,r,y)=>[c.x+Math.sin(q)*r,c.y+y+Math.sin(q)*r*T,c.z-Math.cos(q)*r];limb(P(a,.15,0),P(d,.15,0),.026,.026,'#ffd24a','#d89a2a');limb(P(a,.15,.01),P(a,.18,.15),.03,.003,'#ffe48a','#e0a83a')}
+if(S.flash>0){const q=S.flash,y=S.y+1,R=(a,r)=>[S.x+Math.cos(face)*Math.cos(a)*r,y+Math.sin(a)*r,S.z-Math.sin(face)*Math.cos(a)*r],n=S.hal?7:2;for(let i=0;i<n;i++){const a=S.hal?i*.9+.3:.75+i*1.5,r=S.hal?1.2+.5*(i%3):2.1;limb(R(a,S.hal?.1:-r),R(a,0),.004,.07*q,S.hal?'#2a0608':'#ff8a70',S.hal?'#ff4a30':'#fff4e0');limb(R(a,0),R(a,r),.07*q,.004,S.hal?'#ff4a30':'#fff4e0',S.hal?'#2a0608':'#ff8a70')}}}
 const WAKE=[null,
 {lv:20,souls:30,min:45,w:['Upper Warden','Two more arms break out below the first. The old name comes back a little.'],h:['Demon Halcyon','The green robe tears away. What was under it has scars, short horns and a lot of patience.'],g:'5% more damage, 15 more mana. You gain an aura.'},
 null,
@@ -8921,6 +9064,7 @@ toast(mem.veil?'True form hidden':'True form shown',mem.veil?'Nobody will suspec
 function auraKey(){if(!hero.on){looks.aura=!looks.aura;return}if(!(mem.form>=1)){toast('You have no aura yet','Your first awakening gives you one. Press Tab','deed');return}mem.aura=mem.aura?0:1;if(mem.aura&&mem.veil)veilKey(0);roarSound(.8,.16,mem.aura?60:200,mem.aura?1600:500);toast(mem.aura?'Aura shown':'Aura hidden',mem.aura?'+'+Math.round(([1,1.12,1.18,1.25,1.4][mem.form]-1)*100)+'% damage. The weak run and the strong come closer':'People see a normal traveller','place')}
 const mineTown=v=>{if(!v)return false;if(ownTown(v))return true;const k=mem.land&&kOf(v),K=k&&mem.kd[k.id];return !!(K&&(K.ally||K.vassal)&&!K.war)},atEase=b=>!!mem.fr[b.who.id]||mineTown(b.who.v)||!realm&&world.villages.some(v=>Math.abs(b.x-v.x)<v.hw+45&&Math.abs(b.z-v.z)<v.hd+45&&mineTown(v));
 function auraTick(dt){
+tragTick(dt);chatterTick(dt);for(const b of L)if(b.until&&b.until<mem.play){b.until=0;toast('The royal knights ride home','','place');for(const o of [...L])if(o.allyT&&o.until!==undefined)drop(o);break}
 wakeTick(dt);
 if(!auraOn()&&hero.on&&mem.form===4&&!mem.veil&&!downed&&!realm&&(auraT-=dt)<=0){auraT=.8;const v=townAt();if(v&&!v.tribe&&!mineTown(v))for(const b of L)if(b.who&&!atEase(b)&&!b.guard&&!b.war&&b.state!=='dead'&&near(b)<8&&!(b.fear>0)){b.fear=5;b.from=[p[0],p[2]];say_(b,any(['Are those… wings?','Horns! It has horns!','Guards! Over here!']));if(!mem.wanted){standing(v.name,-4);want(1,'Somebody saw your wings. P hides them')}break}}
 if(!auraOn()||downed||realm[0]==='d')return;if((auraT-=dt)<=0){auraT=.45;const f=mem.form,lord=f===4,v=townAt();let ran=0;
@@ -9188,7 +9332,7 @@ for(const h of TH){if(h.wave){const f=norm(h.v),r=norm(cross(f,[0,1,0]));let q=n
 for(const a of arcs){let q=a.a;for(let i=1;i<=5;i++){const n=a.a.map((v,j)=>mix(v,a.b[j],i/5)+(i<5?(Math.random()-.5)*.4:0));limb(q,n,.05,.03,i%2?'#ffffff':'#9fc8ff');q=n}}
 drawCamp(vis);
 if(!realm){
-for(const q of Object.values(mem.dead))if(q.n&&vis(q.x,q.z,60)){const y=ground(q.x,q.z);limb([q.x,y-.1,q.z],[q.x,y+.62,q.z],.2,.17,'#8d8a86','#a5a29c');limb([q.x,y+.6,q.z],[q.x,y+.78,q.z],.17,.05,'#8d8a86');for(let i=0;i<4;i++){const a=i*1.6;limb([q.x+Math.cos(a)*.3,y,q.z+.3+Math.sin(a)*.12],[q.x+Math.cos(a)*.32,y+.24,q.z+.3+Math.sin(a)*.12],.012,.05,i%2?'#f0b0c8':'#ffffff')}}}
+for(const q of Object.values(mem.dead))if(q.n&&!trag&&vis(q.x,q.z,60)){const y=ground(q.x,q.z);limb([q.x,y-.1,q.z],[q.x,y+.62,q.z],.2,.17,'#8d8a86','#a5a29c');limb([q.x,y+.6,q.z],[q.x,y+.78,q.z],.17,.05,'#8d8a86');for(let i=0;i<4;i++){const a=i*1.6;limb([q.x+Math.cos(a)*.3,y,q.z+.3+Math.sin(a)*.12],[q.x+Math.cos(a)*.32,y+.24,q.z+.3+Math.sin(a)*.12],.012,.05,i%2?'#f0b0c8':'#ffffff')}}}
 if(run){portal(0,0,46.5,'#8fd8ff');if(run.portal){const q=run.rooms.find(q=>q.kind==='boss');portal(q.x,0,q.z+3,run.last?'#ffe08a':'#c86aff')}
 for(const c of run.chests){if(c.k===2||!vis(c.x,c.z,34))continue;const s=c.t===2?1.45:1;transform=q=>[c.x+q[0]*s*-1,.02+q[1]*s,c.z-q[2]*s];chest(c.k?ease((realTime-c.t0)/.5):0,c.t===2?'#8a2f2a':c.t?'#7a5230':'#6a5a44');transform=q=>q}
 for(const [x,y,z,b] of world.lamps)if(vis(x,z,38)){const f=.5+.1*Math.sin(T*13+x);limb([x,y-.35,z],[x,y,z],.03,.09,'#3a3034');limb([x,y,z],[x,y+f*(b?1.4:1),z],.1,.004,b?'#ff7a3a':'#ffb04a','#ffe08a')}}
@@ -9222,7 +9366,7 @@ const held=()=>mode!=='sandbox'?'':itemMode&&mem.hot[slot]&&!IT[mem.hot[slot]]?.
 let hudT=0;
 function hud(dt){
 const on=playing&&mode==='sandbox';$('purse').hidden=$('wantedBar').hidden=!on;if(!on)return;
-for(const b of L)if(b.bub){b.bubT-=dt;const s=b.bubT>0&&b.state!=='dead'&&near(b)<26?toScreen([b.x,b.y+2.15*b.scale+.1,b.z]):null;if(b.bubT<=0){b.bub.remove();b.bub=null;continue}b.bub.hidden=!s;if(s)b.bub.style.transform=`translate(${Math.round(s[0])}px,${Math.round(s[1])}px) translate(-50%,-100%)`}
+for(const b of L)if(b.bub){b.bubT-=dt;const s=b.bubT>0&&b.state!=='dead'&&near(b)<26?toScreen([b.x,b.y+2.15*b.scale+.1,b.z]):null;if(b.bubT<=0){b.bub.remove();b.bub=null;continue}b.bub.hidden=!s;if(s)b.bub.style.transform=`translate(${Math.round(s[0])}px,${Math.round(s[1])}px) translate(-50%,-100%) scale(${clamp(1.12-near(b)*.028,.74,1).toFixed(2)})`}
 if((hudT-=dt)>0)return;hudT=.15;const c=$('purse').lastChild;if(c.textContent!==String(mem.coins))c.textContent=mem.coins;const w=$('wantedBar');w.style.visibility=mem.wanted?'':'hidden';if(w.dataset.n!==String(mem.wanted)){w.dataset.n=mem.wanted;w.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<mem.wanted))}
 if(hero.on){const F=$('lifeBar').querySelector('div.food');F.firstChild.style.transform='scaleX('+clamp(mem.food/100,0,1)+')';F.classList.toggle('low',mem.food<25)}
 const e=$('questLine'),t=siege?(siege.raid?'Defend ':'Battle for ')+siege.v.name+' · wave '+Math.max(1,siege.wave)+' of '+siege.waves+' · '+siege.b.length+' left':rite?'Stay inside the seal · '+Math.ceil(rite.T-rite.t)+' s':stir>.02?'She stirs '+'▮'.repeat(Math.ceil(stir*6))+'▯'.repeat(6-Math.ceil(Math.min(1,stir)*6)):duel?'Respect the ring: stay close':'';e.hidden=!t;if(e.textContent!==t)e.textContent=t;
@@ -9298,14 +9442,14 @@ h3('Army');for(const k in UNIT)if(k==='tribe'?myTowns().some(q=>q[1].t)||N.army.
 else l.insertAdjacentHTML('beforeend','<div class="task-goal"><small>You rule nothing yet</small><b>How to found a country</b><span>Reach 55 standing in one village and ask its elder to follow you. Or walk up to an elder and take the town by force. A goblin, orc or oni chief kneels at 70 respect.</span></div>');
 if(kin.length){h3('Kingdoms');for(const [id,k] of kin)row('k:'+id,'Friendship '+Math.round(k.rel),'Kingdom of '+id,state(k),k.war?'alert':'')}else l.insertAdjacentHTML('beforeend','<p>You have not dealt with any kingdom yet. Every city has a ruler. Go and talk to them.</p>');M.append(l);
 const [s,id]=[landSel.slice(0,2),landSel.slice(2)],way=(x,z,n)=>btn('Show me the way',()=>{chart.set([x,z],n);toast('Waypoint set',n,'place')});
-if(landSel==='raid'&&mem.raid)info('Attack on '+mem.raid.v,'Get there in time and you fight them yourself. If you do not, your army decides it alone: strength '+Math.round(power())+' against about '+Math.round(kd(mem.raid.k).str*.28)+'.'),A.append(way(mem.raid.x,mem.raid.z,mem.raid.v));
+if(landSel==='raid'&&mem.raid)info('Attack on '+mem.raid.v,'Get there in time and you fight them yourself. If you do not, your army decides it alone: strength '+Math.round(power())+' against about '+Math.round(kd(mem.raid.k).str*.36)+'.'),A.append(way(mem.raid.x,mem.raid.z,mem.raid.v));
 else if(N&&s==='r:'){info(id,id===N.king?'Founded '+N.n+'.':N.co?.[id]?'Rules '+N.n+' with '+N.king+': wars, treaties, taxes, soldiers and the treasury.':'Lives in '+N.n+' but does not rule it.');if(N.king===me_()&&id!==me_())A.append(btn(N.co?.[id]?'Take the crown back':'Let '+id+' rule with you',()=>{N.co={...(N.co||{})};if(N.co[id])delete N.co[id];else{N.co[id]=1;news(id+' became co-ruler');showCard('Co-ruler',id,'You rule '+N.n+' together','win')}}))}
 else if(N&&!rule_()&&(s==='t:'||s==='u:')){info(id&&UNIT[id]?.n||id,'Only the rulers decide here. '+N.king+' can make you one of them.');if(mem.own[id])A.append(way(mem.own[id].x,mem.own[id].z,id))}
 else if(N&&s==='t:'&&mem.own[id]?.o==='me'){const o=mem.own[id];info(id,'Loyalty rises with low taxes and won battles. Below 12 the town leaves.',wayTo(o.x,o.z));A.append(way(o.x,o.z,id),btn('Hold a feast · 60 from the treasury',()=>{if(N.gold<60)return toast('The treasury is empty','','deed');N.gold-=60;o.l=Math.min(100,o.l+15)}))}
 else if(N&&s==='u:'&&UNIT[id]){const U=UNIT[id];info(U.n,id==='knight'?'Slow to pay for, hard to kill.':id==='bow'?'Shoots from behind you.':id==='demon'?'Raised from the dark below.':'');A.append(btn('Train one · '+U.c+' coins',()=>{if(armyN()>=armyMax())return toast('Your towns cannot feed more soldiers','More towns, more soldiers','deed');if(N.gold>=U.c)N.gold-=U.c;else if(mem.coins>=U.c)coins(-U.c);else return toast('Not enough money','','deed');N.army[id]++;clickSound(0,1.5)}));if(N.army[id])A.append(btn('Send one home',()=>{N.army[id]--}))}
 else if(s==='k:'&&mem.kd[id]&&!mem.kd[id].fallen){const k=mem.kd[id];info('Kingdom of '+id,state(k)+'. '+({calm:'A patient ruler.',greedy:'A greedy ruler. Gifts work well.',proud:'A proud ruler. Bow when you visit.',warlike:'A warlike ruler. Sleep lightly.'}[k.temper]),'Treaties, trade, alliances and peace are made face to face. The ruler lives in the middle of '+id+'.');A.append(way(k.x,k.z,id));if(N&&rule_()&&!k.war&&!k.vassal)A.append(btn('Declare war by letter',()=>war(id)))}
 else if(N){info('Rule '+N.n,'Taxes: '+['low, people are happier','normal','high, people get angry'][N.tax]+'.',...(N.news||[]).slice(0,4))}
-if(N&&rule_()){const with_=N.muster&&(!net.live||N.lead===me_()),d=document.createElement('div');d.className='land-foot';d.append(btn(with_?'Soldiers: with you':N.muster?'Soldiers: with '+N.lead:'Soldiers: at home',()=>{N.muster=with_?0:1;N.lead=N.muster?me_():'';mem.hold=0;if(!N.muster)for(const o of [...L])if(o.ally?.soldier)drop(o);partyT=0}),btn('Taxes: '+['low','normal','high'][N.tax],()=>{N.tax=(N.tax+1)%3}),btn('Take 100 coins',()=>{const c=Math.min(100,N.gold);N.gold-=c;coins(c)}),btn('Pay in 100 coins',()=>{const c=Math.min(100,mem.coins);coins(-c);N.gold+=c}),btn('Rename the country',()=>{openBag(false);nameBox('Name your country',N.n,n=>{N.n=n})}));A.append(d);
+if(N&&rule_()){const with_=N.muster&&(!net.live||N.lead===me_()),d=document.createElement('div');d.className='land-foot';d.append(btn(with_?marchOf()?'Soldiers: marching · '+marchIn()+' s · call off':'Soldiers: with you · send home':N.muster?'Soldiers: with '+N.lead:'Call the soldiers',()=>{with_?sendHome():muster();paintBag()}),btn('Army orders',()=>{openBag(false);orders()}),btn('Taxes: '+['low','normal','high'][N.tax],()=>{N.tax=(N.tax+1)%3}),btn('Take 100 coins',()=>{const c=Math.min(100,N.gold);N.gold-=c;coins(c)}),btn('Pay in 100 coins',()=>{const c=Math.min(100,mem.coins);coins(-c);N.gold+=c}),btn('Rename the country',()=>{openBag(false);nameBox('Name your country',N.n,n=>{N.n=n})}));A.append(d);
 const v=townAt();if(v&&!v.tribe&&owner(v)!=='me'&&!siege)d.prepend(btn('Attack '+v.name+' now',()=>{openBag(false);beginSiege(v)}))}
 }else if(bagTab==='spawn'){
 const g=document.createElement('div');g.className='bag-spawn';for(const [k,D] of Object.entries(MOB)){if(k==='guard')continue;const b=btn(D.n,()=>{const f=fwd(yaw),d=D.big?11:6,x=p[0]+f[0]*d,z=p[2]+f[2]*d;const m=make(k,x,z,{at:p[1]+2});m.made=1;if(D.big)m.made=2});b.classList.toggle('boss',!!D.big);g.append(b)}M.append(g);A.innerHTML='<h3>Spawn</h3><p>It appears in front of you. Bosses are marked in red.</p>';A.append(btn('Remove every creature',()=>{for(const b of [...L])if(!b.who)drop(b)}));
@@ -9395,7 +9539,7 @@ function key(code){
 if(bagOpen){if(['KeyI','KeyL','Escape','Tab'].includes(code))openBag(false);else if(/^Digit[1-9]$/.test(code)&&IT[bagSel]&&IT[bagSel].t!=='mat'){const i=code.slice(5)-1;while(mem.hot.length<=i)mem.hot.push('');mem.hot[i]=bagSel;paintBar()}return true}
 if(mode!=='sandbox'||spells.open||brush.active)return false;
 if(talk){if(typed&&code==='KeyE'){typed();return true}if(/^Digit[1-9]$/.test(code)){choose(code.slice(5)-1);return true}if(code==='Escape'){close();return true}}
-if(code==='KeyI'){if(bagTab==='tasks')bagTab='bag';openBag(true);return true}if(code==='KeyU'){riteKey();return true}if(code==='KeyO'){auraKey();return true}if(code==='KeyP'){veilKey();return true}if(code==='KeyL'){bagTab='tasks';openBag(true);return true}if(code==='KeyB'){toggleBar();return true}
+if(code==='KeyI'){if(bagTab==='tasks')bagTab='bag';openBag(true);return true}if(code==='Period'){orders();return true}if(code==='KeyU'){riteKey();return true}if(code==='KeyO'){auraKey();return true}if(code==='KeyP'){veilKey();return true}if(code==='KeyL'){bagTab='tasks';openBag(true);return true}if(code==='KeyB'){toggleBar();return true}
 if(itemMode&&/^Digit[1-9]$/.test(code)){slot=code.slice(5)-1;paintBar();return true}
 if(code==='KeyE'){const r=reach();if(r){r[2]();return true}}return false;
 }
@@ -9466,7 +9610,7 @@ const api={get mem(){return mem},get L(){return L},get run(){return run},get tal
 make,step,dmg,struck,kill,tick,draw,hud,drawHeld,held,key,useHeld,onPunch,give,take,coins,count,icon,paintBar,openBag,toggleBar,dive,surface,descend,reach,clear,folk,townAt,want,goat,drop,crime,
 sendHit(b,d){send({k:'hit',i:b.id,d:Math.round(d*10)/10,to:b.own})},netRead,netEvent,netSend:netOut,sharedIn,sharedOut,swordFx,
 wheel(d){if(!itemMode||mode!=='sandbox')return false;slot=(slot+(d>0?1:8))%9;paintBar();return true},
-pace:()=>(boost.swift>0?1.5:1)*hungry()*(bookOn()==='road'?1.08:1)*(webbed||boost.web>0?.35:1),armor:()=>(boost.stone>0?.6:1)*(auraOn()?1-.04*mem.form:1),force,get aura(){return auraOn()},get rise(){return riseK},awaken,canWake,WAKE,get waking(){return wakeT>=0},get wake(){return wakeInfo()},wakeShot,summon,sheet,feather:()=>boost.feather>0,get heart(){return mem.heart||0},get veil(){return !!mem.veil},veilKey,get form(){return mem.form||0},get slain(){return slain()},get dash(){return Math.max(1,mem.dash||1)},taskHtml,harmed,offers,track,finish,recruit,portrait,people,chat,goal,get drill(){return drill},get mount(){return mount},get siege(){return siege},get rite(){return rite},mine:n=>mem.own[n]?.o==='me',kd,kOf,owner,claim,found,beginSiege,siegeEnd,newDay,startRite,throne,diplomacy,war,soldiers,market,breathe,hostile,drumOf,startDuel,join,ride,takeEgg,useNest,drkOf,regen,hungry,limit,room,nodes,RECIPES,craft,stations,DROPS,get book(){return hero.on?BOOK_(mem.book||'blank'):''},get tome(){return !hero.on||!!mem.book},needBook(){floatText('You need a grimoire',[p[0],p[1]+2.5,p[2]],'block');if(realTime>(life.bt||0)){life.bt=realTime+20;toast('You need a grimoire','Paper, a pelt and moonleaf. Press I and open Crafting','deed')}},wantedNet:()=>mem.wanted+(mem.resist?10:0),
+pace:()=>(boost.swift>0?1.5:1)*hungry()*(bookOn()==='road'?1.08:1)*(webbed||boost.web>0?.35:1),armor:()=>(boost.stone>0?.6:1)*(auraOn()?1-.04*mem.form:1),force,get aura(){return auraOn()},get rise(){return riseK},awaken,canWake,WAKE,orders,order,troops,get waking(){return wakeT>=0||!!trag},get trag(){return trag},tragShot,betray,feel,op,get wake(){return wakeInfo()},wakeShot,summon,sheet,feather:()=>boost.feather>0,get heart(){return mem.heart||0},get veil(){return !!mem.veil},veilKey,get form(){return mem.form||0},get slain(){return slain()},get dash(){return Math.max(1,mem.dash||1)},taskHtml,harmed,offers,track,finish,recruit,portrait,people,chat,goal,get drill(){return drill},get mount(){return mount},get siege(){return siege},get march(){return marchOf()},muster,sendHome,get rite(){return rite},mine:n=>mem.own[n]?.o==='me',kd,kOf,owner,claim,found,beginSiege,siegeEnd,newDay,startRite,throne,diplomacy,war,soldiers,market,breathe,hostile,drumOf,startDuel,join,ride,takeEgg,useNest,drkOf,regen,hungry,limit,room,nodes,RECIPES,craft,stations,DROPS,get book(){return hero.on?BOOK_(mem.book||'blank'):''},get tome(){return !hero.on||!!mem.book},needBook(){floatText('You need a grimoire',[p[0],p[1]+2.5,p[2]],'block');if(realTime>(life.bt||0)){life.bt=realTime+20;toast('You need a grimoire','Paper, a pelt and moonleaf. Press I and open Crafting','deed')}},wantedNet:()=>mem.wanted+(mem.resist?10:0),
 noMagic,useUp,left,USES_,harvest,SOULS,HZ,champion,huntNow(){hunt=null;trailT=0},get hunt(){return hunt},prompt(){if(mode!=='sandbox')return'';const r=reach();return r?r[1]:''},use(){const r=reach();if(r){r[2]();return true}return false},cast(n){if(n)mem.lastCast=n},
 leave(){clear();run=null;realm='';delete document.body.dataset.realm;if(bagOpen)openBag(false);itemMode=false;paintBar()},
 home(){if(realm){run=null;clear();realm='';world=worlds.sandbox;delete document.body.dataset.realm;bosses=net.live?bosses.filter(b=>b.remote&&b.realm===''):allBosses.filter(b=>b.minor)}},
@@ -12727,7 +12871,7 @@ const follow=1-Math.exp(-(lookOverride>0?32:15)*dt);
 camPos=camPos.map((v,i)=>mix(v,desired[i],follow));
 if(world.solidAt(...camPos,.12)){if(realm[0]==='d'||inCave(...p)||world.solidAt(camPos[0],camPos[1]+1.2,camPos[2],.12))camPos=[...desired];else camPos[1]=Math.max(camPos[1],under(camPos[0],camPos[2],camPos[1])+.18)}
 camTight=Math.hypot(camPos[0]-anchor[0],camPos[1]-anchor[1],camPos[2]-anchor[2])<.95;
-const film=finaleShot(dt)||ascendShot()||life.wakeShot()||breakShot()||techniqueShot()||bossShot()||gripShot(dt);
+const film=finaleShot(dt)||ascendShot()||life.wakeShot()||life.tragShot()||breakShot()||techniqueShot()||bossShot()||gripShot(dt);
 const fp=firstNow=fpv&&started&&!film&&!brush.active&&downed<=0&&!grab&&!finale&&!clash&&soul.t<0&&!life.waking&&!climb&&!life.mount&&!realmFade();
 let eye=film?.eye||[...camPos],focus=[...(film?.at||target)];
 if(fp){
