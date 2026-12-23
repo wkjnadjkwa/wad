@@ -2390,19 +2390,28 @@ for(let b=Math.floor((z-.3)/4);b<=Math.floor((z+.3)/4);b++)
 for(const q of buckets.get(key(a,b))||[])result.add(q);
 return result;
 }
+function hullOf(q){
+if(q.hullOf!==q.faces){q.hullOf=q.faces;q.hull=[];const V=q.faces.flat(),c=[0,1,2].map(i=>V.reduce((s,p)=>s+p[i],0)/V.length);
+for(const f of q.faces){let a=0,b=0,g=0;for(let i=0;i<f.length;i++){const u=f[i],v=f[(i+1)%f.length];a+=(u[1]-v[1])*(u[2]+v[2]);b+=(u[2]-v[2])*(u[0]+v[0]);g+=(u[0]-v[0])*(u[1]+v[1])}
+const l=Math.hypot(a,b,g);if(l<1e-6)continue;a/=l;b/=l;g/=l;let d=-1e9;for(const p of f)d=Math.max(d,a*p[0]+b*p[1]+g*p[2]);if(a*c[0]+b*c[1]+g*c[2]>d+1e-4){a=-a;b=-b;g=-g;d=-1e9;for(const p of f)d=Math.max(d,a*p[0]+b*p[1]+g*p[2])}q.hull.push([a,b,g,d,Math.hypot(a,g)])}}return q.hull}
+function span(q,x,z,m){
+let lo=q.y-q.bh/2,hi=q.y+q.bh/2;
+for(const [a,b,g,d,k] of hullOf(q)){const s=d+m*k-a*x-g*z;if(b>1e-4)hi=Math.min(hi,s/b);else if(b<-1e-4)lo=Math.max(lo,s/b);else if(s<0)return null;if(lo>hi)return null}
+return [lo,hi]}
+const cutHit=(q,x,z,y,m)=>{if(!q.o||!q.faces)return true;const s=span(q,x,z,m);return !!s&&y<s[1]-.06&&y+1.72>s[0]},topAt=(q,x,z,m)=>{if(!q.o||!q.faces)return q.y+q.bh/2;const s=span(q,x,z,m);return s?s[1]:-1e9};
 function blocked(x,z,y,m=.26) {
 for(const q of nearby(x,z))if(q.alive && Math.abs(x-q.x)<q.bw/2+m &&
-Math.abs(z-q.z)<q.bd/2+m && y<q.y+q.bh/2-.06 && y+1.72>q.y-q.bh/2)return true;
+Math.abs(z-q.z)<q.bd/2+m && y<q.y+q.bh/2-.06 && y+1.72>q.y-q.bh/2 && cutHit(q,x,z,y,m))return true;
 return false;
 }
 function wallBetween(a,b){
 const d=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),n=Math.min(260,Math.ceil(d/.22));
-for(let i=1;i<n;i++){const u=i/n,x=lerp(a[0],b[0],u),y=lerp(a[1],b[1],u),z=lerp(a[2],b[2],u);for(const q of buckets.get(key(Math.floor(x/4),Math.floor(z/4)))||[])if(q.alive&&q.shape!=='crown'&&q.bh>.5&&Math.abs(x-q.x)<q.bw/2+.12&&Math.abs(z-q.z)<q.bd/2+.12&&Math.abs(y-q.y)<q.bh/2)return true}
+for(let i=1;i<n;i++){const u=i/n,x=lerp(a[0],b[0],u),y=lerp(a[1],b[1],u),z=lerp(a[2],b[2],u);for(const q of buckets.get(key(Math.floor(x/4),Math.floor(z/4)))||[])if(q.alive&&q.shape!=='crown'&&q.bh>.5&&Math.abs(x-q.x)<q.bw/2+.12&&Math.abs(z-q.z)<q.bd/2+.12&&Math.abs(y-q.y)<q.bh/2){if(q.o&&q.faces){const s=span(q,x,z,.05);if(!s||y<s[0]||y>s[1])continue}return true}}
 return false}
 function floorAt(x,z,oldY,newY) {
 let floor=floorUnder(x,z,oldY);
 for(const q of nearby(x,z)){
-const top=q.y+q.bh/2;
+const top=q.alive?topAt(q,x,z,.2):0;
 if(q.alive && Math.abs(x-q.x)<q.bw/2+.2 && Math.abs(z-q.z)<q.bd/2+.2 &&
 oldY>=top-.05 && newY<=top)floor=Math.max(floor,top);
 }
@@ -2954,7 +2963,7 @@ for(;L.sat<L.shadows.length;L.sat++)fileShadow(L.shadows[L.sat]);
 function wreck(L){
 const s=L.broken;if(!s)return;const ids=new Set(),hit=q=>{if(q)ids.add(q.group);return q};
 for(let i=0;i<(s.x||[]).length;i+=2)for(let j=0;j<s.x[i+1];j++){const q=hit(L.pieces[s.x[i]+j]);if(q)q.alive=false}
-for(const [i,faces] of s.f||[]){const q=hit(L.pieces[i]);if(!q)continue;keep(q);q.faces=faces.map(f=>{const o=[];for(let k=1;k<f.length;k+=3)o.push([f[k],f[k+1],f[k+2]]);if(f[0])o.color=f[0];return o})}
+for(const [i,faces] of s.f||[]){const q=hit(L.pieces[i]);if(!q)continue;keep(q);q.faces=faces.map(f=>{const o=[];for(let k=1;k<f.length;k+=3)o.push([f[k],f[k+1],f[k+2]]);if(f[0])o.color=f[0];return o});if(q.faces.length)Object.assign(q,faceBounds(q.faces),{shape:'box',doorId:null,yaw:0})}
 for(const id of ids)if(!groups.get(id).some(q=>q.alive))activeGroups.delete(id);if(ids.size)rebuildStructures(ids);
 }
 function wreckOf(L){
@@ -3122,6 +3131,7 @@ const a=(center-half-origin[i])/dir[i],b=(center+half-origin[i])/dir[i];
 lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
 }
 }
+if(lo<=hi&&hi>=0&&lo<best&&q.o&&q.faces)for(const [a,b,g,d] of hullOf(q)){const v=a*dir[0]+b*dir[1]+g*dir[2],s=d-a*origin[0]-b*origin[1]-g*origin[2];if(Math.abs(v)<1e-7){if(s<0){hi=-1;break}}else if(v>0)hi=Math.min(hi,s/v);else lo=Math.max(lo,s/v);if(lo>hi)break}
 if(lo<=hi && hi>=0 && lo<best){best=lo;hit={type:'piece',group:q.group};}
 }
 let cx=Math.floor(origin[0]/4),cz=Math.floor(origin[2]/4),t=0;
@@ -3772,7 +3782,7 @@ return false;
 function stepHeight(x,z,y) {
 const tops=[];
 for(const q of nearby(x,z)){
-const top=q.y+q.bh/2;
+const top=q.alive?topAt(q,x,z,.3):0;
 if(q.alive && Math.abs(x-q.x)<q.bw/2+.3 && Math.abs(z-q.z)<q.bd/2+.3 && top>y && top<=y+.52)tops.push(top);
 }
 tops.sort((a,b)=>b-a);
@@ -3780,7 +3790,7 @@ for(const h of tops)if(!blocked(x,z,h+.015))return h;
 return y;
 }
 function camWall(x,z,y){
-for(const q of nearby(x,z))if(q.alive&&q.shape!=='crown'&&(q.bw>.8||q.bd>.8)&&Math.abs(x-q.x)<q.bw/2+.26&&Math.abs(z-q.z)<q.bd/2+.26&&y<q.y+q.bh/2-.06&&y+1.72>q.y-q.bh/2)return true;
+for(const q of nearby(x,z))if(q.alive&&q.shape!=='crown'&&(q.bw>.8||q.bd>.8)&&Math.abs(x-q.x)<q.bw/2+.26&&Math.abs(z-q.z)<q.bd/2+.26&&y<q.y+q.bh/2-.06&&y+1.72>q.y-q.bh/2&&cutHit(q,x,z,y,.26))return true;
 return false;
 }
 const hullCache=new WeakMap();
@@ -10440,9 +10450,10 @@ if(st&&b.n%2){act(b,'halt',.5,.45);later(b,.5,()=>{const q=b.foe;if(!q)return;co
 return string(st?[1,5,0]:[1,0],.12,{v:19})}
 if(k==='mirror'){if(st&&b.n%3!==0){act(b,'halt',1.15,1.1);b.parry=sceneTime+1.1;b.wait=1.35;return}return string(st>1?[3,1,4]:[1,3],.2,{hit:(i,n)=>{if(st>1&&n===4)ring_(b,10,11,DM(b)*.55)}})}
 return string(st?[C[b.n%3],C[(b.n+1)%3]]:[C[b.n%3]],.3)};
-let bout=null;
+let bout=null,drillEnd=-99;
+const training=()=>!!bout||clock-drillEnd<20,schooled=()=>training()||!!drill||L.some(b=>b.who?.teach&&b.state!=='dead'&&!b.asleep&&near(b)<14);
 function boutStart(b,o){b.duel=1;b.state='fight';b.inv=0;b.stun=0;b.poiseNow=0;b.n=0;b.parry=0;b.wait=1.5;b.foe=players().find(t=>t.me)||players()[0];b.sty=o.sty||'';b.stage=o.stage||0;b.hpNow=b.max;b.calls=9;bout={b,...o,x:b.x,z:b.z,hp};duel={b,bout:1,x:b.x,z:b.z,r:24};if(!cmb)setCmb(true);toast(o.t,o.s||'Bring them down to a sliver. Nobody dies here','level');lockSound(3)}
-function boutEnd(won,why){const o=bout;if(!o)return;const b=o.b;bout=null;duel=null;hazards=hazards.filter(h=>h.from!==b);b.duel=0;b.state='calm';b.foe=null;b.after=null;b.push=null;b.windT=0;b.parry=0;b.stun=0;b.inv=1e9;b.hpNow=Math.max(1,b.hpNow);if(lockFoe===b)lockFoe=null;truce=clock+12;if(b.big)$('bossBar').hidden=true;b.act={k:won?'cower':'wave',t:0,d:1.6};if(!won){hp=Math.max(hp,HPMAX*.35);toast('You lost this one',why||'Watch how the shoulder moves, then try again','deed')}o.done(won,b)}
+function boutEnd(won,why){const o=bout;if(!o)return;const b=o.b;bout=null;duel=null;drillEnd=clock;hazards=hazards.filter(h=>h.from!==b);b.duel=0;b.state='calm';b.foe=null;b.after=null;b.push=null;b.windT=0;b.parry=0;b.stun=0;b.inv=1e9;b.hpNow=Math.max(1,b.hpNow);if(lockFoe===b)lockFoe=null;truce=clock+12;if(b.big)$('bossBar').hidden=true;b.act={k:won?'cower':'wave',t:0,d:1.6};if(cmb&&!menaced())setCmb(false);if(!won){hp=Math.max(hp,HPMAX*.35);toast('You lost this one',why||'Watch how the shoulder moves, then try again','deed')}o.done(won,b)}
 function boutTick(){
 if(!bout)return;const b=bout.b;truce=Math.max(truce,clock+3);if(!byId.has(b.id)||downed){boutEnd(false);return}
 if(hp<HPMAX*.16)return boutEnd(false);if(Math.hypot(p[0]-bout.x,p[2]-bout.z)>24)return boutEnd(false,'You left the ring');if(air.on)return boutEnd(false,'No flying in a practice bout');if(b.hpNow<b.max*.08)boutEnd(true)}
@@ -10558,7 +10569,7 @@ const gossip=()=>{const o=[];{const h=Object.values(mem.home||{}).at(-1);if(h)o.
 const HURT_={home:['My house… You broke my HOUSE!','My grandmother built that wall!','Where are we supposed to sleep now?!'],all:['Everything I had was in there.','It is gone. All of it. Look what you did.','Why? What did we ever do to you?'],see:['Hey! People LIVE there!','That is somebody’s home!','Stop it! Stop!','What is WRONG with you?'],kid:['That was my room.','Mama! They broke the house!'],cold:['I sleep under a cart now. Thank you for asking.','You owe me a roof.','I still find my plates in the grass.','Do not stand near my neighbour’s house, please.'],guard:['Step away from that house. NOW!','You will pay for every stone!']},SAVED_={me:['You saved my life!','I thought that was the end. Thank you. THANK YOU!','I had my eyes closed. Then it was just… over.','I will tell my children your name.'],kid:['That was AMAZING! Do it again!','You are my hero. That is official now.'],guard:['Good arm. I owe you one.','I had it. …I did not have it. Thank you.'],see:['Did you SEE that?','They just ran in. For one of us!','That one is all right by me.'],after:['I am still here because of you.','I light a candle for you. Do not laugh.','My knees still shake when I think of that beast.','You eat free at my table. Always.']};
 let houseT=-99,saveT=-99;const HK=()=>mem.home||(mem.home={}),dmgOf=new Map();
 const pickLine=(b,a,k)=>any(b.who.job==='child'?a.kid:b.guard&&a.guard?a.guard:a[k]);
-function wreckTick(){const w=world.wrecks;if(!w?.length)return;const l=w.splice(0,w.length);if(realm||!mem.folk||!hero.on)return;// While something is loose in the street nobody blames you for the walls. They run.
+function wreckTick(){const w=world.wrecks;if(!w?.length)return;const l=w.splice(0,w.length);if(realm||!mem.folk||!hero.on||training())return;// While something is loose in the street nobody blames you for the walls. They run.
 if(dangers().some(q=>!q.own_&&near(q)<44)||clock-dangerAt<6){for(let i=0;i<l.length;i+=Math.ceil(l.length/2))scare(l[i][0],l[i][1],15,4);return}
 const by=new Map();for(const [x,z,n] of l){const v=townAt(x,z,2);if(!v||v.tribe)continue;const o=by.get(v)||{n:0,x:0,z:0};o.n+=n;o.x+=x*n;o.z+=z*n;by.set(v,o)}
 for(const [v,o] of by){const x=o.x/o.n,z=o.z/o.n,own=owner(v)==='me',f=folk(v).filter(f=>!mem.dead[f.id]&&f.job!=='guard'&&f.job!=='king'&&f.job!=='child'&&!f.court).sort((a,b)=>Math.hypot(a.hx-x,a.hz-z)-Math.hypot(b.hx-x,b.hz-z))[0];if(!f)continue;const n=(dmgOf.get(f.id)||0)+o.n;dmgOf.set(f.id,n);const h=HK()[f.id],lv=n>=30?2:n>=5?1:0,was=h?.l||0;if(!lv&&clock-houseT<5)continue;
@@ -11082,7 +11093,7 @@ if((huntT-=dt)<=0&&!realm&&boss_()&&!siege&&!duel&&!townAt(p[0],p[2],30)){huntT=
 let warnT=0,warnV='',warnA=0,warnGo=false;const warnEl=document.createElement('div');warnEl.id='warnHud';warnEl.hidden=true;$('hud').append(warnEl);
 const alarming=()=>cmb||auraNow()||wingW>.35&&!mount;
 function threatTick(dt){
-const v=realm||downed||siege||duel?null:townAt(p[0],p[2],4),bad=!!v&&!v.tribe&&!mineTown(v)&&alarming()&&Math.abs(p[1]-ground(p[0],p[2]))<22,help=bad&&(dangers().some(b=>near(b)<44)||clock-dangerAt<14||clock-saveT<45),hunted=bad&&wantHere()>0&&mem.resist;
+const v=realm||downed||siege||duel||schooled()?null:townAt(p[0],p[2],4),bad=!!v&&!v.tribe&&!mineTown(v)&&alarming()&&Math.abs(p[1]-ground(p[0],p[2]))<22,help=bad&&(dangers().some(b=>near(b)<44)||clock-dangerAt<14||clock-saveT<45),hunted=bad&&wantHere()>0&&mem.resist;
 if(!bad||help||hunted){if(warnGo){warnGo=false;if(!bad&&!hunted)for(const g of L)if(g.guard&&g.warn>clock){say_(g,any(['Keep it that way.','Good. Move along.','We are watching you.']));break}}if(!v||v.name!==warnV)warnT=0;else if(!bad)warnT=Math.max(0,warnT-dt*.5);if(!warnEl.hidden)warnEl.hidden=true;return}
 if(v.name!==warnV){warnV=v.name;warnT=0}
 if((warnA-=dt)<=0){warnA=.35;let n=0;for(const b of L){if(!b.who||b.state!=='calm'||b.asleep||b.ally||b.war||atEase(b)||boost.smoke>0)continue;const d=near(b);if(b.guard){if(d<36)b.warn=clock+.8;continue}if(d>20)continue;if(talk?.b===b)close();if(b.fear<=0){n++;b.emoC=0;emote(b,(hash(b.id)&1)?'see':'sweat',2);if(n<2)say_(b,any(wingW>.35?ride_()?['It is standing on air!','What is holding it up?','Inside! Everyone inside!']:['It has wings!','Are those… wings?','Inside! Everyone inside!']:auraNow()?['What is that light?','Stay away from me!','Run!']:['A fight? Not here!','Put your hands down!','Guards! Over here!']))}b.fear=Math.max(b.fear,3);b.from=[p[0],p[2]];fearSend(b)}}
@@ -11394,7 +11405,7 @@ if(S5&&k5>.3&&k5<.7){let o=null;const L=s.l*.96;for(let i=0;i<5;i++){const e=fig
 else if(T>0&&!b&&!S5)for(let i=1;i<5;i++){const q=a-i*.16,L=s.l*.95,e=norm([.35-u*.7,Math.cos(q),-Math.sin(q)]),r=norm([.35-u*.7,Math.cos(q-.16),-Math.sin(q-.16)]);limb(g.p.map((v,j)=>v+e[j]*L),g.p.map((v,j)=>v+r[j]*L),.05-.01*i,.04-.009*i,s.e)}}
 else{const q=IT[k];if(!q)return;const c=g.p.map((v,i)=>v+g.d[i]*.06);if(q.t==='potion')limb([c[0],c[1]-.08,c[2]],[c[0],c[1]+.06,c[2]],.075,.06,q.c),limb([c[0],c[1]+.06,c[2]],[c[0],c[1]+.15,c[2]],.03,.03,'#e8f0f4');else ball(c,.09,.09,q.c,q.c,1,6)}}
 function dmg(b,amt,kind){
-if(b.state==='dead'||b.inv>0||b.ally)return;let d=amt*(fist?1:K_().spell*evenK());if(surge>0)d*=1.5;if(b.ward>0){d*=.3;kind='warded'}
+if(b.state==='dead'||b.inv>0||b.ally||b.who&&b.state!=='fight'&&!b.war&&training())return;let d=amt*(fist?1:K_().spell*evenK());if(surge>0)d*=1.5;if(b.ward>0){d*=.3;kind='warded'}
 if((kind==='spell'||kind==='crit')&&!fist){d*=tome.state==='ash'?.55:tome.state==='gold'?1.2:1;if(link.boostT>0)d*=link.boost}else if(kind!=='quiet')d*=1+Math.min(.4,link.n*.02);
 if(hp<HPMAX*.25)d*=1.2;if(!fist)d*=bookK(powerKind);if(hero.on)d*=hero.power(!fist&&(kind==='spell'||kind==='crit'||kind==='quiet'));
 if(!b.big&&(kind==='spell'||kind==='crit'))d=Math.min(d,b.max*(b.elite?.3:.55));if(b.marked>0)d*=1.35;d=hit(b,d,kind);if(kind!=='quiet'&&kind!=='warded')comboHit();
