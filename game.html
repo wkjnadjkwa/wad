@@ -8208,7 +8208,7 @@ bram:{0:['Raised by the Wood','A very big man in an olive coat and a very old fu
 const NUC={azren:['#ff2438','#1a0a10','#ff7a6a'],aurelio:['#ffc83a','#8a5a14','#fff4c8'],sela:['#6ab8ff','#2a5aa8','#ffffff'],rook:['#3f8cff','#14203c','#dcecff'],bram:['#c4e83a','#3a3a18','#f4ffc0']};
 const OWN={};for(const [who,L] of Object.entries({warden:['Cleave',...KIT.warden.only],halcyon:KIT.halcyon.only,azren:['Black Verdict','Doom'],aurelio:['Zenith','Time'],rook:["Zeus's Spear",'Constellation'],bram:['Thornwood']}))for(const n of L)OWN[n]=who;
 const PAIR=Object.fromEntries(KIT.warden.only.flatMap((n,i)=>[[n,KIT.halcyon.only[i]],[KIT.halcyon.only[i],n]]));
-const EVEN={Vermilion:1.9,Hellblaze:.78,'Abyssal Flame':1.6,'Malevolent Shrine':1.15,Blue:.92,Red:.9,Singularity:1.5,'Hollow Purple':1.2,'Unlimited Void':1.3},evenK=()=>hero.on||net.live?EVEN[powerKind]||1:1;
+const EVEN={Vermilion:1.9,Hellblaze:.78,'Abyssal Flame':1.6,'Malevolent Shrine':1.15,Blue:.92,Red:.9,Singularity:1.5,'Hollow Purple':1.2,'Unlimited Void':1.3},evenK=pvp=>hero.on||net.live&&(pvp||!freeNet())?EVEN[powerKind]||1:1;
 const sig={cd:0,on:0,back:0,ghosts:[]};
 let modelNow=false,pvForm=null;
 const SPEC_KEYS=['R','J','Y','N'],SPEC={
@@ -8230,6 +8230,7 @@ let loadingNow=false;const halted=()=>loadingNow||!net.live&&(spells.open||trave
 const net={ping:0,sentT:0,log:{},todo:[],applying:false,ws:null,id:0,live:false,kind:'',pvp:true,lobby:null,mates:new Map(),muted:false,sim:false,stun:0,stunCd:0,taken:[],hold:0,seq:0,edits:[],self:{me:true,scale:1,state:'fight',x:0,y:0,z:0}};
 let mana=60,powerKind='';
 const air={on:false,v:0,dir:[0,0,-1],ram:0,boom:0,boomT:9,boomAt:[0,0,0],boomD:[0,0,1],lean:0,puff:0,mark:0,path:[]};
+const freeNet=()=>net.live&&net.kind==='world'&&net.rule==='free';
 const DUEL_BAN=[],duelIn=()=>net.live&&net.kind==='duel',RF=[0,1,3,4],DF=()=>duelIn()?RF[Math.min(3,net.falls?.[net.id]||0)]:null;
 const tome={state:'own',out:0,flip:0,show:0,pages:0,col:'#ffd27a'};
 const link={n:0,t:0,log:[],boost:1,boostT:0,air:0,rev:0,revOf:null,lunge:null,buf:0,flash:0,name:'',nameT:0,seen:{}};
@@ -9134,7 +9135,7 @@ const DOMBOSS={vane:'Nine Hundred Unbowed',kaien:'The Ninth Ring',veil:'Seven Wh
 DOMREST={easy:150,normal:125,hard:110,nightmare:95};
 let bossDoms=[],domNow=null,domRet=null,dc=null,domBits=[],voidHeld=false,voidHeldT=0,voidSlow=0,timeHeld=0,tired=0,domSeen=new Map(),cut=null,domMarks=[],cutTwo=0,propMesh=null,propOf=null;
 let holdFriends=true;try{holdFriends=localStorage.getItem('merefield-hold')!=='0'}catch(_){}
-DOMF.cd=n=>net.live?({'Unlimited Void':1.5,'Malevolent Shrine':1.35,Time:1.6,Constellation:1.25,Singularity:1.2,Zenith:1.15}[n]||1):1;
+DOMF.cd=n=>net.live&&!freeNet()?({'Unlimited Void':1.5,'Malevolent Shrine':1.35,Time:1.6,Constellation:1.25,Singularity:1.2,Zenith:1.15}[n]||1):1;
 const isDom=e=>!!DOMS[e.kind]&&!e.custom&&!e.ended,domAt=e=>e.mid||e.at||e.pos,domRise=e=>ease((e.age-1.0)/.95),domClear=e=>DOMAIN_R*ease((e.age-.6)/.95);
 const domList=()=>castEffects.concat(net.live?foeCasts:[],bossDoms).filter(e=>isDom(e)&&domAt(e));
 const domCut=e=>mix(-.55,1.1,domRise(e)),domOpen=e=>e.age>=DOMS[e.kind].open&&e.age<DOMS[e.kind].end(e)&&!e.clash;
@@ -9243,7 +9244,7 @@ const say=!d.foe.remote||net.id<d.foe.nid;if((d.t<=0||Math.abs(lead)>=20)&&(say|
 }
 function domNet(m){
 if(m.k==='bd'){const b=bosses.find(q=>q.id===m.i);if(!DOMS[m.w]||!Array.isArray(m.p)||!m.p.every(Number.isFinite)||bossDoms.length>3)return;bossDoms.push(domMake(b||{x:m.p[0],y:m.p[1],z:m.p[2],name:String(m.n||'').slice(0,40),state:'fight',scale:1,ghostly:1},m.w,m.p));return}
-if(m.k==='ts'){const t=clamp(+m.s||0,0,8);if(!t){timeStop=Math.min(timeStop,.01);timeHeld=0;return}const b=net.mates.get(m.id);if(!b||Math.hypot(b.x-p[0],b.z-p[2])>70)return;timeStop=timeFull=t;heard(b,()=>{techSound('Unlimited Void');clickSound(0,.8)});if(m.h&&!castEffects.some(e=>e.kind==='Time')){timeHeld=t;showCard(b.name,'Time stops','You cannot move until it ends.','phase')}else showCard(b.name,'Time stops','You can still move. They cannot.','phase');return}
+if(m.k==='ts'){const t=clamp(+m.s||0,0,12);if(!t){timeStop=Math.min(timeStop,.01);timeHeld=0;return}const b=net.mates.get(m.id);if(!b||Math.hypot(b.x-p[0],b.z-p[2])>70)return;timeStop=timeFull=t;heard(b,()=>{techSound('Unlimited Void');clickSound(0,.8)});if(m.h&&!castEffects.some(e=>e.kind==='Time')){timeHeld=t;showCard(b.name,'Time stops','You cannot move until it ends.','phase')}else showCard(b.name,'Time stops','You can still move. They cannot.','phase');return}
 const f=net.mates.get(m.id);if(!f)return;
 if(m.k==='dcw')return clashSee(m);if(m.k==='dc'&&(m.to==null||m.to===net.id)){if(!dc){const a=castEffects.find(isDom),b=f.fx.find(isDom);if(a&&b)clashStart(a,b,f)}if(dc?.foe===f){const n=clamp(m.n|0,0,400);if(n>dc.it){dc.it=n;dc.pop=1;dc.side=0;flinch=1;flinchSide=Math.random()<.5?-1:1;quake=Math.max(quake,.35);impactSound([p[0],p[1]+1.2,p[2]],"Zeus's Spear")}}}
 else if(m.k==='dcE'&&dc?.foe===f)clashEnd(m.w===net.id?1:m.w===f.nid?-1:0);
@@ -10445,7 +10446,7 @@ spells.trigger(kind);
 castEffects.push({kind,p:[...p],age:0});slashSound();return;
 }
 if(kind==='Time'){
-spells.trigger(kind);timeStop=timeFull=net.live?5:mode==='sandbox'?12:5;if(net.live){netSend({t:'ev',R:realm,k:'ts',s:timeStop,h:holdFriends?1:0});if(holdFriends)net.heldTill=performance.now()+5000}
+spells.trigger(kind);timeStop=timeFull=net.live&&!(freeNet()&&!(holdFriends&&[...net.mates.values()].some(b=>b.at&&b.realm===realm&&Math.hypot(b.x-p[0],b.z-p[2])<75)))?5:mode==='sandbox'?12:5;if(net.live){netSend({t:'ev',R:realm,k:'ts',s:timeStop,h:holdFriends?1:0});if(holdFriends)net.heldTill=performance.now()+5000}
 castEffects.push({kind,p:[...p],age:0});roarSound(1.8,.2,38,500);techSound('Unlimited Void');clickSound(0,.8);clickSound(.55,1.15);return;
 }
 let hit=castRay(lastView.eye,lastView.forward,kind==='Divine Flame'?24:45)||
@@ -11194,7 +11195,7 @@ steps.forEach((i,j)=>{if(j)map.append(mk('div','evo-l'+(i<=f?' done':'')));const
 h.append(map,info);pvForm=hid(evo)?f:evo;const w=life.WAKE[evo],n=fN(evo),sp=SPEC[roster_()][steps.indexOf(evo)];info.append(mk('h3','',n[0]),mk('p','',n[1]));
 const L=w?w.lv:1,s=mk('div','form-row');s.append(mk('span','','HP: +'+15*evo),mk('span','','MP: +'+15*evo),mk('span','','EP: '+(w?ep(L,w.souls,evo):ep(1,0,0)).toLocaleString('en-US')));info.append(s);if(w)info.append(mk('p','','Damage +'+5*evo+'%, and '+[0,12,18,25,40][evo]+'% more on top while your aura shows.'+(evo>=4?' You can fly (X).':'')));$('soulName').textContent=formName(pvForm)[0];
 const g=mk('div','new');if(!hid(evo))g.append(mk('b','',sp.n+' · key '+SPEC_KEYS[steps.indexOf(evo)]),mk('span','',sp.d));if(!hid(evo))info.append(g);
-if(!on){const A=mk('div','acts'),b=btn(evo===f?'You are this now':'Take this form',()=>{if(evo>f&&roster_()==='halcyon'&&!net.live&&life.wakeShow(evo)){showBook(false);return}wearForm(evo);roarSound(.5,.3,180,1600);paint()},'soul-btn');b.disabled=evo===f;A.append(b);info.append(A,mk('p','','In creative every form is yours. It is remembered, also in worlds with friends.'));return}
+if(!on){const A=mk('div','acts'),b=btn(evo===f?'You are this now':'Take this form',()=>{if(evo>f&&roster_()==='halcyon'&&life.wakeShow(evo)){showBook(false);return}wearForm(evo);roarSound(.5,.3,180,1600);paint()},'soul-btn');b.disabled=evo===f;A.append(b);info.append(A,mk('p','','In creative every form is yours. It is remembered, also in worlds with friends.'));return}
 if(!w)return;const u=mk('ul');info.append(mk('h3','',life.rt?.on()?'The lamps':'Requirements'));if(life.rt?.on()&&evo>f){const d=mk('div');d.innerHTML=life.rt.seal(needs(evo));info.append(d)}for(const [t,a,b,key,fn] of needs(evo)){const l=mk('li',a>=b||evo<=f?'ok':'');l.append('→ '+t+' ',mk('b','',evo<=f||a>=b&&b>0||b<0&&a<=b?'[done]':'['+Math.max(0,Math.min(b,Math.floor(a)))+' / '+b+']'));if(evo===nx&&a<b){const on_=life.pathNow()?.[3]===key,q=btn(on_?'Tracking':'Track',()=>{clickSound(0,1.4);life.trackPath(key);paint()},'need-go'+(on_?' on':''));l.append(' ',q);if(fn)l.append(' ',btn('Forge',()=>{fn();paint()},'need-go'));if(on_){const ol=mk('ol','how');for(const [s,ok] of life.stepsOf(evo,key))ol.append(mk('li',ok?'ok':'',s));l.append(ol)}}u.append(l)}info.append(u);
 if(evo<=f)return;const A=mk('div','acts'),m=life.mem;if(evo!==nx)A.append(mk('p','','One step comes before this one.'));else{A.append(btn(m.wakeTrack?'Stop tracking':'Track',()=>{m.wakeTrack=m.wakeTrack?0:1;clickSound(0,1.5);paint()},'soul-btn'));const b=btn(life.rt?.on()?'Light the lamps':'Evolve',()=>{showBook(false);life.awaken()},'soul-btn');b.disabled=!life.canWake();A.append(b)}info.append(A);
 {const c=life.catOf(evo);if(c)info.append(mk('p','',c));info.append(mk('p','',(!hid(evo)&&life.formText(evo)?life.formText(evo)+' ':'')+'Souls: a beast 1 to 4, a champion three times that, people 3 to 6, knights 8, bosses 30 to 60. The lords of the dangerous lands come back after three days. '+(life.rt?.on()?evo===4?'When every lamp is ready, go out under the open sky and light them. The knights will see it.':'When every lamp is ready, go out under the open sky and light them. Or wait: if you are about to fall in a fight, it comes by itself.':'Souls and relic are used up when you evolve.')));if(on){const b=btn('Meditate · '+(life.mdCost()?life.mdCost()+' souls':'free today')+' · +3 mana',()=>{showBook(false);life.meditate()},'soul-btn');info.append(b,mk('p','','Three times a day is safe. After that, something may come.'))}}
@@ -11211,7 +11212,7 @@ for(const [x,y,r,col] of [[.5,.98,.5,'#5b86b8'],[.2,.7,.36,'#7e9a1c'],[.36,.86,.
 }
 function paint(){
 choose_();if(!show_.some(q=>q.id===pick))pick=show_[0].id;if(tab==='tree'&&!W)layout();const on=hero.on,d=hero.d,n=TREE.by[pick],st=hero.state(n),r=hero.rank(pick),info=n.passive?n:spells.info(n.id);
-$('treeLevel').textContent=on?'Level '+d.lvl:net.live?'Duel powers':mode==='sandbox'?'Everything unlocked':'Powers for this fight';$('treePts').textContent=on?d.pts+(d.pts===1?' point':' points')+' to spend':'';$('treeMana').textContent=on?Math.floor(mana)+' / '+hero.max()+' mana':'';$('treeXp').hidden=!on;$('treeXp').firstChild.style.transform=`scaleX(${d.xp/hero.need()})`;
+$('treeLevel').textContent=on?'Level '+d.lvl:net.live&&net.kind==='duel'?'Duel powers':mode==='sandbox'?'Everything unlocked':'Powers for this fight';$('treePts').textContent=on?d.pts+(d.pts===1?' point':' points')+' to spend':'';$('treeMana').textContent=on?Math.floor(mana)+' / '+hero.max()+' mana':'';$('treeXp').hidden=!on;$('treeXp').firstChild.style.transform=`scaleX(${d.xp/hero.need()})`;
 $('treeReset').hidden=!on;$('treeSwap').hidden=on||!spells.canSwap;
 for(const q of show_){const b=el[q.id],s=hero.state(q);b.dataset.s=s;b.classList.toggle('can',on&&(s==='open'||s==='own')&&d.pts>=hero.price(q)&&hero.ready(q));b.classList.toggle('sel',q.id===pick);b.style.setProperty('--r',on?hero.rank(q.id)/q.max:1);b.lastChild.textContent=s==='lock'&&d.lvl<q.lv?q.lv:on&&d.r[q.id]&&q.max>1?d.r[q.id]:''}
 $('treeArt').innerHTML=spells.icon(n.passive?n:n.id);$('treeName').textContent=n.id==='Wings'&&ride_()?ride_()[0]:n.id;$('treeKind').textContent=n.passive?'Passive':info.type;$('treeDesc').textContent=info.desc;
@@ -11271,7 +11272,7 @@ const meet=id=>{const v=metOf();if(v.includes(id))return;v.push(id);store('meref
 const oldChar=h=>{let w=0,l=0;for(const n in h?.r||{}){if(OWN[n]==='warden')w++;if(OWN[n]==='halcyon')l++}return w>l?'warden':l>w?'halcyon':want==='halcyon'?'halcyon':'warden'};let want='warden';
 const born_=()=>started&&hero.on&&mode==='sandbox';
 function markRoster(){for(const b of roster.children){const o=net.lobby?.players.find(q=>q.id!==net.id&&q.seat&&q.char===b.dataset.id);b.setAttribute('aria-checked',b.dataset.id===(net.lobby?pick:want));b.classList.toggle('taken',!!o);const mine=b.dataset.id===(net.lobby?pick:want);if(b.classList.contains('guest'))b.hidden=!(net.lobby&&(mine||MAIN_.every(c=>net.lobby.players.some(q=>q.id!==net.id&&q.seat&&q.char===c))));const em=b.querySelector('em');if(em)em.textContent=o?o.name:mine?'You':'';b.title=o?o.name+' plays this one':b.disabled?'You have not been this one yet. A survival world decides who you are':''}rosterTag.textContent=fighter.chars[net.lobby?pick:want].tag}
-function choose(id,told){if(net.live&&!told)return;if(!told){want=id;store('merefield-char',id);if(!net.lobby&&born_()){rosterTag.textContent=fighter.chars[id].tag;markRoster();return}}if(!told&&net.lobby){netSend({t:'hello',name:$('netName').value,char:id});if(net.lobby.players.some(q=>q.id!==net.id&&q.seat&&q.char===id))return}pick=id;const c=fighter.setChar(id);rosterTag.textContent=c.tag;markRoster()}
+function choose(id,told){if(net.live&&!told){if(freeNet()&&!life.wake&&id!==pick)netSend({t:'char',char:id});return}if(!told){want=id;store('merefield-char',id);if(!net.lobby&&born_()){rosterTag.textContent=fighter.chars[id].tag;markRoster();return}}if(!told&&net.lobby){netSend({t:'hello',name:$('netName').value,char:id});if(net.lobby.players.some(q=>q.id!==net.id&&q.seat&&q.char===id))return}pick=id;const c=fighter.setChar(id);rosterTag.textContent=c.tag;markRoster()}
 function refreshRoster(){
 roster.innerHTML='';const known=metOf();
 for(const [id,c] of Object.entries(fighter.chars)){
@@ -11719,7 +11720,9 @@ else if(m.t==='end')netEnd(m.note);
 else if(m.t==='gone')netDrop(m.id);
 else if(m.t==='came'){if(net.live&&m.p.id!==net.id){const q=netMate(m.p);if(!bosses.includes(q))bosses.push(q);showCard('Shared world',q.name+' joined','','phase');for(const e of castEffects)e.sentAt=0}}
 else if(!net.live)return;
-else if(m.t==='s'&&b){const first=!b.at;b.at=m;b.max=Math.max(1,+m.M||HPMAX);b.hpNow=clamp(+m.h||0,0,b.max);b.book2=m.b;b.bookOut=m.o;b.realm=m.R||'';b.look=m.L|0;
+else if(m.t==='char'){if(m.no){toast(String(m.no).slice(0,60),'','deed')}else if(fighter.chars[m.char]){if(m.id===net.id){want=m.char;store('merefield-char',m.char);choose(m.char,true);net.kit?.();showCard(fighter.chars[m.char].name,'','','phase')}else if(b){b.pickId=m.char;b.rig.setChar(m.char);b.fx=[]}paintMenu()}}
+else if(m.t==='sky'){net.t0=m.c-performance.now()/1000;net.sky=m.s||null}
+else if(m.t==='s'&&b){const first=!b.at,up7=!first&&freeNet()&&(m.V|0)>(b.at.V|0);b.at=m;if(up7&&b.realm===realm&&Math.hypot(b.x-p[0],b.z-p[2])<80){smokeBurst([b.x,b.y+.9,b.z],LITE?5:12,'#241820',1.4);spark([b.x,b.y+1.3,b.z],'#ffb040',LITE?10:26,8)}b.max=Math.max(1,+m.M||HPMAX);b.hpNow=clamp(+m.h||0,0,b.max);b.book2=m.b;b.bookOut=m.o;b.realm=m.R||'';b.look=m.L|0;b.scale=+m.K>0?clamp(+m.K,.7,1):1;
 const here=b.realm===realm,i=bosses.indexOf(b);if(here&&i<0){if(!net.vic)bosses.push(b)}else if(!here&&i>=0){bosses.splice(i,1);if(lockFoe===b)lockFoe=null}
 if(m.d&&performance.now()-b.born<800);else if(m.d&&b.state!=='dead'){b.state='dead';b.deadT=0;b.fx=[]}else if(!m.d&&b.state==='dead'){b.state='fight';m.snap=1}
 netSnap(b,m,first||m.snap)}
@@ -11743,10 +11746,10 @@ function netStart(m){vicEnd();net.over=false;net.falls={};
 const first=!net.live||net.kind!==m.kind;net.live=true;net.kind=m.kind;net.pvp=m.kind==='duel'||!!m.pvp;net.ids=m.ids;net.taken=[];net.stun=net.stunCd=0;net.fell=0;
 for(const id of [...net.mates.keys()])if(!m.ids.includes(id))netDrop(id);
 net.log={};net.todo=[];net.late=[];net.edits=[];realm='';
-vault.leave();net.rule=m.kind==='world'?m.rule||'free':'';const mine_=m.people.find(q=>q.id===net.id);if(mine_){net.me=mine_.name;if(fighter.chars[mine_.char])choose(mine_.char,true)}net.t0=m.clock>=0?m.clock-performance.now()/1000:null;
+vault.leave();net.rule=m.kind==='world'?m.rule||'free':'';const mine_=m.people.find(q=>q.id===net.id);if(mine_){net.me=mine_.name;if(fighter.chars[mine_.char])choose(mine_.char,true)}net.t0=m.clock>=0?m.clock-performance.now()/1000:null;net.sky=m.sky||null;
 net.bond=m.bond||null;if(net.rule==='rise'){const d=m.me||{};hero.path='rise';net.keptAt=performance.now();loadWorld(m.seed,true,false,genOf(m.gen));hero.load(d.hero);life.load(d.life);life.sharedIn(m.mem,true);enterMode('sandbox');life.load(d.life);life.sharedIn(m.mem,true);chart.restore(d.map);meet(pick);if(!m.me&&first)fateGo(m.born|0,life.gift(pick,m.born|0))}
 else if(m.kind==='world'){loadWorld(m.seed,true,false,genOf(m.gen));life.load(null);enterMode('sandbox');const q=m.me?.look;if(q&&typeof q==='object')Object.assign(looks,{arms:q.arms===2?2:4,crown:typeof q.crown==='boolean'?q.crown:null,first:!!q.first,demon:!!q.demon,aura:!!q.aura});else lookSend()}else{ARENA_OF.duel=m.arena==='castle'?'castle':'fox';enterMode('duel')}
-if(!hero.on)spells.setRestrict(ALL_SPELLS.filter(n=>!DUEL_BAN.includes(n)&&!notMine(n)&&(m.kind!=='duel'||OWN[n]===roster_())));
+net.kit=()=>{if(!hero.on)spells.setRestrict(ALL_SPELLS.filter(n=>!DUEL_BAN.includes(n)&&!notMine(n)&&(m.kind!=='duel'||OWN[n]===roster_())))};net.kit();
 bosses=m.people.filter(q=>q.id!==net.id).map(netMate);for(const b of bosses)Object.assign(b,{born:performance.now(),state:'fight',hpNow:HPMAX,fx:[],at:null,snaps:[],off:null,px:0,pz:0,realm:'',deadT:0,stun:0,pose:{},out:{d:0,x:0,z:0,y:0,s:0,k:0}});
 const slot=m.ids.indexOf(net.id);
 if(m.kind==='duel'){const s=slot?1:-1,z=m.arena==='castle'?-19:17,q=freeSpot(s*11,z);p=[q[0],ground(q[0],q[1]),q[1]];yaw=camYaw=face=s*Math.PI/2;net.hold=3;for(const b of bosses){b.x=b.sx=-s*11;b.z=b.sz=z;b.y=ground(b.x,z);b.face=-yaw}
@@ -11840,7 +11843,7 @@ function netRevive(e){for(const k in e){const v=e[k];if(v&&typeof v==='object'&&
 function netTick(snap){
 const now=performance.now();if(!net.live||snap!==true&&now-net.sentT<(snap===2?31:95))return;net.sentT=now;const q=channel||castEffects.find(e=>e.kind!=='Dash'&&e.charge&&e.age<e.charge+.32),r=v=>Math.round(v*100)/100;
 if(now-(net.pingAt||0)>2000){net.pingAt=now;netSend({t:'ping',c:now})}
-netSend({t:'s',T:Math.round(now),X:r(vel[0]),Y:r(grounded?0:vel[1]),Z:r(vel[2]),R:realm,U:hero.on?bodyOut():0,L:(armsNow()?0:1)|(crownNow()?2:0)|(NOW_DEMON()?4:0)|(auraNow()?8:0)|(hero.on&&(life.form<2||life.veil)?16:0)|(hero.on&&life.form>=2&&!life.veil?32:0)|(hero.on&&life.form>=1&&!life.veil?64:0)|(shades.get('me')?.up?128:0),V:evoNow(null,false).evo||0,M:Math.round(HPMAX),G:sig.on>0?1:0,A:air.on?[r(air.v),...air.dir.map(r)]:0,I:life.held(),W:life.wantedNet(),x:r(p[0]),y:r(p[1]),z:r(p[2]),f:r(face),w:r(yaw),v:r(pitch),s:r(Math.hypot(vel[0],vel[2])),h:r(hp),c:combatTime>0?combatKind:'',ct:r(combatTime),cs:combatSide,g:shieldUp()?1:0,a:q?[q.kind,q.side||1,r(clamp(q.age/q.charge,0,1))]:brush.active?['Cleave',1,.3]:0,b:life.tome?tome.state:'none',bk:(hero.on?life.bookId==='blank'?'blank':life.book:looks.book)||'',o:r(tome.out),d:downed?1:0,snap:snap===true?1:0});
+netSend({t:'s',T:Math.round(now),X:r(vel[0]),Y:r(grounded?0:vel[1]),Z:r(vel[2]),R:realm,U:hero.on?bodyOut():0,L:(armsNow()?0:1)|(crownNow()?2:0)|(NOW_DEMON()?4:0)|(auraNow()?8:0)|(hero.on&&(life.form<2||life.veil)?16:0)|(hero.on&&life.form>=2&&!life.veil?32:0)|(hero.on&&life.form>=1&&!life.veil?64:0)|(shades.get('me')?.up?128:0),V:(w=>w?.hal?w.t>=w.B?w.to:w.from:evoNow(null,false).evo||0)(life.wake),M:Math.round(HPMAX),G:sig.on>0?1:0,A:air.on?[r(air.v),...air.dir.map(r)]:0,I:life.held(),W:life.wantedNet(),K:life.age()?Math.round(life.kid()*1000)/1000:0,x:r(p[0]),y:r(p[1]),z:r(p[2]),f:r(face),w:r(yaw),v:r(pitch),s:r(Math.hypot(vel[0],vel[2])),h:r(hp),c:combatTime>0?combatKind:'',ct:r(combatTime),cs:combatSide,g:shieldUp()?1:0,a:q?[q.kind,q.side||1,r(clamp(q.age/q.charge,0,1))]:brush.active?['Cleave',1,.3]:0,b:life.tome?tome.state:'none',bk:(hero.on?life.bookId==='blank'?'blank':life.book:looks.book)||'',o:r(tome.out),d:downed?1:0,snap:snap===true?1:0});
 for(const e of castEffects){
 if(e.kind==='Dash'||e.kind==='Earth'||e.life<0)continue;if(!e.nid)e.nid=++net.seq;
 const key=(e.clash?1:0)+'|'+(e.fired?1:0)+'|'+(e.launched?1:0)+'|'+(e.steer?1:0)+'|'+(e.stars?.length||0),wait=e.steer?45:e===channel?140:1e9;
@@ -11853,7 +11856,7 @@ for(const b of net.mates.values()){const o=b.out;if(o.d<.05&&Math.hypot(o.x,o.z,
 setInterval(()=>netTick(),100);
 function netDamage(b,amt,kind){
 if(!net.live||!(net.pvp||net.duo&&net.duo===b.nid)||net.over||net.hold>0||b.state!=='fight'||downed)return;
-if(!fist)amt*=K_().spell*evenK();let d=fist?Math.min(10,amt*.15):kind==='quiet'?amt*.1:Math.min(amt*.11,4+20*Math.pow(amt/430,.6),26);
+if(!fist)amt*=K_().spell*evenK(1);let d=fist?Math.min(10,amt*.15):kind==='quiet'?amt*.1:Math.min(amt*.11,4+20*Math.pow(amt/430,.6),26);
 if(fist)d*=1+Math.min(.2,link.n*.015);else if(link.boostT>0)d*=1+(link.boost-1)*.4;
 if(hp<HPMAX*.25)d*=1.1;if(hero.on)d*=Math.sqrt(outNow().d);
 if(net.heldTill>performance.now())d*=.6;if(dc)d*=.5;
@@ -11863,7 +11866,7 @@ comboHit();b.flash=.14;focusFoe=b;$('bossBar').hidden=false;floatText(d<1?d.toFi
 if(!(b.sndT>sceneTime)){b.sndT=sceneTime+.12;hitSound([b.x,b.y+1,b.z],kind==='crit')}
 }
 function netHurt(m,b){
-if(downed||net.over||net.hold>0||clashIn())return;const head=[p[0],p[1]+2.3,p[2]];let d=clamp(+m.d||0,0,40);
+if(downed||net.over||net.hold>0||clashIn()||life.wake?.hal)return;const head=[p[0],p[1]+2.3,p[2]];let d=clamp(+m.d||0,0,40);
 if(dashTime>0||iframes>0){if(m.k){floatText('Dodge',head,'dodge');iframes=Math.max(iframes,.12)}return}
 if(castEffects.some(e=>e.kind==='Infinity'&&e.age>=e.charge&&e.age<e.life)){if(m.k)floatText('Infinity',head,'block');return}
 if(b&&Number.isFinite(b.x)){}let pull=1;
@@ -11946,13 +11949,13 @@ const say=()=>{};//'place')};
 const MOOD=[[[1.03,1,.95],[.74,.88,1],[1,1,1],0,0],[[.94,1,1.09],[.84,.92,1],[.94,1,1.05],.06,1],[[.96,1.05,.96],[.62,.90,.80],[.88,1.06,.96],0,2],[[1.05,1.01,.93],[.94,.90,.78],[1.06,1,.90],-.1,3],[[1.04,.99,1.02],[.98,.84,.90],[1.10,.96,1.02],0,4],[[.80,.91,.83],[.52,.66,.58],[.70,.86,.72],.42,5],[[1.02,.86,.81],[.50,.31,.28],[1.02,.46,.38],.30,6],[[1.05,1.06,.89],[.76,.94,.74],[.98,1.05,.92],0,7],[[.99,.95,1.13],[.78,.74,1],[1,.90,1.12],0,8]];
 let mA=[1,1,1],mF=[.7,.86,1],mS=[1,1,1],mC=0,mK=0,mP=[0,0,0,0,0,0,0,0,0];
 let deepK=0;const S={land:[1,1,1,0],air:()=>mP,kinds:KINDS,day:1,night:0,wet:0,dusk:0,sun:[-.48,.49,-.73],amb:[1,1,1],fog:[.68,.83,.99],
-film:null,filmOff:0,hour(h){if(net_()){toast('A shared world keeps its own time','','place');return}t=((h/24)%1+1)%1},set(k){if(net_()){toast('A shared world keeps its own weather','','place');return}kind=k;next=140;say()},
-skip(h){if(net_())return;t+=h/24;while(t>=1){t-=1;S.day++}},morning(){if(net_()){if(net.t0!=null)netSend({t:'sleep'});return}if(t>.27){S.day++}t=.29;if(kind==='storm')kind='clear'},
+film:null,filmOff:0,hour(h){if(freeNet()){netSend({t:'sky',h:((h%24)+24)%24});return}if(net_()){toast('A shared world keeps its own time','','place');return}t=((h/24)%1+1)%1},set(k){if(freeNet()){netSend({t:'sky',k});return}if(net_()){toast('A shared world keeps its own weather','','place');return}kind=k;next=140;say()},
+skip(h){if(freeNet()){netSend({t:'sky',h:((t*24+h)%24+24)%24});return}if(net_())return;t+=h/24;while(t>=1){t-=1;S.day++}},morning(){if(net_()){if(net.t0!=null)netSend({t:'sleep'});return}if(t>.27){S.day++}t=.29;if(kind==='storm')kind='clear'},
 get t(){return t},dump:()=>({t,kind,day:S.day}),load(o){t=o&&o.t>=0?o.t%1:.36;kind=LV[o?.kind]?o.kind:'clear';S.day=o?.day||1;next=90;[cloud,wet,storm]=LV[kind]},
 label(){const m=Math.floor(t*1440),h=Math.floor(m/60);return 'Day '+S.day+' · '+String(h).padStart(2,'0')+':'+String(Math.floor(m%60/10)*10).padStart(2,'0')},
 tick(dt){
 if(!on()){S.night=S.wet=S.dusk=0;S.amb=[1,1,1];S.fog=[.68,.83,.99];S.sun=[-.48,.49,-.73];S.sky=[0,.0,0,0];S.zone=0;flash=0;return}
-if(net_()){const now=net.t0!=null?net.t0+performance.now()/1000:Date.now()/1000,q=now/DAY;t=q%1;S.day=net.t0!=null?Math.floor(q)+1:Math.floor(q)%99+1;const n=Math.floor(now/150),h=((n*2654435761)^seedNumber(worldSeed))>>>0,k=['clear','clear','cloudy','rain','cloudy','storm','clear','rain'][(h>>>9)%8];if(k!==kind){kind=k;say()}}
+if(net_()){const now=net.t0!=null?net.t0+performance.now()/1000:Date.now()/1000,q=now/DAY;t=q%1;S.day=net.t0!=null?Math.floor(q)+1:Math.floor(q)%99+1;const n=Math.floor(now/150),h=((n*2654435761)^seedNumber(worldSeed))>>>0,k=['clear','clear','cloudy','rain','cloudy','storm','clear','rain'][(h>>>9)%8],sk=net.sky&&now<net.sky.u&&LV[net.sky.k]?net.sky.k:0;if(sk?sk!==kind:k!==kind){kind=sk||k;say()}}
 else if(playing&&!halted()&&!(timeStop>0)){t+=dt/DAY*(t<.21||t>.82?1.5:1);if(t>=1){t-=1;S.day++}if((next-=dt)<0){next=90+Math.random()*120;const q={clear:['cloudy','cloudy','clear'],cloudy:['rain','clear','rain','storm'],rain:['cloudy','storm','clear'],storm:['rain','cloudy']}[kind],k=q[Math.floor(Math.random()*q.length)];if(k!==kind){kind=k;say()}}}
 const bio=realm?-1:world.biomeId(p[0],p[2]),e=Math.min(1,dt*.35);snow=mixIn(snow,bio===1?1:0,Math.min(1,dt));dry=mixIn(dry,bio===3?1:0,Math.min(1,dt));const fm_=S.film,w=LV[fm_?.k||kind],f_=fm_?.now||!fm_&&S.filmOff?1:e;if(fm_){fm_.now=0;S.filmOff=1}else S.filmOff=0;cloud=mixIn(cloud,w[0],f_);wet=mixIn(wet,w[1],f_);storm=mixIn(storm,w[2],f_);
 const a=((fm_?fm_.h/24:t)-.25)*6.2832,el=Math.sin(a),n=ease(clamp((.10-el)/.34,0,1)),du=ease(clamp(1-Math.abs(el-.04)/.30,0,1))*(1-cloud*.6);
@@ -13128,7 +13131,7 @@ storyTick()}
 function meetLost(b){const q=mem.tasks.find(t=>t.id===b.who.lost);ask({b,who:b.name,sub:'Lost and hungry',text:'You… you are not a monster. Did '+(q?q.whoN:'someone')+' send you?',opts:[['Yes. Walk with me, I will bring you home',()=>{thanked(b,q);b.thx=0;b.escort={v:q?q.v:b.who.v.name};say_(b,'Really? …I will stay right behind you.');toast(b.name+' walks with you','Bring them back to '+(q?q.v:b.who.v.name)+' for a reward','level')},'gold'],['Yes. You can go home, the road is clear',()=>{thanked(b,q);const g=q||{gx:b.x+60,gz:b.z};b.homeward=[g.gx,g.gz,2.1];say_(b,'Thank you! THANK YOU! I will never forget your face.')}],['Take this first',()=>{const k=['bread','berry','riceball','skewer'].find(count);if(k){take(k);say_(b,'Oh, food. Actual food.');feel(b.who.id,30,'You fed me when I was lost.')}else say_(b,'…You have nothing either.')}]]})}
 const STORY=[['Gather six things that grow or lie around','Walk up to plants, branches or stones and press E.',()=>(mem.st.pick||0)>=6,20],['Make a pickaxe','Two wood, three stones. Press I and open Crafting.',()=>count('pick')||mem.st.pickaxe,25],['Cook something over a fire','Make a campfire, put it down, and turn wheat into flour into bread.',()=>mem.st.cook,35],['Do a task for someone','People with a gold spark above their head need help. Press E to talk.',()=>mem.st.task,60],['Find your way to cast','When you are sixteen, go to a grimoire hall. They are the round towers outside the towns.',()=>!!mem.book,70],['Learn your first power','Somebody has to show you. Teachers of magic in the towns and the masters in the woods decide when you are ready.',()=>TREE.list.some(n=>!n.passive&&n.id!=='Soul Harvest'&&hero.d.r[n.id]),50],['Win a practice bout','Talk to a town guard once you are twelve.',()=>(mem.trn?.g||0)>0||!mem.grow,70],['Carry a real sword','Buy one from a smith or forge it from iron bars.',()=>!!mem.sword||roster_()==='halcyon',60],['Learn a second dash','Guildmasters and hunters train your footwork.',()=>mem.dash>1,60],['Hire someone','Do them a favour first, then ask them to come with you.',()=>mem.party.length,80],['Clear a dungeon','Bring food, bandages and company.',()=>mem.st.clear,120],['Reach the guild rank Copper','Take work from a guildmaster.',()=>guildRank()>0,100]];
 const kidLife=()=>/^(reg|wood|supper|drawer|plane|halla|l[123]|pupil|letter|hreg|round|hsup|hlet|hq|d[12]|exam|rbell)$/.test(mem.life?.n||'');
-const goal=()=>C1()||kidLife()?undefined:story6()[mem.story];
+const goal=()=>C1()||kidLife()||ember()&&realm==='under'?undefined:story6()[mem.story];
 function storyTick(){const g=goal();if(!g||!g[2]())return;mem.story++;toast('Goal reached',g[0],'level');hero.gain(g[3]);coins(g[3]);clickSound(0,1.9);const n=goal();if(n)setTimeout(()=>playing&&toast('Next: '+n[0],n[1],'deed'),2600)}
 function taskHtml(){const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');let h='';if(drill)h+='<li><span>Rings '+drill.i+' / '+drill.pts.length+'</span><b>'+Math.max(0,drill.t).toFixed(1)+' s</b></li>';for(const q of mem.tasks.slice().sort((a,b)=>(b.id===mem.track)-(a.id===mem.track)).slice(0,2))h+='<li><span>'+e(q.title[0].toUpperCase()+q.title.slice(1))+'</span><b>'+e(q.done||q.t==='fetch'&&q.have>=q.n?'back to '+q.whoN.split(' ')[0]:q.n>1?q.have+' / '+q.n:TT[q.t])+'</b></li>';const ph=pathHud(e);if(ph)h+=ph;else if(mem.wakeTrack&&hero.on&&(mem.form||0)<4)h+='<li class="goal"><span>'+e('Become '+formOf(stepUp()))+'</span><b>ready, press Tab</b></li>';const g=goal();if(g&&!ph&&mem.tasks.length<2)h+='<li class="goal"><span>'+e(g[0])+'</span><b>'+(mem.story===0&&!bg6()?(mem.st.pick||0)+' / 6':'your goal')+'</b></li>';return h}
 let drill=null;const DLV=[0,2,5,9,14,20];
@@ -14042,7 +14045,7 @@ const tree_=()=>{if(spells.open)showBook(false)};
 function wakeTick(dt){
 if(wakeT<0){if(wakeH>0){wakeH-=dt;if(wakeH>WH-1){vel=[0,0,0];keys.clear()}else if(keys.size)wakeH=0}return}if(wakeT>1&&keys.has('Space'))wakeT=99;wakeT+=dt;const q=wakeInfo(),{t,to,last,B,T}=q,hal=q.who==='h',C=NUC[roster_()]?NUC[roster_()][0]:hal?last?'#ff4a2c':to===3?'#ffc24a':'#ff7a3a':last?'#ff3a2a':'#ffc24a',at=[p[0],p[1]+1.1,p[2]],beat=(n,w,f)=>{if(t>=w&&wakeN<n){wakeN=n;f()}};
 vel=[0,0,0];iframes=.5;keys.clear();pitch=.12;
-if(q.hal)halTick(dt,q);else{
+if(q.hal){iframes=Math.max(iframes,.25);halTick(dt,q)}else{
 if(hal&&to===1&&t<B&&t>B*.3&&Math.random()<dt*7)whoosh([p[0],p[1]+1.3,p[2]],.35,900+Math.random()*900);
 if(!hal&&to===1){const n=Math.floor((t-3)/.22);if(n>=0&&n<6&&n!==crackN){crackN=n;lockSound(n);quake=Math.max(quake,.3+n*.06);spark([p[0]+Math.cos(face)*(n%2?.5:-.5),p[1]+1,p[2]-Math.sin(face)*(n%2?.5:-.5)],'#ffd27a',12,5)}if(t>5&&crackN<9){crackN=9;laughSound();tellSound('laugh')}}
 if(!hal&&last){const n=t>B*.94?2:t>B*.74?1:t>B*.5?0:-1;if(n>crackN){crackN=n;impactSound(at,'Black Verdict');quake=.8;spark([p[0]+Math.sin(face)*.3,p[1]+1.4,p[2]+Math.cos(face)*.3],'#e2bcae',18,7)}
@@ -17722,6 +17725,7 @@ const any2=(id,l)=>l[hash(id+'s')%l.length];
 function putKin(m,x,z,id_){const f=kinOf(m);if(!f)return null;const s=freeSpot(x??f.hx,z??f.hz),b=make('spar',s[0],s[1],{id:m.id,at:999,name:f.name,title:'Your '+roleOf(m),K:f.K,s:f.s,who:f,state:'calm'});f.hx=s[0];f.hz=s[1];b.y=ground(b.x,b.z);b.def={...MOB.guard,law:0,hp:55,a:[],n:f.name};b.speed=f.job==='child'?6.2:5.2;b.max=b.hpNow=180;b.lv=0;b.made=1;b.home=[s[0],s[1]];placeDay(b);return b}
 let famT=2,helloT=0;
 function famTick(dt){
+if(hero.on&&mem?.fam?.u&&mem.tasks.some(t=>t.home)){const was=mem.tasks.some(t=>t.home&&t.id===mem.track);mem.tasks=mem.tasks.filter(t=>!t.home);if(was)track(null)}
 if((famT-=dt)>0||!hero.on||mode!=='sandbox'||!mem.folk||mem.fam&&realm!==(mem.fam.u?'under':'')||!mem.fam&&realm)return;famT=1;
 if(!mem.fam){if(!mem.tale||!mem.grow||mem.play<3||fate)return;famBorn(roster_(),1);const F=fam_();if(F){log('A letter from home, in '+F.v);toast('A letter from home','Your family lives in '+F.v+'. '+wayTo(...F.h),'level')}return}
 const F=mem.fam,d=Math.hypot(F.h[0]-p[0],F.h[1]-p[2]);palTick(F);
@@ -17753,7 +17757,7 @@ function famTalk(b){
 const f=b.who,m=f.fam,F=mem.fam,a=ageOf(m),P=parent(m),T=homeV(),say=(text,opts)=>ask({b,who:f.name,sub:'Your '+roleOf(m)+' · '+(a<14?a+' years old':JOB[f.job]||'at home'),text,opts}),back=['Something else',()=>root(any(['What else?','Yes?','Tell me.'])),'soft'],bye=['See you later',()=>{},'soft'];F.seen=mem.play;b.act={k:'wave',t:0,d:1};
 function root(text){const O=[];for(const t of mem.tasks)if(t.who===f.id&&(t.done||t.t==='fetch'&&count(t.k)>=t.n))O.push(['About '+t.title+': it is done',()=>{finish(t,b);root(any(['That was quick. Did you run? You ran.','See? That is how a house stays a house.']))},'gold']);
 if(op(f.id)<-10){return say(any(['I do not know who you are any more.','You hurt me. Me. Of all people.']),[['I am sorry',()=>{feel(f.id,18);say(P?'…You are still my child. Come here.':'…Fine. But I am still angry.',[bye])},'gold'],['Leave',()=>{}]])}
-if(P){O.push(['I am hungry',()=>eatHome(b,say,back,bye)],['Can I help with something?',()=>chore(b,say,back,bye),'gold'],['I want to learn something. Who could teach me?',()=>whoTeaches(b,say,back,bye)],['I will sleep at home tonight',()=>{if(L.some(o=>o.state==='fight'&&near(o)<30))return say('Not with that outside!',[back,bye]);fade(()=>{hp=HPMAX;mem.food=100;if(hero.on)mana=hero.max();clima.morning();mem.bed=0;goHome();toast('Good morning','You slept in your own bed. You wake up here if you fall','level')})}])}
+if(P){O.push(['I am hungry',()=>eatHome(b,say,back,bye)],...(F.u?[]:[['Can I help with something?',()=>chore(b,say,back,bye),'gold']]),['I want to learn something. Who could teach me?',()=>whoTeaches(b,say,back,bye)],['I will sleep at home tonight',()=>{if(L.some(o=>o.state==='fight'&&near(o)<30))return say('Not with that outside!',[back,bye]);fade(()=>{hp=HPMAX;mem.food=100;if(hero.on)mana=hero.max();clima.morning();mem.bed=0;goHome();toast('Good morning','You slept in your own bed. You wake up here if you fall','level')})}])}
 else{O.push([a<12?'Shall we play?':'Practise with me',()=>famSpar(b,say,back,bye),'gold']);if(a>=15&&!b.puppet)O.push(['Come with me. Out there',()=>{if(mem.party.length>=partyMax())return say('You already have a crowd.',[back,bye]);say(any(['Finally! I have had my boots on since spring.','Mother will kill us. Let us go.']),[['Come on, then',()=>recruit(b,Math.max(1,Math.round(hero.d.lvl*.75))),'gold'],back])}])}
 const W=mem.war,aw=F.m.filter(o=>o.war);if(aw.length)O.push(['Any news of '+aw[0].n.split(' ')[0]+'?',()=>say(W?.x!=null&&W.st!=='away'?'They are at the front, near '+W.v+'. '+(age()>=16?'If you go… bring them home.':'And you are staying right here.'):'One letter. Three lines. "I am fine. The food is bad. Do not worry." So now I worry.',[back,bye])]);
 if(mem.srv)O.push(['I serve in '+SRV[mem.srv.k].t(mem.srv),()=>{feel(f.id,2);say(P?any(['I saw the uniform. I am proud and I hate it. Both.','Wear the warm socks under the boots. Promise me.']):any(['Can I hold the sword? Just hold it.','Do you get free food? Then I am joining too.']),[back,bye])}]);
@@ -19538,8 +19542,8 @@ if(e.kind==='Shadow Step'||e.kind==='Gust'?near(4.5):inReach(b,at,3.2)){bh[b.id]
 function selfSpells(){
 for(const e of castEffects){
 if(e.selfDone)continue;
-if(e.kind==='Reverse Technique'){e.selfDone=1;const n=net.live&&!hero.on?18:45;hp=Math.min(HPMAX,hp+n);floatText('+'+n,[p[0],p[1]+2.2,p[2]],'heal')}
-else if(e.kind==='Mend'){e.selfDone=1;const n=net.live&&!hero.on?8:15;hp=Math.min(HPMAX,hp+n);floatText('+'+n,[p[0],p[1]+2.2,p[2]],'heal')}
+if(e.kind==='Reverse Technique'){e.selfDone=1;const n=net.live&&!hero.on&&!freeNet()?18:45;hp=Math.min(HPMAX,hp+n);floatText('+'+n,[p[0],p[1]+2.2,p[2]],'heal')}
+else if(e.kind==='Mend'){e.selfDone=1;const n=net.live&&!hero.on&&!freeNet()?8:15;hp=Math.min(HPMAX,hp+n);floatText('+'+n,[p[0],p[1]+2.2,p[2]],'heal')}
 else if(e.kind==='Shadow Step'){e.selfDone=1;iframes=Math.max(iframes,.45)}
 }
 }
@@ -21646,10 +21650,11 @@ return[b.x+(c*x1+s*z2)*S+shake,b.y+y2*S+sink,b.z+(-s*x1+c*z2)*S];
 };
 const rs=b.remote&&P.combat?life.SW[b.held]?{style:'blade',beat:P.combat==='Upper'?3:P.side>0?0:1}:{style:STY[b.pickId]?b.pickId:'warden',beat:P.combat==='Upper'?3:P.side>0?0:1}:0;
 const mt=b.remote?net.mates.get(b.nid):null,mT=mt?.cpB?.72:.5,mk=mt?.cpT?(realTime-mt.cpT)/mT:9,ms=mk<1?{m:b.y>under(b.x,b.z,b.y+.5)+.6?'air':b.spd>4.2?'run':'stand',k:.2+.8*mk,s:mt.cpN%2?1:-1,n:mt.cpN,big:mt.cpB,st:b.pickId}:null;
+const ky=b.remote&&!Fn?clamp((1-b.scale)/.24,0,1):0;if(ky>.02){const t0=transform,f=kidShape(ky,KID7);transform=q=>t0(f(q));young5=ky}if(b.remote)bare5=b.pickId==='warden'&&+b.at?.K>0?1:0;
 b.rig.draw({...(rs||{}),mv:b.remote?mvR(b):null,spell:ms,anim:b.anim,speed:Math.min(9,b.spd/b.scale*1.6),dt:Fn?.rest?0:fighterDt,active:!!P.active,kind:P.kind||'',side:P.side||1,
 clip:FR||C,phase:P.phase??1,strength:1,combat:P.combat||'',combatSide:P.side||1,combatTime:P.combatTime||0,fox:b.id==='ember'?{fly:b.fly>0?1:0,hot:b.phase===2?1:0,hurt:b.flash>0||b.stun>.2?1:0,fight:b.state==='fight'?1:0,dead:Fn?(Fn.k==='cut'?.5:1)*(Fn.k==='fall'?1:clamp((Fn.t-(Fn.k==='cut'?2.5:Fn.k==='hole'?3.4:3.2))/.5,0,1)):0}:null,
 ...(b.vic?b.dr:b.remote?{lowerK:b.look&1?0:1,kiln:b.look&2?1:0,seam:b.look&2||b.look&32?1:0,demon:b.look&4?1:0,flap:b.air?.[0]>1?1:0,halo:!(b.look&16),evo:+b.at?.V||0,grow:+b.at?.V>=4?wingOf(b):1,...bodyIn(b)}:{})});
-if(b.remote&&b.held)life.drawHeld(b.held,b,P);
+if(b.remote){if(b.held)life.drawHeld(b.held,b,P);young5=bare5=0}
 if(b.remote&&b.state!=='dead'&&b.book2&&!['none','ash','stolen'].includes(b.book2)){const st=netFocus(b);if(st!=='book'){const F=FINK[b.pickId]||FINK.halcyon;focusDraw(st,b.rig.grip,{k:clamp((b.bookOut||0)+(P.active?1:0),0,1),busy:P.active?1:0,ink:F[0],hot:F[1],wood:F[2],left:!!b.held,at:b.nid||0})}}
 if(b.minor&&!b.life)fieldDress(b);if(!b.remote&&!b.life&&!Fn)bossDress(b);
 transform=q=>q;if(Fn){finBody(b,imV);continue}if(b.imC||b.imD!==undefined)imBody(b,imV);
